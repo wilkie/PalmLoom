@@ -1,0 +1,173 @@
+about = "MahJongg: tapped and typed at, a third play"
+program = "game-mahjongg"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+tap = [43, 98]
+
+[[timeline]]
+at = 2.35
+tap = [20, 148]
+
+[[timeline]]
+at = 3.10
+tap = [14, 206]
+
+[[timeline]]
+at = 4.00
+tap = [15, 6]
+
+[[timeline]]
+at = 4.70
+tap = [81, 42]
+
+[[timeline]]
+at = 5.90
+picture = "p0"
+
+[[timeline]]
+at = 6.25
+tap = [132, 148]
+
+[[timeline]]
+at = 6.85
+tap = [24, 151]
+
+[[timeline]]
+at = 7.45
+tap = [43, 98]
+
+[[timeline]]
+at = 8.25
+picture = "p1"
+
+[[timeline]]
+at = 8.60
+keys = "x\ny"
+
+[[timeline]]
+at = 9.20
+tap = [61, 148]
+
+[[timeline]]
+at = 10.20
+tap = [80, 143]
+
+[[timeline]]
+at = 11.40
+picture = "p2"
+
+[[timeline]]
+at = 11.75
+tap = [71, 146]
+
+[[timeline]]
+at = 12.35
+tap = [44, 69]
+
+[[timeline]]
+at = 12.95
+tap = [39, 54]
+
+[[timeline]]
+at = 13.90
+picture = "p3"
+
+[[timeline]]
+at = 14.25
+tap = [80, 151]
+
+[[timeline]]
+at = 14.85
+tap = [43, 98]
+
+[[timeline]]
+at = 15.85
+tap = [133, 145]
+
+[[timeline]]
+at = 16.65
+picture = "p4"
+
+[[timeline]]
+at = 17.00
+tap = [43, 118]
+
+[[timeline]]
+at = 17.60
+keys = "x\ny"
+
+[[timeline]]
+at = 18.20
+tap = [57, 148]
+
+[[timeline]]
+at = 19.00
+picture = "p5"
+
+[[timeline]]
+at = 19.35
+tap = [14, 206]
+
+[[timeline]]
+at = 20.25
+tap = [75, 6]
+
+[[timeline]]
+at = 20.95
+tap = [20, 42]
+
+[[timeline]]
+at = 21.95
+tap = [43, 98]
+
+[[timeline]]
+at = 22.70
+tap = [14, 206]
+
+[[timeline]]
+at = 23.60
+tap = [45, 6]
+
+[[timeline]]
+at = 24.30
+tap = [20, 31]
+
+[[timeline]]
+at = 25.50
+picture = "p6"
+
+[[timeline]]
+at = 25.85
+tap = [43, 118]
+
+[[timeline]]
+at = 26.45
+tap = [61, 35]
+
+[[timeline]]
+at = 27.45
+keys = "q"
+
+[[timeline]]
+at = 28.25
+picture = "p7"
+
+[[timeline]]
+at = 28.60
+button = "up"
+
+[[timeline]]
+at = 29.35
+tap = [43, 98]
+
+[[timeline]]
+at = 30.10
+tap = [90, 92]
+
+[[timeline]]
+at = 31.30
+picture = "p8"

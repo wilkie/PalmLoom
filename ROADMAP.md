@@ -2936,8 +2936,8 @@ Not done: the Network panel's Connect, which wants the PPP interface's
 settings kept; PilHack, which shows low memory.
 
 Third plays of the corpus's programs, those with the most different pictures
-of seventeen seeds, recorded (`corpus/NAMEkeys3`): of the first fourteen ten
-agree. Left out: BigClip, which scrolls a step each time the insertion point
+of seventeen seeds, recorded (`corpus/NAMEkeys3`): of the first twenty-six
+twenty-two agree. Left out: BigClip, which scrolls a step each time the insertion point
 is due to turn, a menu opened as one was due; AlphaQ and Balloon, which move
 by themselves; Caviste, which shows memory never set.
 

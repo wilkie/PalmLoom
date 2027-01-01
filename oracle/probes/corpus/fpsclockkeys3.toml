@@ -1,0 +1,205 @@
+about = "FpsClock: tapped and typed at, a third play"
+program = "game-fpsclock"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+keys = "7"
+
+[[timeline]]
+at = 2.20
+button = "down"
+
+[[timeline]]
+at = 2.95
+button = "down"
+
+[[timeline]]
+at = 3.90
+picture = "p0"
+
+[[timeline]]
+at = 4.25
+tap = [14, 206]
+
+[[timeline]]
+at = 5.15
+tap = [75, 6]
+
+[[timeline]]
+at = 5.85
+tap = [81, 20]
+
+[[timeline]]
+at = 6.85
+tap = [14, 206]
+
+[[timeline]]
+at = 7.75
+tap = [15, 6]
+
+[[timeline]]
+at = 8.45
+tap = [51, 20]
+
+[[timeline]]
+at = 9.45
+tap = [121, 42]
+
+[[timeline]]
+at = 10.40
+picture = "p1"
+
+[[timeline]]
+at = 10.75
+keys = "12"
+
+[[timeline]]
+at = 11.35
+tap = [78, 151]
+
+[[timeline]]
+at = 11.95
+tap = [14, 206]
+
+[[timeline]]
+at = 12.85
+tap = [75, 6]
+
+[[timeline]]
+at = 13.55
+tap = [81, 53]
+
+[[timeline]]
+at = 14.75
+picture = "p2"
+
+[[timeline]]
+at = 15.10
+tap = [24, 151]
+
+[[timeline]]
+at = 16.10
+tap = [80, 143]
+
+[[timeline]]
+at = 16.70
+tap = [80, 153]
+
+[[timeline]]
+at = 17.50
+picture = "p3"
+
+[[timeline]]
+at = 17.85
+tap = [14, 206]
+
+[[timeline]]
+at = 18.75
+tap = [45, 6]
+
+[[timeline]]
+at = 19.45
+tap = [81, 31]
+
+[[timeline]]
+at = 20.45
+tap = [14, 206]
+
+[[timeline]]
+at = 21.35
+tap = [75, 6]
+
+[[timeline]]
+at = 22.05
+tap = [20, 20]
+
+[[timeline]]
+at = 23.05
+keys = "Hi"
+
+[[timeline]]
+at = 23.85
+picture = "p4"
+
+[[timeline]]
+at = 24.20
+keys = "."
+
+[[timeline]]
+at = 24.80
+tap = [14, 206]
+
+[[timeline]]
+at = 25.70
+tap = [45, 6]
+
+[[timeline]]
+at = 26.40
+tap = [20, 31]
+
+[[timeline]]
+at = 27.40
+tap = [80, 153]
+
+[[timeline]]
+at = 28.35
+picture = "p5"
+
+[[timeline]]
+at = 28.70
+keys = "Hi"
+
+[[timeline]]
+at = 29.30
+keys = "12"
+
+[[timeline]]
+at = 29.90
+tap = [14, 206]
+
+[[timeline]]
+at = 30.80
+tap = [15, 6]
+
+[[timeline]]
+at = 31.50
+tap = [81, 20]
+
+[[timeline]]
+at = 32.70
+picture = "p6"
+
+[[timeline]]
+at = 33.05
+tap = [141, 21]
+
+[[timeline]]
+at = 33.80
+tap = [80, 151]
+
+[[timeline]]
+at = 34.40
+tap = [57, 29]
+
+[[timeline]]
+at = 35.20
+picture = "p7"
+
+[[timeline]]
+at = 35.55
+tap = [80, 143]
+
+[[timeline]]
+at = 36.55
+keys = "a"
+
+[[timeline]]
+at = 37.15
+tap = [84, 144]
+
+[[timeline]]
+at = 38.35
+picture = "p8"

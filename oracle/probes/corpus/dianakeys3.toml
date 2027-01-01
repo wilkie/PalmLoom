@@ -1,0 +1,149 @@
+about = "Dianameter: tapped and typed at, a third play"
+program = "game-diana"
+with = []
+configurations = ["iii-30-install"]
+timeout = 390
+
+[[timeline]]
+at = 1.60
+button = "down"
+
+[[timeline]]
+at = 2.05
+button = "down"
+
+[[timeline]]
+at = 2.50
+button = "down"
+
+[[timeline]]
+at = 3.45
+picture = "p0"
+
+[[timeline]]
+at = 3.80
+tap = [19, 41]
+
+[[timeline]]
+at = 4.40
+tap = [24, 151]
+
+[[timeline]]
+at = 5.00
+button = "down"
+
+[[timeline]]
+at = 5.95
+picture = "p1"
+
+[[timeline]]
+at = 6.30
+button = "up"
+
+[[timeline]]
+at = 7.05
+tap = [116, 154]
+
+[[timeline]]
+at = 8.05
+button = "down"
+
+[[timeline]]
+at = 9.30
+picture = "p2"
+
+[[timeline]]
+at = 9.65
+tap = [109, 71]
+
+[[timeline]]
+at = 10.65
+tap = [32, 130]
+
+[[timeline]]
+at = 11.40
+button = "down"
+
+[[timeline]]
+at = 12.35
+picture = "p3"
+
+[[timeline]]
+at = 12.58
+button = "down"
+
+[[timeline]]
+at = 13.75
+button = "down"
+
+[[timeline]]
+at = 14.80
+tap = [75, 46]
+
+[[timeline]]
+at = 15.75
+picture = "p4"
+
+[[timeline]]
+at = 16.10
+tap = [28, 49]
+
+[[timeline]]
+at = 17.10
+tap = [18, 76]
+
+[[timeline]]
+at = 18.10
+tap = [24, 151]
+
+[[timeline]]
+at = 19.30
+picture = "p5"
+
+[[timeline]]
+at = 19.65
+button = "up"
+
+[[timeline]]
+at = 20.10
+tap = [52, 141]
+
+[[timeline]]
+at = 21.10
+tap = [36, 89]
+
+[[timeline]]
+at = 22.30
+picture = "p6"
+
+[[timeline]]
+at = 22.65
+button = "down"
+
+[[timeline]]
+at = 23.70
+button = "down"
+
+[[timeline]]
+at = 24.75
+button = "up"
+
+[[timeline]]
+at = 25.70
+picture = "p7"
+
+[[timeline]]
+at = 26.05
+button = "down"
+
+[[timeline]]
+at = 26.80
+button = "up"
+
+[[timeline]]
+at = 27.55
+tap = [98, 137]
+
+[[timeline]]
+at = 28.50
+picture = "p8"
