@@ -1,0 +1,3 @@
+about = "Events and keys queued, asked after, flushed and taken in a pseudo-random order, seed 1"
+configurations = ["iii-30"]
+timeout = 900

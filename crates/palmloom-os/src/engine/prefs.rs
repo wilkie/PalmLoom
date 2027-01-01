@@ -251,6 +251,7 @@ impl Engine {
             // charged.
             self.cpu.cycles += 245_050 + 391 * self.resources.len() as u64 + 4_680 * self.made_databases() as u64;
             self.cpu.registers.d[0] = NONE_FOUND;
+            self.set_last_error(super::datamgr::ERR_RESOURCE_NOT_FOUND);
             return Ok(());
         };
         let (version, bytes) = (u16::from_be_bytes([kept[0], kept[1]]), kept[2..].to_vec());
@@ -287,10 +288,18 @@ impl Engine {
         // Runner's two and Weight Log's, traced).
         let again = self.preference_kept(saved, creator, id)?;
         self.cpu.cycles += if again { 232_100 } else { 342_100 };
+        self.preference_sought(again);
         if !self.set_app_preference(saved, creator, id, &kept)? {
             self.prefs.set.insert((creator, id, saved), (version, bytes));
         }
         Ok(())
+    }
+
+    /// The last error a program's preference leaves, looked for by
+    /// `DmGetResource`: none of it, that none was found, though it be made
+    /// then [read out: +$1DD06, +$1DB28; measured: case:prefzoo].
+    fn preference_sought(&mut self, found: bool) {
+        self.set_last_error(if found { 0 } else { super::datamgr::ERR_RESOURCE_NOT_FOUND });
     }
 
     /// Whether a program's preference is kept already.
@@ -361,6 +370,7 @@ impl Engine {
         let (creator, version) = (self.arg32(0)?, self.arg16(4)?);
         let (prefs, size) = (self.arg32(6)?, self.arg16(10)?);
         let kept = self.kept_app_preference(true, creator, 0)?;
+        self.preference_sought(kept.is_some());
         let found = kept.filter(|kept| kept.len() == usize::from(size) + 2 && kept[..2] == version.to_be_bytes());
         if let Some(kept) = &found {
             self.write(prefs, &kept[2..])?;
@@ -384,9 +394,11 @@ impl Engine {
         kept.extend_from_slice(&bytes);
         // The first time, 89,000 clocks more than `cost.rs` has of one set
         // again (Tank!'s and Salvo's, traced).
-        if !self.preference_kept(true, creator, 0)? {
+        let again = self.preference_kept(true, creator, 0)?;
+        if !again {
             self.cpu.cycles += 89_000;
         }
+        self.preference_sought(again);
         if !self.set_app_preference(true, creator, 0, &kept)? {
             self.prefs.set.insert((creator, 0, true), (version, bytes));
         }

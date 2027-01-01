@@ -1,0 +1,784 @@
+{
+  "case": "prefzoo",
+  "caseHash": "sha256:a4449f66e2bb5f0314af5db8d8c6bcbf8e524c0253522caeb2a948ecfc8e0af3",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 0 0 8 3 1 ",
+          "function": "PrefGetPreference",
+          "result": "1 8 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "1 0 0 20 3 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 20 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "2 1 1 2 3 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 2 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "3 0 0 40 3 1 ",
+          "function": "PrefSetAppPreferencesV10",
+          "result": "-9 40 528 0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F30313233343536AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "4 1 1 3 0 0 ",
+          "function": "PrefSetAppPreferencesV10",
+          "result": "-9 3 528 141516AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "5 0 1 8 3 0 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "-1 0 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "6 1 0 13 0 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 13 0 12131415161718191A1B1C1D1EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "7 1 2 20 3 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 20 528 15161718191A1B1C1D1E1F202122232425262728AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "8 1 1 13 3 0 ",
+          "function": "PrefSetAppPreferencesV10",
+          "result": "-9 13 0 28292A2B2C2D2E2F3031323334AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "9 0 0 2 1 1 ",
+          "function": "PrefGetPreference",
+          "result": "1 2 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "10 0 1 8 0 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 8 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "11 0 0 31 2 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 31 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "12 0 0 2 1 0 ",
+          "function": "PrefSetAppPreferencesV10",
+          "result": "-9 2 0 3C3DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "13 0 0 1 0 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 1 0 27AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "14 1 2 20 0 1 ",
+          "function": "PrefGetPreference",
+          "result": "0 20 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "15 1 1 3 3 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 3 528 2D2E2FAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "16 0 0 3 1 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 3 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "17 0 1 3 2 1 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "0 3 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "18 1 0 2 2 0 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "0 2 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "19 0 2 13 2 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 13 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "20 1 2 40 3 0 ",
+          "function": "PrefSetPreference",
+          "result": "0 40 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "21 0 2 13 1 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 13 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "22 1 1 2 3 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 2 528 4243AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "23 0 0 1 1 1 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "0 1 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "24 1 1 8 1 1 ",
+          "function": "PrefSetPreference",
+          "result": "3 8 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "25 1 1 8 3 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 8 0 4B4C4D4E4F505152AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "26 0 1 31 2 0 ",
+          "function": "PrefSetAppPreferences of none",
+          "result": "-9 31 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "27 0 2 2 3 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 2 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "28 0 1 40 3 0 ",
+          "function": "PrefSetPreference",
+          "result": "1 40 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "29 1 1 2 0 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 2 0 5758AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "30 1 1 1 1 1 ",
+          "function": "PrefGetPreference",
+          "result": "7 1 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "31 0 1 1 3 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 1 528 5DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "32 1 0 13 3 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 13 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "33 1 2 3 3 0 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "3 20 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "34 0 1 40 3 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "3 1 0 5DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "35 1 0 1 0 1 ",
+          "function": "PrefGetPreference",
+          "result": "7 1 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "36 1 0 13 2 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "3 13 0 28292A2B2C2D2E2F3031323334AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "37 0 2 20 2 1 ",
+          "function": "PrefSetAppPreferencesV10",
+          "result": "-9 20 0 B9BABBBCBDBEBFC0C1C2C3C4C5C6C7C8C9CACBCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "38 1 1 13 0 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "3 3 0 2D2E2FAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "39 1 0 3 2 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 3 0 757677AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "40 1 0 2 2 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 2 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "41 1 1 20 3 1 ",
+          "function": "PrefSetAppPreferences of none",
+          "result": "-9 20 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "42 0 1 13 3 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 13 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "43 1 2 31 1 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "3 20 0 15161718191A1B1C1D1E1F202122232425262728AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "44 0 0 2 2 1 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "0 2 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "45 1 0 13 2 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 13 0 8788898A8B8C8D8E8F90919293AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "46 1 0 3 0 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 3 0 8A8B8CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "47 1 1 40 3 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 40 0 8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3B4AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "48 0 0 20 2 0 ",
+          "function": "PrefSetPreference",
+          "result": "0 20 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "49 1 1 2 0 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 2 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "50 0 2 8 1 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 8 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "51 0 2 20 1 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 20 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "52 0 1 40 3 1 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "-1 0 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "53 1 0 8 0 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 8 0 9FA0A1A2A3A4A5A6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "54 1 1 2 0 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 2 0 A2A3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "55 0 2 3 3 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 3 528 A5A6A7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "56 1 0 3 2 1 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "0 8 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "57 0 2 2 2 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 2 528 ABACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "58 0 0 13 1 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 13 528 AEAFB0B1B2B3B4B5B6B7B8B9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "59 1 1 3 1 1 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "-1 0 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "60 0 1 13 1 0 ",
+          "function": "PrefGetPreference",
+          "result": "7 13 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "61 1 0 13 0 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "0 8 0 9FA0A1A2A3A4A5A6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "62 0 0 31 2 0 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "1 13 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "63 1 0 2 1 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 2 528 BDBEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "64 0 1 8 3 0 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "3 1 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "65 1 1 8 3 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 8 0 C3C4C5C6C7C8C9CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "66 1 1 31 0 1 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "-1 0 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "67 0 2 2 3 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 2 0 C9CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "68 0 1 2 1 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 2 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "69 1 0 2 3 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "0 8 0 9FA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "70 1 2 40 2 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 40 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "71 1 2 20 1 1 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "-1 0 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "72 1 0 3 0 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 3 0 D8D9DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "73 0 2 40 1 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "2 2 0 ABACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "74 1 0 31 2 1 ",
+          "function": "PrefGetPreference",
+          "result": "0 31 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "75 1 2 3 1 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 3 528 E1E2E3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "76 1 1 40 0 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 40 0 E4E5E6E7E8E9EAEBECEDEEEFF0F1F2F3F4F5F6F7F8F9FAFBFCFDFEFF000102030405060708090A0BAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "77 0 1 3 0 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 3 528 E7E8E9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "78 1 0 3 1 0 ",
+          "function": "PrefSetPreference",
+          "result": "6 3 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "79 1 0 1 0 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 1 0 EDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "80 1 2 20 1 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 20 0 F0F1F2F3F4F5F6F7F8F9FAFBFCFDFEFF00010203AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "81 0 0 1 3 0 ",
+          "function": "PrefGetPreference",
+          "result": "6 1 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "82 1 0 8 1 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "0 1 0 EDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "83 1 0 20 0 0 ",
+          "function": "PrefSetAppPreferencesV10",
+          "result": "-9 20 0 9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "84 0 2 3 2 1 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "0 3 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "85 1 1 13 2 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "0 40 0 E4E5E6E7E8E9EAEBECEDEEEFF0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "86 0 0 13 3 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 13 0 AEAFB0B1B2B3B4B5B6B7B8B9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "87 1 2 3 0 0 ",
+          "function": "PrefSetAppPreferencesV10",
+          "result": "-9 3 0 B3B4B5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "88 1 2 1 2 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 1 0 08AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "89 1 2 1 1 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "2 1 0 08AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "90 0 1 2 2 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 2 0 0E0FAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "91 1 0 31 3 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "0 3 0 B3B4B5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "92 1 0 40 1 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 40 0 1415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3BAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "93 1 2 2 1 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "2 1 0 08AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "94 0 1 20 3 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "3 1 0 5DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "95 1 1 31 2 0 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "0 40 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "96 0 1 2 1 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 2 0 2021AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "97 1 2 13 0 1 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "0 13 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "98 0 0 20 2 0 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "1 20 0 B9BABBBCBDBEBFC0C1C2C3C4C5C6C7C8C9CACBCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "99 0 2 13 2 0 ",
+          "function": "PrefGetAppPreferences of the size",
+          "result": "2 2 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "100 0 0 2 1 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "2 20 0 B9BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "101 1 2 2 1 1 ",
+          "function": "PrefSetAppPreferencesV10",
+          "result": "-9 2 0 F9FAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "102 1 2 20 3 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 20 0 32333435363738393A3B3C3D3E3F404142434445AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "103 0 2 20 1 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 20 0 35363738393A3B3C3D3E3F404142434445464748AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "104 1 0 1 3 0 ",
+          "function": "PrefSetPreference",
+          "result": "0 1 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "105 0 2 20 2 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "2 2 0 ABACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "106 0 2 8 3 1 ",
+          "function": "PrefGetPreference",
+          "result": "0 8 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "107 0 1 20 2 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 2 0 2021AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "108 1 1 20 2 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 20 0 4445464748494A4B4C4D4E4F5051525354555657AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "109 0 2 40 2 1 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "0 40 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "110 1 1 40 0 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 40 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "111 1 1 8 0 1 ",
+          "function": "PrefSetPreference",
+          "result": "7 8 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "112 1 1 1 1 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 1 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "113 0 2 20 3 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 20 0 35363738393A3B3C3D3E3F404142434445464748AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "114 0 2 3 3 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "2 2 0 ABACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "115 1 0 13 0 0 ",
+          "function": "PrefGetPreference",
+          "result": "7 13 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "116 1 0 8 1 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 8 0 5C5D5E5F60616263AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "117 1 0 40 2 0 ",
+          "function": "PrefSetAppPreferencesV10",
+          "result": "-9 40 0 494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F70AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "118 0 0 8 1 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 8 0 6263646566676869AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "119 0 1 31 0 1 ",
+          "function": "PrefSetPreference",
+          "result": "5 31 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "120 1 0 20 1 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 8 0 5C5D5E5F60616263AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "121 0 0 40 1 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 40 0 6B6C6D6E6F707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "122 0 1 20 1 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "2 2 0 0E0FAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "123 1 2 1 1 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 1 0 71AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "124 1 1 40 0 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 40 528 7475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9BAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "125 0 0 2 0 1 ",
+          "function": "PrefSetAppPreferences of none",
+          "result": "-9 2 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "126 1 2 20 3 1 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "0 20 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "127 0 0 31 3 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "-1 31 528 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "128 1 1 13 0 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "2 20 0 4445464748494A4B4C4D4E4F50AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "129 1 1 20 3 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 20 0 838485868788898A8B8C8D8E8F90919293949596AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "130 1 1 13 3 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 13 0 868788898A8B8C8D8E8F909192AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "131 0 0 31 0 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 31 528 898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "132 0 0 8 0 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 40 0 6B6C6D6E6F707172AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "133 1 1 1 2 0 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "0 1 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "134 1 2 1 3 0 ",
+          "function": "PrefGetPreference",
+          "result": "0 1 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "135 0 0 13 3 0 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "0 13 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "136 0 2 3 3 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 20 0 353637AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "137 0 1 40 1 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 40 0 9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3B4B5B6B7B8B9BABBBCBDBEBFC0C1C2AAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "138 1 2 1 2 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 1 0 71AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "139 0 1 31 0 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 40 0 9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3B4B5B6B7B8B9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "140 1 0 20 1 1 ",
+          "function": "PrefGetAppPreferences",
+          "result": "2 40 0 494A4B4C4D4E4F505152535455565758595A5B5CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "141 1 1 13 0 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 13 0 A7A8A9AAABACADAEAFB0B1B2B3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "142 1 1 2 0 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "0 13 0 A7A8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "143 1 2 31 0 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 20 0 F0F1F2F3F4F5F6F7F8F9FAFBFCFDFEFF00010203AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "144 1 1 20 2 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 20 0 B0B1B2B3B4B5B6B7B8B9BABBBCBDBEBFC0C1C2C3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "145 1 2 13 2 0 ",
+          "function": "PrefGetAppPreferences",
+          "result": "1 20 0 F0F1F2F3F4F5F6F7F8F9FAFBFCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "146 1 0 8 3 0 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 8 0 B6B7B8B9BABBBCBDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "147 0 1 2 2 0 ",
+          "function": "PrefGetAppPreferencesV10",
+          "result": "0 2 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "148 1 1 31 0 1 ",
+          "function": "PrefSetAppPreferences of none",
+          "result": "-9 31 0 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "args": "149 1 0 8 0 1 ",
+          "function": "PrefSetAppPreferences",
+          "result": "-9 8 0 BFC0C1C2C3C4C5C6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1,0 +1,1034 @@
+{
+  "case": "evtzoo3",
+  "caseHash": "sha256:76ea58637e27965d1b8f0d0d4e7109ceaf6ad3def2bf8255151708c2b782b578",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "0 0 0 80 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "1 0 0 160 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "2 0 0 433 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "3 1 1 219 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "4 0 2 528 0 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "5 0 1 157 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "6 0 1 154 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "7 2 2 483 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 0 80 |1 1 0 "
+        },
+        {
+          "args": "8 0 2 273 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "9 1 2 935 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 0 160 |1 1 0 "
+        },
+        {
+          "args": "10 1 0 109 0 ",
+          "function": "EvtWakeup",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "11 0 1 111 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "12 1 2 542 0 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "13 2 1 337 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "14 0 2 130 0 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "15 1 1 149 1 ",
+          "function": "EvtGetEvent",
+          "result": "24576 0 433 |1 0 1 "
+        },
+        {
+          "args": "16 0 2 614 0 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "17 1 2 244 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "18 0 2 110 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "19 1 2 754 0 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "20 0 0 515 0 ",
+          "function": "EvtWakeup",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "21 2 1 202 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "22 1 2 476 1 ",
+          "function": "EvtGetEvent",
+          "result": "24576 1 154 |1 1 0 "
+        },
+        {
+          "args": "23 1 2 628 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "24 0 0 275 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "25 2 2 424 0 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "26 2 0 175 1 ",
+          "function": "EvtGetEvent",
+          "result": "24576 1 111 |1 1 0 "
+        },
+        {
+          "args": "27 1 2 892 0 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "28 2 1 647 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "29 2 0 287 1 ",
+          "function": "EvtGetEvent",
+          "result": "24577 2 542 |1 1 0 "
+        },
+        {
+          "args": "30 1 0 428 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 1 337 |1 1 0 "
+        },
+        {
+          "args": "31 1 1 358 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "32 1 1 548 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "33 0 2 919 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "34 2 0 506 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 2 919 |1 1 0 "
+        },
+        {
+          "args": "35 1 2 793 0 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "36 0 2 790 1 ",
+          "function": "EvtGetEvent",
+          "result": "24577 2 628 |1 1 0 "
+        },
+        {
+          "args": "37 0 1 618 0 ",
+          "function": "EvtFlushPenQueue",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "38 0 1 522 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "39 1 1 764 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "40 2 0 358 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "41 0 0 490 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 0 275 |1 1 0 "
+        },
+        {
+          "args": "42 2 1 990 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "43 2 0 904 0 ",
+          "function": "EvtFlushPenQueue",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "44 2 2 608 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 2 424 |1 1 0 "
+        },
+        {
+          "args": "45 2 2 915 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "46 2 1 233 0 ",
+          "function": "EvtGetEvent",
+          "result": "24577 1 764 |1 1 0 "
+        },
+        {
+          "args": "47 2 0 62 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "48 2 2 54 0 ",
+          "function": "EvtGetEvent",
+          "result": "24577 1 548 |1 1 0 "
+        },
+        {
+          "args": "49 0 2 814 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "50 0 0 410 0 ",
+          "function": "EvtGetEvent",
+          "result": "24577 2 793 |1 1 0 "
+        },
+        {
+          "args": "51 1 0 637 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "52 1 0 394 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "53 0 2 859 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 1 522 |1 1 0 "
+        },
+        {
+          "args": "54 2 2 753 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "55 1 0 109 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "56 2 1 334 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 1 990 |1 1 0 "
+        },
+        {
+          "args": "57 2 0 805 0 ",
+          "function": "EvtWakeup",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "58 0 1 877 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "59 1 1 384 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "60 1 1 180 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "61 2 0 803 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 2 915 |1 1 0 "
+        },
+        {
+          "args": "62 1 0 756 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 0 62 |1 1 0 "
+        },
+        {
+          "args": "63 0 0 710 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "64 1 2 998 0 ",
+          "function": "EvtFlushPenQueue",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "65 2 1 322 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "66 0 2 528 0 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "67 0 1 21 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 2 814 |1 1 0 "
+        },
+        {
+          "args": "68 2 1 291 1 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "69 2 1 76 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "70 0 2 666 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "71 1 0 587 1 ",
+          "function": "EvtFlushPenQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "72 2 2 382 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "73 1 0 607 1 ",
+          "function": "EvtWakeup",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "74 0 2 80 0 ",
+          "function": "EvtGetEvent",
+          "result": "24577 0 109 |1 1 0 "
+        },
+        {
+          "args": "75 0 2 501 1 ",
+          "function": "EvtGetEvent",
+          "result": "24576 1 877 |1 1 0 "
+        },
+        {
+          "args": "76 2 2 871 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "77 1 1 807 0 ",
+          "function": "EvtGetEvent",
+          "result": "24577 1 180 |1 1 0 "
+        },
+        {
+          "args": "78 2 2 694 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "79 2 2 723 1 ",
+          "function": "EvtGetPen",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "80 0 2 143 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "81 2 0 961 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "82 0 0 95 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 2 528 |1 1 0 "
+        },
+        {
+          "args": "83 0 1 786 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "84 2 2 101 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "85 1 0 876 1 ",
+          "function": "EvtGetEvent",
+          "result": "24578 1 76 |1 1 0 "
+        },
+        {
+          "args": "86 0 2 769 1 ",
+          "function": "EvtGetEvent",
+          "result": "24576 2 666 |1 1 0 "
+        },
+        {
+          "args": "87 2 2 904 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "88 1 0 497 1 ",
+          "function": "EvtGetEvent",
+          "result": "24578 2 871 |1 1 0 "
+        },
+        {
+          "args": "89 0 2 753 0 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "90 2 2 122 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "91 1 0 629 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "92 1 0 532 1 ",
+          "function": "EvtGetEvent",
+          "result": "24578 2 694 |1 1 0 "
+        },
+        {
+          "args": "93 2 0 101 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 0 961 |1 1 0 "
+        },
+        {
+          "args": "94 0 0 989 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "95 0 0 638 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "96 0 1 668 1 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "97 1 2 747 0 ",
+          "function": "EvtGetPen",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "98 0 0 306 1 ",
+          "function": "EvtGetEvent",
+          "result": "24576 1 786 |1 0 1 "
+        },
+        {
+          "args": "99 1 1 9 1 ",
+          "function": "EvtFlushPenQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "100 2 2 865 0 ",
+          "function": "EvtWakeup",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "101 2 0 906 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "102 1 1 505 1 ",
+          "function": "EvtGetEvent",
+          "result": "24578 2 904 |1 0 1 "
+        },
+        {
+          "args": "103 1 0 280 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "104 1 2 82 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "105 1 0 616 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "106 1 1 485 1 ",
+          "function": "EvtFlushPenQueue",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "107 1 1 487 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "108 0 2 340 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "109 1 2 12 0 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "110 2 0 641 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 2 753 |1 0 1 "
+        },
+        {
+          "args": "111 1 1 380 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "112 1 1 617 0 ",
+          "function": "EvtGetEvent",
+          "result": "24577 0 629 |1 1 0 "
+        },
+        {
+          "args": "113 2 1 773 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "114 1 1 997 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "115 1 1 682 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 0 906 |1 1 0 "
+        },
+        {
+          "args": "116 1 1 323 0 ",
+          "function": "EvtGetEvent",
+          "result": "24577 2 82 |1 1 0 "
+        },
+        {
+          "args": "117 1 0 686 0 ",
+          "function": "EvtGetEvent",
+          "result": "24577 0 616 |1 1 0 "
+        },
+        {
+          "args": "118 1 1 973 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "119 1 2 988 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "120 0 2 467 1 ",
+          "function": "EvtGetEvent",
+          "result": "24578 1 773 |1 1 0 "
+        },
+        {
+          "args": "121 1 1 460 1 ",
+          "function": "EvtGetEvent",
+          "result": "24577 1 997 |1 1 0 "
+        },
+        {
+          "args": "122 2 0 45 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "123 1 2 738 1 ",
+          "function": "EvtFlushPenQueue",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "124 2 0 717 0 ",
+          "function": "EvtGetEvent",
+          "result": "24577 1 973 |1 1 0 "
+        },
+        {
+          "args": "125 2 0 925 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "126 0 0 935 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 0 45 |1 1 0 "
+        },
+        {
+          "args": "127 0 0 653 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "128 1 2 879 0 ",
+          "function": "EvtGetEvent",
+          "result": "4 113 0 0 |1 1 0 "
+        },
+        {
+          "args": "129 0 0 368 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "130 0 2 929 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "131 0 1 771 0 ",
+          "function": "EvtGetEvent",
+          "result": "4 97 988 1 |1 1 0 "
+        },
+        {
+          "args": "132 2 2 286 0 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |0 0 1 "
+        },
+        {
+          "args": "133 0 1 437 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "134 1 1 783 1 ",
+          "function": "EvtGetEvent",
+          "result": "4 118 0 0 |0 0 1 "
+        },
+        {
+          "args": "135 1 1 626 1 ",
+          "function": "EvtGetEvent",
+          "result": "0 |0 0 1 "
+        },
+        {
+          "args": "136 2 1 360 1 ",
+          "function": "EvtWakeup",
+          "result": "0 |0 0 1 "
+        },
+        {
+          "args": "137 2 2 412 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "138 1 1 749 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "139 1 1 125 0 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "140 1 1 664 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "141 2 2 717 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "142 0 0 793 0 ",
+          "function": "EvtGetPen",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "143 2 1 433 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 2 412 |1 0 1 "
+        },
+        {
+          "args": "144 0 0 3 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "145 0 2 675 0 ",
+          "function": "EvtGetEvent",
+          "result": "24577 1 664 |1 0 1 "
+        },
+        {
+          "args": "146 0 1 154 0 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "147 2 1 36 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 2 717 |1 0 1 "
+        },
+        {
+          "args": "148 2 2 230 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 0 3 |1 0 1 "
+        },
+        {
+          "args": "149 0 2 135 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 1 154 |0 0 1 "
+        },
+        {
+          "args": "150 1 0 636 0 ",
+          "function": "EvtGetEvent",
+          "result": "0 |0 0 1 "
+        },
+        {
+          "args": "151 1 1 722 0 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |0 0 1 "
+        },
+        {
+          "args": "152 0 0 580 0 ",
+          "function": "EvtGetPen",
+          "result": "0 |0 0 1 "
+        },
+        {
+          "args": "153 0 1 222 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "154 0 0 831 0 ",
+          "function": "EvtGetEvent",
+          "result": "4 111 0 0 |0 0 1 "
+        },
+        {
+          "args": "155 0 2 216 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "156 1 2 464 0 ",
+          "function": "EvtWakeup",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "157 1 0 131 0 ",
+          "function": "EvtFlushPenQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "158 0 1 995 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "159 0 1 885 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 2 216 |1 0 1 "
+        },
+        {
+          "args": "160 1 1 815 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "161 1 2 19 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "162 2 1 228 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "163 0 2 556 1 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "164 0 2 884 0 ",
+          "function": "EvtGetPen",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "165 2 1 267 1 ",
+          "function": "EvtGetEvent",
+          "result": "24576 1 995 |0 0 1 "
+        },
+        {
+          "args": "166 2 2 533 0 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 0 1 "
+        },
+        {
+          "args": "167 1 0 866 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "168 2 2 289 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "169 2 0 851 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "170 0 2 319 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "171 0 1 72 0 ",
+          "function": "EvtWakeup",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "172 2 1 417 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "173 0 1 215 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "174 0 0 999 1 ",
+          "function": "EvtFlushPenQueue",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "175 1 1 577 1 ",
+          "function": "EvtGetEvent",
+          "result": "24578 2 533 |1 1 0 "
+        },
+        {
+          "args": "176 2 1 303 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "177 1 1 281 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 2 319 |1 1 0 "
+        },
+        {
+          "args": "178 2 1 961 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "179 0 2 937 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 1 215 |1 1 0 "
+        },
+        {
+          "args": "180 0 2 612 1 ",
+          "function": "EvtGetEvent",
+          "result": "24578 1 303 |1 1 0 "
+        },
+        {
+          "args": "181 1 1 953 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "182 0 1 462 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 1 961 |1 1 0 "
+        },
+        {
+          "args": "183 0 0 458 1 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "184 0 1 803 0 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "185 1 2 760 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "186 2 1 103 0 ",
+          "function": "EvtGetEvent",
+          "result": "24576 0 458 |1 1 0 "
+        },
+        {
+          "args": "187 2 0 318 1 ",
+          "function": "EvtFlushPenQueue",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "188 0 0 285 1 ",
+          "function": "EvtGetEvent",
+          "result": "4 105 866 0 |1 1 0 "
+        },
+        {
+          "args": "189 1 0 151 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "190 1 2 696 0 ",
+          "function": "EvtAddUniqueEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "191 2 0 148 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "192 2 2 988 1 ",
+          "function": "EvtEnqueueKey",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "193 0 2 403 1 ",
+          "function": "EvtGetEvent",
+          "result": "24577 2 696 |1 1 0 "
+        },
+        {
+          "args": "194 2 1 708 0 ",
+          "function": "EvtGetEvent",
+          "result": "24578 0 148 |1 1 0 "
+        },
+        {
+          "args": "195 0 1 987 1 ",
+          "function": "EvtGetEvent",
+          "result": "4 100 289 1 |1 1 0 "
+        },
+        {
+          "args": "196 1 2 609 1 ",
+          "function": "EvtAddEventToQueue",
+          "result": "-9 |1 1 0 "
+        },
+        {
+          "args": "197 0 1 22 0 ",
+          "function": "EvtWakeup",
+          "result": "0 |1 1 0 "
+        },
+        {
+          "args": "198 0 0 754 0 ",
+          "function": "EvtFlushKeyQueue",
+          "result": "0 |1 0 1 "
+        },
+        {
+          "args": "199 0 1 696 1 ",
+          "function": "EvtWakeup",
+          "result": "0 |1 0 1 "
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

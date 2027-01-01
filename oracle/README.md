@@ -1191,6 +1191,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `wincalls`, `wincalls2` | 55 drawing calls each in a pseudo-random order: lines, rectangles, frames, text, copies, scrolls, clips, patterns, in the form's window, a framed one and one off the screen; and the screen after every one |
 | `patternplace` | Where a pattern, a gray line and frame and an underline count their dots from, in windows at even and odd corners and off the screen; and text underlined over black |
 | `patternleft` | The pattern that lines, frames, text, a field, selector triggers and a form drawn in gray leave for the next fill |
+| `evtzoo`, `evtzoo2`, `evtzoo3` | 200 calls each in a pseudo-random order on the queues of events, keys and the pen, no form shown: added, added in place of their like, asked after, flushed and taken |
+| `prefzoo`, `prefzoo2`, `prefzoo3` | 150 calls each in a pseudo-random order on two programs' preferences, by the calls of 3.0 and of 1.0, in every size and version, and on the system's choices; the last error after each |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |
 | `reszoo`, `reszoo2`, `reszoo3`, `reszoo4` | 150 calls each in a pseudo-random order on the resources of two open databases: made, resized, renamed, moved between them, removed, and sought in one and in all; the last error and every resource after each |

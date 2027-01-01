@@ -2848,7 +2848,11 @@ the last opened first, where PalmLoom asked the last alone, and
 the last error each time. What every other call of the data manager leaves
 of the last error was asked then (`lasterr2`): those that open a database,
 find one or ask for a record set it, a sort among them, and the rest leave
-it be.
+it be. Events and keys queued, replaced, flushed and taken with no form
+shown (`evtzoo`, three seeds) agreed at once, and programs' preferences
+and the system's (`prefzoo`, three seeds) in all but the last error: each
+call opens the preferences' database, which clears it, and looks for a
+resource, which sets it where there is none yet.
 
 ## Risks
 

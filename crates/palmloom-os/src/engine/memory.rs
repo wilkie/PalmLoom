@@ -692,8 +692,11 @@ impl Engine {
     /// first, which leaves the two free apart from each other and from the
     /// free run before them, so that the program's next chunk is made below
     /// [read out: Palm III ROM 3.0 +$251C2, +$17266, +$1733A, +$17820,
-    /// +$1787C; measured: case:prefheap].
+    /// +$1787C; measured: case:prefheap]. The last error gone with it, as
+    /// `DmOpenDatabaseByTypeCreator` leaves none [read out: +$1D1EE;
+    /// measured: case:prefzoo].
     pub(super) fn preferences_opened(&mut self) -> Answer {
+        self.set_last_error(0);
         let made = OPEN_CHUNKS.map(|size| self.new_chunk(DYNAMIC, size, None));
         for at in made.into_iter().rev().flatten() {
             self.heaps[DYNAMIC].release(at);
