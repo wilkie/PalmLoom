@@ -3101,8 +3101,18 @@ dialog shown by one: ours gave that first. An alarm of a program installed
 that does not run was refused before the last change and is measured now,
 its alert shown over the program that waits (cases `almsoon`,
 `almtogether`, `almother1`, `almother2`). One that looks for its database's
-ID where it never kept it stops the device, and ours.
+ID where it never kept it stops the device; ours stops for two of the three
+met, and goes on for one.
 
+An alarm goes off in a program that asks for events with no time to wait,
+as a game does over and over: ours looked for one only as it waited, and
+there it never came (case `almpoll`). And the Launcher's Info reads the
+header of every program installed, not the first alone: ours stopped at the
+second's (case `corpus/launcherinfotwo`; its Delete and its Category with
+two installed agree, `corpus/launcherdeletetwo`,
+`corpus/launchercategorytwo`).
+
+## Risks
 
 
 | Risk | Why it matters | What retires it |

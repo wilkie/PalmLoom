@@ -1768,14 +1768,11 @@ impl Engine {
         Ok(id)
     }
 
-    /// The header and the resources of a program installed beside the one
-    /// a case is of; none of any other database.
-    pub(super) fn ram_program(&self, id: u32) -> Result<Option<super::OwnProgram>, Stop> {
-        let Some(held) = self.dm.databases.iter().find(|held| held.id == id && !held.resources.is_empty()) else {
-            return Ok(None);
-        };
+    /// The header of a database made in RAM.
+    pub(super) fn ram_header(&self, id: u32) -> Option<palmloom_pdb::Header> {
+        let held = self.dm.databases.iter().find(|held| held.id == id)?;
         let [created, modified, backed_up] = held.dates;
-        let header = palmloom_pdb::Header {
+        Some(palmloom_pdb::Header {
             name: held.name.clone(),
             attributes: held.attributes,
             version: held.version,
@@ -1783,11 +1780,22 @@ impl Engine {
             modified,
             backed_up,
             modification_number: held.modification,
-            app_info: 0,
-            sort_info: 0,
+            app_info: held.app_info.map_or(0, |handle| handle | 1),
+            sort_info: held.sort_info.map_or(0, |handle| handle | 1),
             kind: palmloom_pdb::FourCc(held.kind.to_be_bytes()),
             creator: palmloom_pdb::FourCc(held.creator.to_be_bytes()),
             unique_id_seed: held.next_id,
+        })
+    }
+
+    /// The header and the resources of a program installed beside the one
+    /// a case is of; none of any other database.
+    pub(super) fn ram_program(&self, id: u32) -> Result<Option<super::OwnProgram>, Stop> {
+        let Some(held) = self.dm.databases.iter().find(|held| held.id == id && !held.resources.is_empty()) else {
+            return Ok(None);
+        };
+        let Some(header) = self.ram_header(id) else {
+            return Ok(None);
         };
         let mut resources = Vec::new();
         for resource in &held.resources {
@@ -1949,16 +1957,17 @@ impl Engine {
     }
 
     /// `MemPtr MemLocalIDToLockedPtr(LocalID local, UInt16 cardNo)`: of a
-    /// handle's local ID, its chunk locked; of the probe's database's ID,
-    /// its header, as the Launcher reads a program's version without a
-    /// version resource [measured: case:dbheader].
+    /// handle's local ID, its chunk locked; of a database's ID in RAM, its
+    /// header, as the Launcher reads a program's version without a version
+    /// resource [measured: case:dbheader, the probe's own;
+    /// case:corpus/launcherinfotwo, another's].
     pub(super) fn mem_local_id_to_locked_ptr(&mut self) -> Answer {
         let local = self.arg32(0)?;
         if local == 0 {
             return no_header();
         }
-        if local == super::launched::SELF {
-            self.cpu.registers.a[0] = self.own_header_chunk()?;
+        if local == super::launched::SELF || self.ram_header(local).is_some() {
+            self.cpu.registers.a[0] = self.header_chunk(local)?;
             return Ok(());
         }
         // Of a handle, as MAM locks one before it is its app info, its

@@ -350,22 +350,28 @@ impl Engine {
     }
 
     /// Whether an address is where a resource got is.
-    /// The probe's database's header, a chunk of its own made the first
-    /// time it is asked for: its name, its attributes open, its version,
+    /// The header of the probe's database, or of another in RAM, a chunk of
+    /// its own made the first time it is asked for: its name, its attributes, open where it is, its version,
     /// dates, modification number, app info and sort info, type and
     /// creator [measured: case:dbheader], in the 78 bytes of a database's
     /// header; the rest nought. Kept as a resource's is, its unlocking
     /// answered.
-    pub(super) fn own_header_chunk(&mut self) -> Result<u32, Stop> {
+    pub(super) fn header_chunk(&mut self, id: u32) -> Result<u32, Stop> {
         const HEADER: [u8; 4] = *b"\0hdr";
-        let key = (HEADER, 0, SELF);
-        if let Some((handle, _)) = self.got.iter().find(|(_, of)| **of == key) {
-            return self.read32(*handle);
+        let key = (HEADER, 0, id);
+        let kept = self.got.iter().find(|(_, of)| **of == key).map(|(&handle, _)| handle);
+        let (header, open) = match self.ram_header(id) {
+            Some(header) => (header, self.running == Some(id)),
+            None => (self.own.0.clone(), true),
+        };
+        if let Some(handle) = kept
+            && id == SELF
+        {
+            return self.read32(handle);
         }
-        let header = self.own.0.clone();
         let mut bytes = vec![0; 78];
         bytes[..header.name.len().min(31)].copy_from_slice(&header.name[..header.name.len().min(31)]);
-        bytes[32..34].copy_from_slice(&(header.attributes | ATTRIBUTE_OPEN).to_be_bytes());
+        bytes[32..34].copy_from_slice(&(header.attributes | if open { ATTRIBUTE_OPEN } else { 0 }).to_be_bytes());
         bytes[34..36].copy_from_slice(&header.version.to_be_bytes());
         let longs = [
             header.created,
@@ -379,6 +385,12 @@ impl Engine {
         ];
         for (index, long) in longs.into_iter().enumerate() {
             bytes[36 + index * 4..40 + index * 4].copy_from_slice(&long.to_be_bytes());
+        }
+        // Another's may have changed since: written again.
+        if let Some(handle) = kept {
+            let at = self.read32(handle)?;
+            self.write(at, &bytes)?;
+            return Ok(at);
         }
         let at = self.chunk(bytes.len() as u32)?;
         self.write(at, &bytes)?;

@@ -1500,6 +1500,26 @@ impl Engine {
         Ok(())
     }
 
+    /// The pen gone down: its point, and the tap count left as it was.
+    fn give_pen_down(&mut self, at: u32, (left, top): (i16, i16)) -> Answer {
+        let (x, y) = self.pen_put_down();
+        let point = (x - left, y - top);
+        self.events.said_down = true;
+        self.events.entered_for_pen = false;
+        // Where it went down, on the display [measured:
+        // case:menus#Options].
+        self.events.start = (x, y);
+        self.events.last = point;
+        if self.events.pen_left == PenLeft::Lifted {
+            self.events.pen_left = PenLeft::Nothing;
+            self.events.touch = Some((x, y, self.events.ticks));
+        }
+        self.write16(at, PEN_DOWN)?;
+        self.write(at + 2, &[1])?;
+        self.write16(at + 4, point.0 as u16)?;
+        self.write16(at + 6, point.1 as u16)
+    }
+
     /// The first key queued given as the event: whether there was one.
     fn key_given(&mut self, at: u32) -> Result<bool, super::Stop> {
         let Some(key) = self.events.keys.pop_front() else {
@@ -1548,29 +1568,18 @@ impl Engine {
         }
         let (left, top) = self.active_origin()?;
         if down && !self.events.said_down {
-            // Down: its point, and the tap count left as it was.
-            let (x, y) = self.pen_put_down();
-            let point = (x - left, y - top);
-            self.events.said_down = true;
-            self.events.entered_for_pen = false;
-            // Where it went down, on the display [measured:
-            // case:menus#Options].
-            self.events.start = (x, y);
-            self.events.last = point;
-            if self.events.pen_left == PenLeft::Lifted {
-                self.events.pen_left = PenLeft::Nothing;
-                self.events.touch = Some((x, y, self.events.ticks));
-            }
-            self.write16(at, PEN_DOWN)?;
-            self.write(at + 2, &[1])?;
-            self.write16(at + 4, point.0 as u16)?;
-            return self.write16(at + 6, point.1 as u16);
+            return self.give_pen_down(at, (left, top));
         }
         if down && self.events.said_down && self.pen_moved(at, timeout, (left, top))? {
             return Ok(());
         }
         if !down && self.events.said_down {
             return self.give_pen_up(at, (left, top));
+        }
+        // An alarm come due goes off as the event is asked for, with a time
+        // to wait or none [read out: +$169AC; measured: case:almpoll].
+        if self.alarms_due()? && self.key_given(at)? {
+            return Ok(());
         }
         let asked = timeout;
         let Some(timeout) = self.blink_wait(timeout)? else {
