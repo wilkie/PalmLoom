@@ -415,3 +415,10 @@ configuration = "iii-30-install"
 where = { function = "drawn", args = "p13" }
 kind = "gap"
 reason = "The game waits in some 25,000 delays of a hundred microseconds while it draws, and ours take 5 clocks more each of 2,360, 0.4 of a tick by the eighth second and 0.7 by the sixteenth (traced, delay by delay; its delays of 20 and 50 milliseconds agree). After a tick's interrupt more of ours miss a turn of the timer and wait for the next; why is not found."
+
+[[gap]]
+case = "corpus/mazeracekeys2"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p6" }
+kind = "gap"
+reason = "The game waits five ticks at a time and moves by the ticks gone by. PalmLoom's comes to its waits 0.35 of a tick sooner than the reference's, 0.22 of it in one SysQSort of 362 walls (22.63 ticks for 22.85, traced; case:trapcost41 has the sort's own cost, so the program's comparison is what differs), and one wait, 742 ticks on, ends on the other side of an edge."

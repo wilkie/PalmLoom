@@ -1,0 +1,214 @@
+{
+  "case": "trapcost47",
+  "caseHash": "sha256:740658e6b0ddb398307edc94d93f87380c9b4f703e2fe68cb6307102ec78aa0a",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "drawn 40 40 to 40 40",
+          "function": "ticks",
+          "result": "57"
+        },
+        {
+          "args": "drawn 40 40 to 40 41",
+          "function": "ticks",
+          "result": "49"
+        },
+        {
+          "args": "drawn 40 40 to 40 43",
+          "function": "ticks",
+          "result": "50"
+        },
+        {
+          "args": "drawn 40 40 to 40 46",
+          "function": "ticks",
+          "result": "52"
+        },
+        {
+          "args": "erased 40 40 to 40 46",
+          "function": "ticks",
+          "result": "56"
+        },
+        {
+          "args": "drawn 40 40 to 40 60",
+          "function": "ticks",
+          "result": "61"
+        },
+        {
+          "args": "drawn 40 40 to 40 100",
+          "function": "ticks",
+          "result": "86"
+        },
+        {
+          "args": "drawn 40 40 to 40 140",
+          "function": "ticks",
+          "result": "111"
+        },
+        {
+          "args": "drawn 43 40 to 43 46",
+          "function": "ticks",
+          "result": "52"
+        },
+        {
+          "args": "drawn 47 40 to 47 60",
+          "function": "ticks",
+          "result": "61"
+        },
+        {
+          "args": "erased 47 40 to 47 60",
+          "function": "ticks",
+          "result": "65"
+        },
+        {
+          "args": "drawn 40 46 to 40 40",
+          "function": "ticks",
+          "result": "52"
+        },
+        {
+          "args": "drawn 40 0 to 40 6",
+          "function": "ticks",
+          "result": "52"
+        },
+        {
+          "args": "drawn 40 150 to 40 200",
+          "function": "ticks",
+          "result": "62"
+        },
+        {
+          "args": "drawn 40 40 to 41 40",
+          "function": "ticks",
+          "result": "57"
+        },
+        {
+          "args": "drawn 40 40 to 46 40",
+          "function": "ticks",
+          "result": "57"
+        },
+        {
+          "args": "erased 40 40 to 46 40",
+          "function": "ticks",
+          "result": "61"
+        },
+        {
+          "args": "drawn 43 40 to 49 40",
+          "function": "ticks",
+          "result": "58"
+        },
+        {
+          "args": "drawn 40 40 to 100 40",
+          "function": "ticks",
+          "result": "60"
+        },
+        {
+          "args": "drawn 43 40 to 103 40",
+          "function": "ticks",
+          "result": "59"
+        },
+        {
+          "args": "drawn 0 40 to 159 40",
+          "function": "ticks",
+          "result": "61"
+        },
+        {
+          "args": "drawn 103 40 to 43 40",
+          "function": "ticks",
+          "result": "60"
+        },
+        {
+          "args": "erased 103 40 to 43 40",
+          "function": "ticks",
+          "result": "64"
+        },
+        {
+          "args": "drawn 150 40 to 200 40",
+          "function": "ticks",
+          "result": "65"
+        },
+        {
+          "args": "drawn 40 40 to 41 41",
+          "function": "ticks",
+          "result": "61"
+        },
+        {
+          "args": "drawn 40 40 to 46 46",
+          "function": "ticks",
+          "result": "117"
+        },
+        {
+          "args": "drawn 40 40 to 60 60",
+          "function": "ticks",
+          "result": "271"
+        },
+        {
+          "args": "drawn 40 40 to 60 43",
+          "function": "ticks",
+          "result": "268"
+        },
+        {
+          "args": "erased 40 40 to 60 43",
+          "function": "ticks",
+          "result": "272"
+        },
+        {
+          "args": "drawn 40 40 to 43 60",
+          "function": "ticks",
+          "result": "269"
+        },
+        {
+          "args": "drawn 40 40 to 60 50",
+          "function": "ticks",
+          "result": "270"
+        },
+        {
+          "args": "drawn 40 40 to 50 60",
+          "function": "ticks",
+          "result": "270"
+        },
+        {
+          "args": "drawn 60 60 to 40 40",
+          "function": "ticks",
+          "result": "272"
+        },
+        {
+          "args": "drawn 60 40 to 40 60",
+          "function": "ticks",
+          "result": "272"
+        },
+        {
+          "args": "erased 60 40 to 40 60",
+          "function": "ticks",
+          "result": "276"
+        },
+        {
+          "args": "drawn 150 150 to 170 170",
+          "function": "ticks",
+          "result": "160"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

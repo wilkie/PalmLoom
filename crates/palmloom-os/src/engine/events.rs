@@ -970,6 +970,12 @@ impl Engine {
         self.events.active = 0;
     }
 
+    /// The `nilEvent` `EvtWakeup` has coming, taken by a wait of the
+    /// system's own [measured: case:wakeinside].
+    pub(super) fn wakeup_taken(&mut self) {
+        self.events.small.woken = false;
+    }
+
     /// The window events made so far taken by a dialog's own loop.
     pub(super) fn events_taken_by_dialog(&mut self) {
         self.events.changes.clear();

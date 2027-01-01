@@ -2699,6 +2699,7 @@ impl Engine {
     /// The insertion point taken away while the list is up, and put back
     /// as it was after [read out: +$423EA, +$426D0, `LstPopupList`].
     pub(super) fn popup_list(&mut self, list: u32) -> Result<Option<u16>, Stop> {
+        self.wakeup_taken();
         let insertion = self.inspt.enabled;
         self.insertion_enable(false)?;
         self.queued_events_taken();
@@ -4978,6 +4979,7 @@ impl Engine {
     /// pen comes down in the rectangle given, keys typed into its field
     /// with the focus.
     pub(super) fn dialog_wait(&mut self, form: u32, within: Option<[i32; 4]>) -> Result<Waited, Stop> {
+        self.wakeup_taken();
         let ([left, top, _, _], _) = self.window_rectangles(form)?;
         let (chosen, point) = loop {
             // The program asked to stop, the keyboard over the dialog left

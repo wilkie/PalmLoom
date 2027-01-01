@@ -1,6 +1,6 @@
 {
   "case": "corpus/3ddemokeys",
-  "caseHash": "sha256:aac76f531e224728b3339722b030e10f8baefe6958fb78f71c1b5d386bb06e86",
+  "caseHash": "sha256:6c58690db182bc7788e680bac4edcbaa3437035f3f488b9a8246c4126d9fa08f",
   "configuration": "iii-30-install",
   "observations": {
     "records": {
@@ -208,7 +208,7 @@
       "button": "down"
     },
     {
-      "at": 24.25,
+      "at": 24.29,
       "button": "down"
     },
     {

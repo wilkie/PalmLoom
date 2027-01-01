@@ -1646,6 +1646,22 @@ impl Engine {
         Ok(self.window(0)?.clip)
     }
 
+    /// What a line between two points of the draw window shows there: how
+    /// many columns and rows of it its clip leaves, how many words of the
+    /// window's bits they span, and whether any of it is left out.
+    pub(super) fn line_shown(&self, from: (i32, i32), to: (i32, i32)) -> Result<(i32, i32, i32, bool), Stop> {
+        let window = self.window(0)?;
+        let clip = window.clip;
+        let within = |a: i32, b: i32, low: i32, high: i32| (a.min(b).max(low), a.max(b).min(high));
+        let (left, right) = within(from.0, to.0, clip.left.max(0), clip.right.min(window.width) - 1);
+        let (top, bottom) = within(from.1, to.1, clip.top.max(0), clip.bottom.min(window.height) - 1);
+        let (columns, rows) = ((right - left + 1).max(0), (bottom - top + 1).max(0));
+        let at = window.origin.0;
+        let words = (at + right).div_euclid(16) - (at + left).div_euclid(16) + 1;
+        let whole = columns > (from.0 - to.0).abs() && rows > (from.1 - to.1).abs();
+        Ok((columns, rows, words, !whole))
+    }
+
     /// Whether the draw window is off the screen, for what drawing costs.
     pub(super) fn drawing_offscreen(&self) -> Result<bool, Stop> {
         Ok(self.window(0)?.offscreen)

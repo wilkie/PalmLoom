@@ -523,8 +523,8 @@ impl Engine {
                     _ => 6_300.0 + 1_030.0 * f64::from(across.max(down)),
                 }
             }
-            // WinEraseLine: as WinDrawLine.
-            0xA215 => self.line_cost()?,
+            // WinEraseLine: as WinDrawLine, and 355 more (case:trapcost47).
+            0xA215 => 355.0 + self.line_cost()?,
             0xA27C => 42_000.0,
             0xA036 => 5_150.0,
             0xA2A9 => 299_200.0,
@@ -641,17 +641,32 @@ impl Engine {
         Ok(1_060.0 + 795.0 * f64::from(digits))
     }
 
-    /// `WinDrawLine`: 4,612 for a dot, and a pixel more 2.63 across, 44.46
-    /// down, and 896 of the longer side aslant (101 pixels across and down,
-    /// and 100 by 50: one slope only measured).
+    /// `WinDrawLine`, traced whole (case:trapcost47): down, 3,817 and 52 a
+    /// row; across, 4,612 in one word of the window's bits, 119 more in two
+    /// and 26 for each past them; aslant, 3,174, 893 a step of its longer
+    /// side and 18 of its shorter, 14 past half of the longer; a little more
+    /// to the left or up; and 680 where the clip leaves any out.
     pub(super) fn line_cost(&self) -> Result<f64, super::Stop> {
-        let (across, down) = self.line_extent()?;
-        let per = match (across, down) {
-            (_, 0) => 2.63,
-            (0, _) => 44.46,
-            _ => 896.0,
+        let point = |at: u32| -> Result<(i32, i32), super::Stop> {
+            Ok((i32::from(self.arg16(at)? as i16), i32::from(self.arg16(at + 2)? as i16)))
         };
-        Ok(4_612.0 + per * f64::from(across.max(down)))
+        let (from, to) = (point(0)?, point(4)?);
+        let (columns, rows, words, cut) = self.line_shown(from, to)?;
+        let drawn = if from.1 == to.1 {
+            let more = if words > 1 { 119.0 + 26.0 * f64::from(words - 2) } else { 0.0 };
+            let left = if to.0 < from.0 { 40.0 } else { 0.0 };
+            4_612.0 + more + left
+        } else if from.0 == to.0 {
+            3_817.0 + 52.0 * f64::from(rows)
+        } else {
+            let longer = (from.0 - to.0).abs().max((from.1 - to.1).abs()) + 1;
+            let (long, short) = (columns.max(rows), columns.min(rows));
+            let up = if to.1 < from.1 { 70.0 } else if rows > columns { 40.0 } else { 0.0 };
+            let (half, across) = (f64::from(long / 2), f64::from(short - 1));
+            let aslant = 18.0 * across.min(half) + 14.0 * (across - half).max(0.0);
+            3_174.0 + 893.0 * f64::from(long) + aslant + 11.0 * f64::from(longer - long) + up
+        };
+        Ok(drawn + if cut { 680.0 } else { 0.0 })
     }
 
     /// What `WinDrawBitmap` saves where its bitmap on the stack begins

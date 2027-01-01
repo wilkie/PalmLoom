@@ -1,0 +1,3 @@
+about = "EvtWakeup before a wait of the system's own: an alert, a popup list, a button, a menu"
+configurations = ["iii-30"]
+timeout = 300

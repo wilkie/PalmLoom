@@ -3235,6 +3235,16 @@ Find's form was charged its drawing twice, 2.6 ticks. Four pictures taken as the
 are taken a moment from it.
 `EvtEnqueuePenPoint`, called by a program, is not answered yet.
 
+The sweep of the 270 programs, traced call by call, gave two faults. The
+`nilEvent` that `EvtWakeup` has coming (and `TimSetSeconds`, which calls it)
+is taken by the next wait of any kind, a dialog's or a popup list's own too;
+ours kept it for the program, which drew itself once more (`wakeinside`,
+FPSUTPR3). And `WinDrawLine`'s cost was fitted to a dot and two long lines:
+short ones down were 691 clocks too dear, and ones aslant by their longer side
+only. It is now by rows, words or steps, with what its clip leaves out
+(`trapcost47`). Maze Race then parts at one picture, its walls' sort 0.22 of a
+tick short by the program's own comparison: a gap.
+
 ## Risks
 
 

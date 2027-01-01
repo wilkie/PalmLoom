@@ -920,6 +920,11 @@ impl Engine {
         let sp = self.cpu.registers.sp();
         let [first, second, third] = [0, 4, 8].map(|at| self.read32(sp + at).unwrap_or(0));
         let mut more = format!(" args {first:08X} {second:08X} {third:08X}");
+        // The event given: its type, its pen and what it tells.
+        if selector == 0xA0A9 {
+            let [kind, x, y, told] = [0, 4, 6, 8].map(|at| self.read16(first + at).unwrap_or(0));
+            let _ = write!(more, " event {kind} {x} {y} {told:X}");
+        }
         if matches!(selector, 0xA171 | 0xA174 | 0xA180) {
             let count = self.object_count(first).unwrap_or(0);
             let kinds: Vec<String> = (0..count)
