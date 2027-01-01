@@ -252,8 +252,6 @@ pub(super) struct Events {
     drag: Option<Drag>,
     /// What Graffiti keeps between strokes.
     pub(super) graffiti: GraffitiInput,
-    /// The key of the hard button pressed last, if any has been.
-    last_button: Option<u16>,
 }
 
 impl Events {
@@ -528,7 +526,6 @@ impl Default for Events {
             small: Small::default(),
             drag: None,
             graffiti: GraffitiInput::default(),
-            last_button: None,
         }
     }
 }
@@ -582,7 +579,7 @@ impl Engine {
 
     /// The pen, in the active window's coordinates; kept for the window
     /// events to come.
-    fn pen_here(&mut self) -> Result<(i16, i16), super::Stop> {
+    pub(super) fn pen_here(&mut self) -> Result<(i16, i16), super::Stop> {
         let (x, y, _) = self.events.pen;
         let (left, top) = self.active_origin()?;
         self.events.last = (x - left, y - top);
@@ -2432,7 +2429,7 @@ impl Engine {
         }) {
             match self.events.later.remove(index) {
                 Some(Later::Button { character, at, early, held }) => self.press_button(character, at, early, held),
-                Some(Later::Key { key, .. }) => self.enqueue_button_key(key),
+                Some(Later::Key { key, at, .. }) => self.enqueue_let_go(key, at),
                 _ => {}
             }
         }
@@ -2483,7 +2480,6 @@ impl Engine {
         let (at, held) = (now, held.saturating_sub(WAKING));
         self.used_now();
         self.events.button_presses.push((character, at, early, held));
-        self.events.last_button = Some(character);
         self.events.keys.clear();
         // Masked by `KeySetMask` or not [read out: +$1E0AA; measured:
         // case:offdialog#masked].
@@ -2831,7 +2827,7 @@ impl Engine {
             }
             Some(Later::Key { key, at, early }) => {
                 self.woken_by_key(at, early);
-                self.enqueue_button_key(key);
+                self.enqueue_let_go(key, at);
             }
             _ => {}
         }
@@ -2852,16 +2848,36 @@ impl Engine {
     }
 
     /// A hard button pressed: its key, a command key, queued as it goes
-    /// down, and again as it is let go with the auto-repeat modifier too;
-    /// as it goes down, with auto-repeat's too where the button pressed
-    /// last, a second before, was this one [measured: case:buttonpress].
+    /// down, and again as it is let go, each with the double tap's modifier
+    /// where it comes soon after the last (`key_again`) [measured:
+    /// case:buttonpress].
     fn press_button(&mut self, character: u16, at: u32, early: u64, held: u32) {
+        let last = self.events.button_presses.last();
+        let again = last.is_some_and(|&(last, from, _, held)| last == character && self.key_again(from + held, at));
         self.events.button_presses.push((character, at, early, held));
-        let again = self.events.last_button.replace(character) == Some(character);
         let modifiers = if again { COMMAND | AUTO_REPEAT } else { COMMAND };
         self.enqueue_button_key([character, 0, modifiers]);
         let key = [character, 0, COMMAND | AUTO_REPEAT];
         self.events.later.push_back(Later::Key { key, at: at + held, early });
+    }
+
+    /// Whether a button's key at a tick is a double tap of its last: sooner
+    /// after it than `KeyRates`' delay, the pen not down between, each of
+    /// whose points forgets the last key [read out: Palm III ROM 3.0
+    /// +$1E0DC to +$1E102, `KeyResetDoubleTap`; measured:
+    /// case:buttonover#held].
+    fn key_again(&self, last: u32, at: u32) -> bool {
+        at.saturating_sub(last) < self.double_tap_delay()
+            && !self.events.presses.iter().any(|&(down, lifted, _)| down <= at && lifted > last)
+    }
+
+    /// A button's key as it is let go queued: a double tap of the one as
+    /// it went down, where that was not long before.
+    fn enqueue_let_go(&mut self, [character, code, modifiers]: [u16; 3], at: u32) {
+        let pressed = self.events.button_presses.iter().rev().find(|&&(button, ..)| button == character);
+        let again = pressed.is_none_or(|&(_, from, _, _)| self.key_again(from, at));
+        let modifiers = if again { modifiers } else { modifiers & !AUTO_REPEAT };
+        self.enqueue_button_key([character, code, modifiers]);
     }
 
     /// A hard button's key queued, as it goes down or is let go, but where
@@ -2942,7 +2958,7 @@ impl Engine {
             })
         {
             match self.events.later.remove(index) {
-                Some(Later::Key { key, .. }) => self.enqueue_button_key(key),
+                Some(Later::Key { key, at, .. }) => self.enqueue_let_go(key, at),
                 Some(Later::Button { character, at, early, held }) => {
                     self.press_button(character, at, early, held);
                 }
@@ -2954,7 +2970,7 @@ impl Engine {
                 Later::Keys { text, at, into, .. } if at < ticks || (at == ticks && into <= now) => {
                     self.type_keys(&text);
                 }
-                Later::Key { key, at, .. } if at <= ticks => self.enqueue_button_key(key),
+                Later::Key { key, at, .. } if at <= ticks => self.enqueue_let_go(key, at),
                 Later::Button { character, at, early, held } if at <= ticks => {
                     self.press_button(character, at, early, held);
                 }

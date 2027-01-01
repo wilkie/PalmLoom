@@ -2817,6 +2817,9 @@ impl Engine {
         typed: &mut Vec<u8>,
         size: [i32; 2],
     ) -> Result<PopupKey, Stop> {
+        // The key's event has the pen's point, in the list's window
+        // [measured: case:buttonover#list].
+        self.pen_here()?;
         if modifiers & 0x0008 == 0 {
             return self.popup_typed(list, key as u8, typed, size);
         }
@@ -5194,6 +5197,12 @@ impl Engine {
     fn picker_left(&mut self, keys: &[[u16; 3]]) -> Result<bool, Stop> {
         const HARD: u16 = super::events::HARD_KEYS;
         let pressed = keys.iter().any(|&[key, _, modifiers]| key == HARD && modifiers & 0x0008 != 0);
+        if pressed {
+            // The key's event has the pen's point, where it last was, in the
+            // dialog's window, as the window events of its leaving say after
+            // [measured: case:buttonover#help, #keyboard].
+            self.pen_here()?;
+        }
         Ok(pressed && self.hard_button(0)?)
     }
 

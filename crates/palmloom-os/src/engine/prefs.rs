@@ -326,6 +326,11 @@ impl Engine {
         (next >> 16) & 0x7FFF
     }
 
+    /// The ticks two presses of a button are a double tap within.
+    pub(super) fn double_tap_delay(&self) -> u32 {
+        u32::from(self.prefs.key_rates.unwrap_or(KEY_RATES).0[2])
+    }
+
     /// `Err KeyRates(Boolean set, UInt16 *initDelayP, UInt16 *periodP,
     /// UInt16 *doubleTapDelayP, Boolean *queueAheadP)`: set, the four kept;
     /// else written; 0 either way [measured: case:keyrates]. How they

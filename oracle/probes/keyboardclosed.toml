@@ -1,0 +1,3 @@
+about = "The time the keyboard takes to close, by the text of its field"
+configurations = ["iii-30"]
+timeout = 300

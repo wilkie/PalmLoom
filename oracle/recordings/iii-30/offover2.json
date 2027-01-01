@@ -1,0 +1,159 @@
+{
+  "case": "offover2",
+  "caseHash": "sha256:e561fb62ca451cc9240d24e967e1e10224e6c78d0eae58ad9fc0e7e9317bd7a6",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "form",
+          "function": "event",
+          "result": "5 0 0 at 0"
+        },
+        {
+          "args": "press 1 after 8000",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "keyboard",
+          "function": "picture",
+          "result": "9800"
+        },
+        {
+          "args": "tap 22 150 after 10500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "6 78 45 at 30"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "5 78 45 at 30"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "22 none at 30"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "17 0 0 at 30"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "4 516 136 at 31"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "22 none at 31"
+        },
+        {
+          "args": "keyboard",
+          "function": "drawn",
+          "result": "E1F4D8E6 1930 0 0 159 124"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "1 22 149 at 42"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "2 22 149 at 43"
+        },
+        {
+          "args": "press 1 after 8000",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "help",
+          "function": "picture",
+          "result": "9800"
+        },
+        {
+          "args": "tap 25 150 after 10500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "6 20 147 at 31"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "5 20 147 at 31"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "22 none at 31"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "4 516 136 at 32"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "22 none at 32"
+        },
+        {
+          "args": "help",
+          "function": "drawn",
+          "result": "E1F4D8E6 1930 0 0 159 124"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "1 25 149 at 43"
+        },
+        {
+          "args": "help",
+          "function": "event",
+          "result": "2 25 149 at 44"
+        },
+        {
+          "args": "at the end",
+          "function": "drawn",
+          "result": "8CBCC7E7 1951 0 0 159 124"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

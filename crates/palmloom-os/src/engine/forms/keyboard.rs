@@ -12,10 +12,12 @@ const OPENING_CLOCKS: u64 = 2_910_000;
 const NUMBERS_CLOCKS: u64 = 165_000;
 const OPENING_CHARACTER_CLOCKS: u64 = 4_800;
 /// The clocks from Done's lifting to the keyboard's erasing, and from
-/// there to the field's insertion point on again.
-const CLOSING_CLOCKS: u64 = 807_000;
+/// there to the field's insertion point on again, but for what is under
+/// the keyboard put back and the field drawn, charged where they are done
+/// [measured: case:keyboardclosed, its trace].
+const CLOSING_CLOCKS: u64 = 100_000;
 const CLOSING_LINE_CLOCKS: u64 = 174_600;
-const CLOSED_CLOCKS: u64 = 833_000;
+const CLOSED_CLOCKS: u64 = 391_000;
 const CLOSED_LINE_CLOCKS: u64 = 89_000;
 /// The clocks its keys' labels take to be drawn again.
 const LABELS_CLOCKS: u64 = 1_120_000;
@@ -178,6 +180,9 @@ impl Engine {
             }
             let ([left, top, width, height], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
+            // As the window events of its leaving say [measured:
+            // case:dialogsleft4#keyboard].
+            self.set_last_point((point.0 as i16, point.1 as i16));
             // A pixel left of its window, its row's first key; further
             // left, or right of it, nothing [measured:
             // case:keyboardsides, q, tab, cap and shift at x 1; nothing at
@@ -229,13 +234,6 @@ impl Engine {
             board = next;
             state = Modifier::None;
         }
-        // Done: the keyboard erased some ticks after the pen lifts, more
-        // for each line of its text, and the field's insertion point on
-        // again some after that, more for each line it shows: 24 and 13
-        // with 18 lines in Memo Pad, 11 shown (keyboardpage's turns), 6
-        // and 9 with one in a dialog's field (dialogkeyboard's): traced.
-        let (_, _, total) = self.field_lines(field)?;
-        self.cpu.cycles += CLOSING_CLOCKS + CLOSING_LINE_CLOCKS * total.saturating_sub(1) as u64;
         self.keyboard_closed((form, field), (active, original), draw, shifted)
     }
 
@@ -293,6 +291,12 @@ impl Engine {
         draw: u32,
         shifted: bool,
     ) -> Answer {
+        // Done: the keyboard erased a little after the pen lifts, more for
+        // each line of its text, and the field's insertion point on again
+        // some after that, more for each line it shows [measured:
+        // case:keyboardclosed, case:keyboardpage, their traces].
+        let (_, _, total) = self.field_lines(field)?;
+        self.cpu.cycles += CLOSING_CLOCKS + CLOSING_LINE_CLOCKS * total.saturating_sub(1) as u64;
         let (at, dirty) = (self.insertion(field), self.field_dirty(field)?);
         self.hand_field_text(field, original)?;
         // The window events of its leaving are the program's to take, and

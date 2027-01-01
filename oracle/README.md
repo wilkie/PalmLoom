@@ -1238,6 +1238,10 @@ in the documentation; all of it is what an engine has to do to agree.
 | `findleft`, `dialogleft` | the events left after Find cancelled with no form up, and after Find and the program's own dialogs with one |
 | `alarmmenu`, `alarmkeyb`, `alarmheld`, `alarmlist`, `alarmlist2` | an alarm's alert over a menu, the keyboard, controls held and a popup list, and the events after |
 | `dialogsleft`, `dialogsleft2` | the events left after an alert, the Tips, Graffiti Help and Set Date, with no form up and with one |
+| `buttonover`, `offover`, `offover2`, `batteryover1` to `batteryover5` | the first hard button, the auto-off time and the low battery's key over a menu, a popup list, the keyboard, Graffiti Help and a button held |
+| `buttontwice` | when a hard button's key is a double tap: how long after the last, held, the pen down between, `KeyRates`' delay |
+| `dialogsleft3`, `dialogsleft4` | the events left after Set Time, About, the keyboard and the Phone Lookup |
+| `keyboardclosed` | how long the keyboard takes to close, by its field's text |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

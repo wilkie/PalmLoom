@@ -3139,6 +3139,19 @@ window events too many where the form's own enter was still to come
 in the display's coordinates, not their window's, in the window events after
 them (`dialogsleft`, `dialogsleft2`).
 
+The first hard button, the auto-off time and the low battery's key agree
+over a menu, a popup list, the keyboard, Graffiti Help and (but for the
+auto-off time) a button held (`buttonover`, `offover`, `offover2`,
+`batteryover1` to `batteryover5`), now that the window events after say
+where the pen last was in the window that closed. A button's key was said a
+double tap however long after the last; it is one within `KeyRates`' delay,
+two seconds, the pen not down between (`buttontwice`). The keyboard closed
+some six ticks late, what is under it put back being charged twice
+(`keyboardclosed`); the events after Set Time, About, the keyboard and the
+Phone Lookup agree (`dialogsleft3`, `dialogsleft4`). Not followed: a button
+let go while the pen is down gives no second key under MAME, whose interrupt
+as it is let go is what makes that key at all.
+
 ## Risks
 
 

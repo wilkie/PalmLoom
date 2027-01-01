@@ -470,6 +470,9 @@ impl Engine {
             self.enqueue_key(key);
         }
         if !buttons.is_empty() {
+            // Its event, with the pen's point in the dialog's window
+            // [measured: case:offover2#keyboard].
+            self.pen_here()?;
             self.hard_button(0)?;
         }
         Ok(())

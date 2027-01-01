@@ -1,0 +1,18 @@
+// The form, list, alert and text of the dialogkeys probe.
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+BEGIN
+  TITLE "Keys"
+  FIELD ID 1100 AT (10 100 120 12) MAXCHARS 40 EDITABLE UNDERLINED LEFTALIGN
+  LIST "Apple" "Berry" "Cherry" ID 1101 AT (20 30 60 33) VISIBLEITEMS 3 NONUSABLE
+END
+
+ALERT ID 1200
+INFORMATION
+BEGIN
+  TITLE "Alert"
+  MESSAGE "Tap OK."
+  BUTTONS "OK"
+END
+
+STRING ID 1712 "A tip of one line."

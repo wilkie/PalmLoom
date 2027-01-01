@@ -1,0 +1,89 @@
+{
+  "case": "keyboardclosed",
+  "caseHash": "sha256:8ce8b07d7a5906ccec7c046257e117d6c1f81b9efe14724f1ef18b8af36c8c93",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 22 150 after 2100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "empty",
+          "function": "closed after, fifths",
+          "result": "0"
+        },
+        {
+          "args": "tap 22 150 after 2100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "a",
+          "function": "closed after, fifths",
+          "result": "12"
+        },
+        {
+          "args": "tap 22 150 after 2100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "twenty",
+          "function": "closed after, fifths",
+          "result": "12"
+        },
+        {
+          "args": "tap 22 150 after 2100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "forty",
+          "function": "closed after, fifths",
+          "result": "12"
+        },
+        {
+          "args": "tap 22 150 after 2100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "lines",
+          "function": "closed after, fifths",
+          "result": "12"
+        },
+        {
+          "args": "at the end",
+          "function": "drawn",
+          "result": "8DA99B6A 1998 0 0 159 124"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "case": "dialogsleft3",
+  "caseHash": "sha256:9ff801e95525065e527a2dc789d2bf4db7726ec4a4d015789fb429f11b9a4c6c",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 20 147 after 2100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "",
+          "function": "SelectTimeV33",
+          "result": "1"
+        },
+        {
+          "args": "time",
+          "function": "event",
+          "result": "6 18 143 at 12"
+        },
+        {
+          "args": "time",
+          "function": "event",
+          "result": "2 20 145 at 12"
+        },
+        {
+          "args": "tap 80 145 after 2100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "about",
+          "function": "event",
+          "result": "6 78 142 at 12"
+        },
+        {
+          "args": "about",
+          "function": "event",
+          "result": "2 80 144 at 12"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}
