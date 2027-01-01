@@ -884,9 +884,19 @@ impl Engine {
     /// case:prefgeneral#launch]. Read at once, the reference's clock is two
     /// seconds on from what was set, which no probe records.
     pub(super) fn tim_set_seconds(&mut self) -> Answer {
-        let seconds = self.arg32(0)?;
+        // The first second of a minute is the next: the clock's seconds
+        // are never set to nought [read out: +$192F8; measured:
+        // case:clockwakes].
+        let asked = self.arg32(0)?;
+        let seconds = asked.wrapping_add(u32::from(asked % 60 == 0));
         let now = CLOCK_START.wrapping_add(seconds_of(self.events.ticks));
         self.events.clock = seconds.wrapping_sub(now);
+        // The auto-off time begun again [read out: +$17F98].
+        self.used_now();
+        // The alarms looked at, and whatever waits woken: what ends the
+        // next wait comes after a `nilEvent` [read out: Palm III ROM 3.0's
+        // `AlmAlarmCallback`; measured: case:clockwakes].
+        self.evt_wakeup()?;
         Ok(())
     }
 

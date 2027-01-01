@@ -1,0 +1,3 @@
+about = "PrefSetPreference, TimSetSeconds and the search for programs, timed"
+configurations = ["iii-30"]
+timeout = 900

@@ -1,0 +1,179 @@
+{
+  "case": "clockwakes",
+  "caseHash": "sha256:c25e01d1e1515bd4b25b02472df2f91283a1965bb5a2baa361c318f4af24d792",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "launched",
+          "function": "event",
+          "result": "0 at 50"
+        },
+        {
+          "args": "tap 80 90 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "pen, not set",
+          "function": "event",
+          "result": "1 at 6"
+        },
+        {
+          "args": "pen, not set",
+          "function": "event",
+          "result": "2 at 6"
+        },
+        {
+          "args": "tap 80 90 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "pen, set",
+          "function": "event",
+          "result": "0 at 8"
+        },
+        {
+          "args": "pen, set",
+          "function": "event",
+          "result": "1 at 8"
+        },
+        {
+          "args": "pen, set",
+          "function": "event",
+          "result": "2 at 9"
+        },
+        {
+          "args": "type a after 1000",
+          "function": "key",
+          "result": "100"
+        },
+        {
+          "args": "key, set",
+          "function": "event",
+          "result": "0 at 18"
+        },
+        {
+          "args": "key, set",
+          "function": "event",
+          "result": "4 at 18"
+        },
+        {
+          "args": "tap 80 90 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "pen, set, for ever",
+          "function": "event",
+          "result": "0 at 8"
+        },
+        {
+          "args": "pen, set, for ever",
+          "function": "event",
+          "result": "1 at 8"
+        },
+        {
+          "args": "pen, set, for ever",
+          "function": "event",
+          "result": "2 at 9"
+        },
+        {
+          "args": "press 1 after 8000",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "off",
+          "function": "event",
+          "result": "0 at 30"
+        },
+        {
+          "args": "off, on",
+          "function": "event",
+          "result": "0 at 40"
+        },
+        {
+          "args": "off",
+          "function": "fifths",
+          "result": "43"
+        },
+        {
+          "args": "10",
+          "function": "read at once",
+          "result": "11"
+        },
+        {
+          "args": "10",
+          "function": "read after",
+          "result": "13"
+        },
+        {
+          "args": "1",
+          "function": "read at once",
+          "result": "1"
+        },
+        {
+          "args": "1",
+          "function": "read after",
+          "result": "3"
+        },
+        {
+          "args": "0",
+          "function": "read at once",
+          "result": "1"
+        },
+        {
+          "args": "0",
+          "function": "read after",
+          "result": "3"
+        },
+        {
+          "args": "59",
+          "function": "read at once",
+          "result": "59"
+        },
+        {
+          "args": "59",
+          "function": "read after",
+          "result": "61"
+        },
+        {
+          "args": "the next 0",
+          "function": "read at once",
+          "result": "61"
+        },
+        {
+          "args": "the next 0",
+          "function": "read after",
+          "result": "63"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

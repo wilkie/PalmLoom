@@ -120,7 +120,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     begin("");
     SysSetAutoOffTime(4);
     EvtResetAutoOffTimer();
-    probe("pen", "tap 14 206 after 800", "200");
+    probe("pen", "tap 14 206 after 850", "200");
     probe("button", "press 1 after 8000", "300");
     pictureLater("menu", 9800);
     probe("pen", "tap 20 20 after 10500", "200");

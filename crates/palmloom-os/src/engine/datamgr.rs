@@ -196,6 +196,10 @@ fn no_header<T>() -> Result<T, Stop> {
     Err(Stop::Fatal { file: "MemoryMgrNew.c", line: 3009, message: "Nill ID" })
 }
 
+/// The next database of a search by type or creator gone on with: twelve
+/// programs' in 1.6 ticks past the first's (case:trapcost39).
+const GONE_ON: u64 = 21_750;
+
 impl Engine {
     /// Whether a database in RAM is of that type and creator.
     pub(super) fn ram_database_of(&self, kind: u32, creator: u32) -> bool {
@@ -281,6 +285,12 @@ impl Engine {
         }
         let before = self.dm.databases[..at].iter().filter(|database| database.program_made).count();
         Some(f64::from(u32::try_from(before).unwrap_or(u32::MAX)))
+    }
+
+    /// How many programs are installed beside the one that runs.
+    pub(super) fn made_programs(&self) -> f64 {
+        let programs = self.dm.databases.iter().filter(|held| held.program_made && held.kind == u32::from_be_bytes(*b"appl"));
+        f64::from(u32::try_from(programs.count()).unwrap_or(u32::MAX))
     }
 
     pub(super) fn made_databases(&self) -> f64 {
@@ -3019,6 +3029,8 @@ impl Engine {
             let any = kind == 0 && creator == 0;
             let to = found.map(|(_, id)| id).filter(|_| !latest);
             self.cpu.cycles += self.search_clocks(to, any) as u64;
+        } else {
+            self.cpu.cycles += GONE_ON;
         }
         let Some((index, id)) = found else {
             // The card and the ID nought then [read out: +$E9F4; measured:
@@ -3041,7 +3053,7 @@ impl Engine {
     /// `List` and `OnTap`, traced, and case:trapcost26). Of the reset's the
     /// Address Book's is the fifth; the others, their places not told here,
     /// are taken for the sixth. A search gone on with, but of the latest
-    /// versions only, is not measured, and nothing charged.
+    /// versions only, takes `GONE_ON`.
     fn search_clocks(&self, found: Option<u32>, any: bool) -> f64 {
         const MORE: f64 = 9_310.0;
         const ADDRESS: u32 = u32::from_be_bytes(*b"addr");

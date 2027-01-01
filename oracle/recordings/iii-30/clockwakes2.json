@@ -1,0 +1,94 @@
+{
+  "case": "clockwakes2",
+  "caseHash": "sha256:2024c930f2f25e70705ef50d8896b47e9f558182dc8f8166064fcc7baa178233",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "set after 10",
+          "function": "seconds",
+          "result": "45"
+        },
+        {
+          "args": "set after 10",
+          "function": "turned",
+          "result": "46 at 32"
+        },
+        {
+          "args": "set after 10",
+          "function": "turned",
+          "result": "47 at 132"
+        },
+        {
+          "args": "set after 10",
+          "function": "turned",
+          "result": "48 at 232"
+        },
+        {
+          "args": "set after 43",
+          "function": "seconds",
+          "result": "46"
+        },
+        {
+          "args": "set after 43",
+          "function": "turned",
+          "result": "47 at 99"
+        },
+        {
+          "args": "set after 43",
+          "function": "turned",
+          "result": "48 at 199"
+        },
+        {
+          "args": "set after 43",
+          "function": "turned",
+          "result": "49 at 299"
+        },
+        {
+          "args": "set after 76",
+          "function": "seconds",
+          "result": "46"
+        },
+        {
+          "args": "set after 76",
+          "function": "turned",
+          "result": "47 at 66"
+        },
+        {
+          "args": "set after 76",
+          "function": "turned",
+          "result": "48 at 166"
+        },
+        {
+          "args": "set after 76",
+          "function": "turned",
+          "result": "49 at 266"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

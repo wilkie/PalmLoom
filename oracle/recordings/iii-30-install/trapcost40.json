@@ -1,0 +1,89 @@
+{
+  "case": "trapcost40",
+  "caseHash": "sha256:dd19b1382b01bd1dec4645ba7957de61235ae1ca75a608d8fff8543d995e37bf",
+  "configuration": "iii-30-install",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "",
+          "function": "installed",
+          "result": "966"
+        },
+        {
+          "args": "PrefSetPreference a byte, the same, 100",
+          "function": "ticks",
+          "result": "137"
+        },
+        {
+          "args": "PrefSetPreference a byte, changed, 100",
+          "function": "ticks",
+          "result": "137"
+        },
+        {
+          "args": "PrefSetPreference a word, 100",
+          "function": "ticks",
+          "result": "137"
+        },
+        {
+          "args": "PrefSetPreference a long, 100",
+          "function": "ticks",
+          "result": "137"
+        },
+        {
+          "args": "PrefSetPreference of none, 100",
+          "function": "ticks",
+          "result": "137"
+        },
+        {
+          "args": "PrefGetPreference, 100",
+          "function": "ticks",
+          "result": "132"
+        },
+        {
+          "args": "TimSetSeconds, 5",
+          "function": "ticks",
+          "result": "314"
+        },
+        {
+          "args": "",
+          "function": "programs",
+          "result": "13"
+        },
+        {
+          "args": "DmGetNextDatabaseByTypeCreator, the first, 45",
+          "function": "ticks",
+          "result": "34"
+        },
+        {
+          "args": "DmGetNextDatabaseByTypeCreator, all, 20",
+          "function": "ticks",
+          "result": "50"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English), the program installed a resource at a time",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "install",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

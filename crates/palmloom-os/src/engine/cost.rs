@@ -106,7 +106,10 @@ impl Engine {
             // ticks, and twenty of a day later and back, 1,180).
             0xA0F6 => {
                 let same = self.arg32(0)? == self.seconds_now();
-                if same { 58.9 * TICK } else { 59.0 * TICK - 6_000.0 }
+                // And 3.9 ticks for each installed beside it (five sets
+                // in 314 ticks for 294, case:trapcost40).
+                let beside = 3.9 * TICK * self.made_programs();
+                beside + if same { 58.9 * TICK } else { 59.0 * TICK - 6_000.0 }
             }
             0xA306 => self.flp_em_cost()?,
             0xA0C2 => 669.0,
@@ -218,7 +221,11 @@ impl Engine {
             // split as Tank!'s open took 0.93 ticks (traced); other
             // features, preferences and databases not measured.
             0xA27B => 21_000.0,
-            0xA2D1 => 213_200.0,
+            // PrefSetPreference of any choice, changed or not, 100 in 134,
+            // and 3 more with a database made, PrefGetPreference the same
+            // (case:trapcost39, case:trapcost40).
+            0xA2D1 => 213_200.0 + 4_940.0 * self.made_databases(),
+            0xA2D2 => 220_600.0 + 4_940.0 * self.made_databases(),
             // As case:trapcost9 has it of the probe's few resources and
             // Tank!'s seventeen; of more, looked through (Solitaire's 106,
             // traced, 20,000 more still).

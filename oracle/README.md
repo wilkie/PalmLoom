@@ -1252,6 +1252,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `gotoregs2` | what `FrmGotoForm`, `FrmPopupForm` and `EvtAddEventToQueue` leave in D0 with the draw window lower down, offscreen, and a form active |
 | `handlerregs2` | what a form's handler finds in D3 to D7, dispatched to, saved and closed, and the caller after |
 | `insptalert` | the insertion point after an alert, a dialog and `FrmActiveState`, moved before out of the field with the focus |
+| `clockwakes`, `clockwakes2` | what setting the clock does besides: a nil event, the auto-off time begun again, no first second of a minute; and when the seconds turn after |
+| `trapcost39`, `trapcost40` | setting preferences and the clock and the search for programs, timed, alone and with a program installed beside |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

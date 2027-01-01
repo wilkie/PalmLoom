@@ -1,0 +1,3 @@
+about = "What setting the clock does besides: a nil event, the auto-off time begun again, and the second it is then"
+configurations = ["iii-30"]
+timeout = 300

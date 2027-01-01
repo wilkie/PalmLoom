@@ -1,6 +1,6 @@
 {
   "case": "writeover2",
-  "caseHash": "sha256:a1fd58a0fed6ca5788a69f8e1041c81ddefd3bf1295f7fe44500e2c3cfd17678",
+  "caseHash": "sha256:dd691f036e3b7ceb961b64d3c0ceb7d68fa1d1cc6486f8fa512e6a64499579ee",
   "configuration": "iii-30",
   "observations": {
     "records": {
@@ -18,7 +18,7 @@
           "result": "200"
         },
         {
-          "args": "stroke 30,180 30,210 after 1930",
+          "args": "stroke 30,180 30,210 after 1945",
           "function": "pen",
           "result": "1000"
         },

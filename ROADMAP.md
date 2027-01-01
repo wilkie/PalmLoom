@@ -3180,9 +3180,18 @@ insertion point is in the field with the focus after an alert, wherever text
 was inserted before it (`insptalert`, `twiceplay4`). A form's handler finds
 nought in D3 as all forms are closed or saved (`handlerregs2`, `twiceplay5`).
 A dialog whose form a close event left over has deleted goes on to its end
-(`twiceplay6`). Those that still part are left unfixed, most of them games
-dealt, clocks or animations by what was looked at of them; three are not
-explained yet (PalmJongg, BJ11, PilotSenso).
+(`twiceplay6`).
+
+Much that looked like games dealt by chance was ours being early. Setting the
+clock wakes what waits, begins the auto-off time again and never sets the
+first second of a minute, the next instead (`clockwakes`); setting a
+preference takes 1.34 ticks, the clock 3.9 more for each program installed,
+and a search for programs its time for each (`trapcost39`, `trapcost40`). With
+those, and the seconds where the device has them (`clockwakes2`), programs
+that take a seed from the clock play the same game, and 25 of the 270 part;
+those are not all explained. BJ11's and PalmJongg's second runs part by
+midnight: the ROM's interrupt then waits for the clock's second to turn twice
+(+$19464), and no tick passes for two seconds, which ours does not follow.
 
 ## Risks
 

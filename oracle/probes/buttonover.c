@@ -118,10 +118,10 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     begin("");
     form_polled("form", 40);
     begin("");
-    probe("pen", "tap 14 206 after 800", "200");
+    probe("pen", "tap 14 206 after 850", "200");
     probe("button", "press 1 after 2100", "300");
     pictureLater("menu", 3300);
-    probe("pen", "tap 20 20 after 4000", "200");
+    probe("pen", "tap 20 20 after 4100", "200");
     form_polled("menu", 600);
     begin("");
     probe("button", "press 1 after 2100", "300");

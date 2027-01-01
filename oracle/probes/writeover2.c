@@ -130,7 +130,7 @@ UInt32 PilotMain(UInt16 cmd, MemPtr cmdPBP, UInt16 launchFlags)
     FrmSetFocus(form, FrmGetObjectIndex(form, 1100));
     begin("");
     probe("pen", "tap 14 206 after 900", "200");
-    probe("pen", "stroke 30,180 30,210 after 1930", "1000");
+    probe("pen", "stroke 30,180 30,210 after 1945", "1000");
     pictureLater("menu written", 3100);
     form_polled("menu written", 420);
     begin("");

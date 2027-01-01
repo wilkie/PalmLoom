@@ -1,0 +1,3 @@
+about = "When the seconds turn after the clock is set"
+configurations = ["iii-30"]
+timeout = 300
