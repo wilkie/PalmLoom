@@ -945,13 +945,14 @@ impl Engine {
     }
 
     /// What a program that has returned leaves in the dynamic heap taken
-    /// away before another is run: all it owned, the heap made compact, its
-    /// resources' table and its globals where it has them, and its stack
+    /// away before another is run: all it owned, the heap made compact, the
+    /// databases it left open closed, its resources' table and its globals where it has them, and its stack
     /// [read out: Palm III ROM 3.0's `SysAppExit`, +$7AD2 to +$7BD4, and
     /// `SysAppLaunch`, +$F814; measured: case:corpus/buttonsround, traced].
     pub(super) fn free_program(&mut self, table: u32, globals: u32, stack: u32) -> Answer {
         self.free_owned(u16::from(OWNER))?;
         self.compact(DYNAMIC)?;
+        self.close_left_open()?;
         for (at, asked) in [(table, "a program's table"), (globals, "a program's globals"), (stack, "a stack")] {
             if at != 0 {
                 self.free(at, asked)?;

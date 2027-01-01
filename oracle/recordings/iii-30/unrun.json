@@ -1,0 +1,759 @@
+{
+  "case": "unrun",
+  "caseHash": "sha256:40941ecbc5626245860500efc55335b4827ca6b812ffbe041a06b4eeb0cfa606",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "plain",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "plain",
+          "function": "the duration",
+          "result": "490"
+        },
+        {
+          "args": "30 frames",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "30 frames",
+          "function": "the duration",
+          "result": "80"
+        },
+        {
+          "args": "29 frames",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "29 frames",
+          "function": "the duration",
+          "result": "80"
+        },
+        {
+          "args": "25 frames",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "25 frames",
+          "function": "the duration",
+          "result": "90"
+        },
+        {
+          "args": "24 frames",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "24 frames",
+          "function": "the duration",
+          "result": "100"
+        },
+        {
+          "args": "23 frames",
+          "function": "SndPlaySmf",
+          "result": "2056"
+        },
+        {
+          "args": "23 frames",
+          "function": "the duration",
+          "result": "0"
+        },
+        {
+          "args": "24 frames of 1",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "24 frames of 1",
+          "function": "the duration",
+          "result": "4000"
+        },
+        {
+          "args": "tempo",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "tempo",
+          "function": "the duration",
+          "result": "990"
+        },
+        {
+          "args": "tempo by frames",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "tempo by frames",
+          "function": "the duration",
+          "result": "90"
+        },
+        {
+          "args": "tempo later",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "tempo later",
+          "function": "the duration",
+          "result": "970"
+        },
+        {
+          "args": "system",
+          "function": "SndPlaySmf",
+          "result": "2056"
+        },
+        {
+          "args": "system",
+          "function": "the duration",
+          "result": "0"
+        },
+        {
+          "args": "text",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "text",
+          "function": "the duration",
+          "result": "690"
+        },
+        {
+          "args": "system alone",
+          "function": "SndPlaySmf",
+          "result": "2056"
+        },
+        {
+          "args": "system alone",
+          "function": "the duration",
+          "result": "0"
+        },
+        {
+          "args": "0xF0 only",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "0xF0 only",
+          "function": "the duration",
+          "result": "730"
+        },
+        {
+          "args": "no end",
+          "function": "SndPlaySmf",
+          "result": "2056"
+        },
+        {
+          "args": "no end",
+          "function": "the duration",
+          "result": "0"
+        },
+        {
+          "args": "end cut",
+          "function": "SndPlaySmf",
+          "result": "2056"
+        },
+        {
+          "args": "end cut",
+          "function": "the duration",
+          "result": "0"
+        },
+        {
+          "args": "no status",
+          "function": "SndPlaySmf",
+          "result": "2056"
+        },
+        {
+          "args": "no status",
+          "function": "the duration",
+          "result": "0"
+        },
+        {
+          "args": "no status since a text",
+          "function": "SndPlaySmf",
+          "result": "2056"
+        },
+        {
+          "args": "no status since a text",
+          "function": "the duration",
+          "result": "0"
+        },
+        {
+          "args": "running",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "running",
+          "function": "the duration",
+          "result": "970"
+        },
+        {
+          "args": "short tempo",
+          "function": "SndPlaySmf",
+          "result": "2056"
+        },
+        {
+          "args": "short tempo",
+          "function": "the duration",
+          "result": "0"
+        },
+        {
+          "args": "small steps",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "small steps",
+          "function": "the duration",
+          "result": "50"
+        },
+        {
+          "args": "a long step",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "a long step",
+          "function": "the duration",
+          "result": "28470"
+        },
+        {
+          "args": "nothing but an end",
+          "function": "SndPlaySmf",
+          "result": "0"
+        },
+        {
+          "args": "nothing but an end",
+          "function": "the duration",
+          "result": "0"
+        },
+        {
+          "args": "first",
+          "function": "FileOpen",
+          "result": "1"
+        },
+        {
+          "args": "first",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "first",
+          "function": "FileWrite",
+          "result": "6"
+        },
+        {
+          "args": "to read, one writing",
+          "function": "FileOpen",
+          "result": "1"
+        },
+        {
+          "args": "to read, one writing",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "to read, one writing",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "to write, one writing",
+          "function": "FileOpen",
+          "result": "1"
+        },
+        {
+          "args": "to write, one writing",
+          "function": "its error",
+          "result": "5641"
+        },
+        {
+          "args": "to write, one writing",
+          "function": "FileClose",
+          "result": "5643"
+        },
+        {
+          "args": "to write again, one writing",
+          "function": "FileOpen",
+          "result": "1"
+        },
+        {
+          "args": "to write again, one writing",
+          "function": "its error",
+          "result": "5641"
+        },
+        {
+          "args": "to write again, one writing",
+          "function": "FileClose",
+          "result": "5643"
+        },
+        {
+          "args": "first",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "reading",
+          "function": "FileOpen",
+          "result": "1"
+        },
+        {
+          "args": "to read, one reading",
+          "function": "FileOpen",
+          "result": "1"
+        },
+        {
+          "args": "to read, one reading",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "to read, one reading",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "to write, one reading",
+          "function": "FileOpen",
+          "result": "1"
+        },
+        {
+          "args": "to write, one reading",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "to write, one reading",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "to append, one reading",
+          "function": "FileOpen",
+          "result": "1"
+        },
+        {
+          "args": "to append, one reading",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "to append, one reading",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "reading",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "FileDelete",
+          "result": "0"
+        },
+        {
+          "args": "kept",
+          "function": "FrmActiveState",
+          "result": "0"
+        },
+        {
+          "args": "kept",
+          "function": "its first byte",
+          "result": "85"
+        },
+        {
+          "args": "kept",
+          "function": "its second",
+          "result": "1"
+        },
+        {
+          "args": "put back",
+          "function": "FrmActiveState",
+          "result": "0"
+        },
+        {
+          "args": "put back",
+          "function": "the draw window is the one before",
+          "result": "0"
+        },
+        {
+          "args": "put back",
+          "function": "the active window",
+          "result": "0"
+        },
+        {
+          "args": "put back",
+          "function": "the active form",
+          "result": "1"
+        },
+        {
+          "args": "put back",
+          "function": "InsPtEnabled",
+          "result": "1"
+        },
+        {
+          "args": "put back",
+          "function": "across",
+          "result": "-1"
+        },
+        {
+          "args": "put back",
+          "function": "as it was",
+          "result": "1"
+        },
+        {
+          "args": "none active",
+          "function": "the draw window is the one before",
+          "result": "1"
+        },
+        {
+          "args": "none active",
+          "function": "the active window",
+          "result": "0"
+        },
+        {
+          "args": "none active",
+          "function": "the active form",
+          "result": "0"
+        },
+        {
+          "args": "none active",
+          "function": "InsPtEnabled",
+          "result": "0"
+        },
+        {
+          "args": "none active, kept",
+          "function": "FrmActiveState",
+          "result": "0"
+        },
+        {
+          "args": "none active",
+          "function": "the state",
+          "result": "5500"
+        },
+        {
+          "args": "none active",
+          "function": "its draw window",
+          "result": "1"
+        },
+        {
+          "args": "none active",
+          "function": "its active window",
+          "result": "0"
+        },
+        {
+          "args": "active again",
+          "function": "the draw window is the one before",
+          "result": "0"
+        },
+        {
+          "args": "active again",
+          "function": "the active window",
+          "result": "0"
+        },
+        {
+          "args": "active again",
+          "function": "the active form",
+          "result": "1"
+        },
+        {
+          "args": "active again",
+          "function": "InsPtEnabled",
+          "result": "0"
+        },
+        {
+          "args": "none active, put back",
+          "function": "FrmActiveState",
+          "result": "0"
+        },
+        {
+          "args": "none active, put back",
+          "function": "the draw window is the one before",
+          "result": "1"
+        },
+        {
+          "args": "none active, put back",
+          "function": "the active window",
+          "result": "0"
+        },
+        {
+          "args": "none active, put back",
+          "function": "the active form",
+          "result": "1"
+        },
+        {
+          "args": "none active, put back",
+          "function": "InsPtEnabled",
+          "result": "0"
+        },
+        {
+          "args": "no text",
+          "function": "FldGetTextHeight",
+          "result": "11"
+        },
+        {
+          "args": "height changed, no focus",
+          "function": "InsPtEnabled",
+          "result": "0"
+        },
+        {
+          "args": "height changed, focus",
+          "function": "InsPtEnabled",
+          "result": "1"
+        },
+        {
+          "args": "height changed",
+          "function": "drawn",
+          "result": "BBA1514A 889 0 0 159 32"
+        },
+        {
+          "args": "a field's enter",
+          "function": "TblHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "a field's enter",
+          "function": "drawn",
+          "result": "F452291E 969 0 0 159 120"
+        },
+        {
+          "args": "selected",
+          "function": "drawn",
+          "result": "2E3B203C 1772 0 0 159 120"
+        },
+        {
+          "args": "stroke 20,100 20,118 100,118 after 100",
+          "function": "pen",
+          "result": "900"
+        },
+        {
+          "args": "off the selected",
+          "function": "event",
+          "result": "5"
+        },
+        {
+          "args": "off the selected",
+          "function": "TblHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "off the selected",
+          "function": "event",
+          "result": "1"
+        },
+        {
+          "args": "off the selected",
+          "function": "TblHandleEvent",
+          "result": "1"
+        },
+        {
+          "args": "off the selected",
+          "function": "event",
+          "result": "18"
+        },
+        {
+          "args": "off the selected",
+          "function": "TblHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "off the selected",
+          "function": "event",
+          "result": "31"
+        },
+        {
+          "args": "off the selected",
+          "function": "TblHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "off the selected",
+          "function": "event",
+          "result": "2"
+        },
+        {
+          "args": "off the selected",
+          "function": "TblHandleEvent",
+          "result": "0"
+        },
+        {
+          "args": "off the selected",
+          "function": "drawn",
+          "result": "F452291E 969 0 0 159 120"
+        },
+        {
+          "args": "stroke 130,26 130,26 130,60 130,60 130,26 130,26 after 200",
+          "function": "pen",
+          "result": "2000"
+        },
+        {
+          "args": "repeating, off and on",
+          "function": "event",
+          "result": "7"
+        },
+        {
+          "args": "off and on",
+          "function": "repeats",
+          "result": "6"
+        },
+        {
+          "args": "repeating, off and on",
+          "function": "drawn",
+          "result": "F452291E 969 0 0 159 120"
+        },
+        {
+          "args": "tap 20 84 after 600",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "check box",
+          "function": "picture",
+          "result": "1200"
+        },
+        {
+          "args": "tap 20 84 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "check box again",
+          "function": "picture",
+          "result": "2100"
+        },
+        {
+          "args": "tap 100 84 after 2400",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "the list",
+          "function": "picture",
+          "result": "3000"
+        },
+        {
+          "args": "tap 100 96 after 3300",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "the list gone",
+          "function": "picture",
+          "result": "3900"
+        },
+        {
+          "args": "tap 50 104 after 4200",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "push button",
+          "function": "picture",
+          "result": "4800"
+        },
+        {
+          "args": "tap 120 104 after 5100",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "selector",
+          "function": "picture",
+          "result": "5700"
+        },
+        {
+          "args": "tap 28 146 after 6000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "check box",
+          "function": "drawn",
+          "result": "15CC9B24 4204 0 0 159 159"
+        },
+        {
+          "args": "check box again",
+          "function": "drawn",
+          "result": "E119887D 4187 0 0 159 159"
+        },
+        {
+          "args": "the list",
+          "function": "drawn",
+          "result": "016EB37C 4879 0 0 159 159"
+        },
+        {
+          "args": "the list gone",
+          "function": "drawn",
+          "result": "D61FE555 4180 0 0 159 159"
+        },
+        {
+          "args": "push button",
+          "function": "drawn",
+          "result": "BDAD1CBF 4434 0 0 159 159"
+        },
+        {
+          "args": "selector",
+          "function": "drawn",
+          "result": "BDAD1CBF 4434 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "FrmDoDialog",
+          "result": "1307"
+        },
+        {
+          "args": "",
+          "function": "the check box",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "the group",
+          "result": "1305"
+        },
+        {
+          "args": "",
+          "function": "the trigger",
+          "result": "two"
+        },
+        {
+          "args": "",
+          "function": "the list",
+          "result": "1"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

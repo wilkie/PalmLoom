@@ -2946,6 +2946,18 @@ A button `KeySetMask` has masked is given to nothing that waits inside a call
 either: it pages no help and no popup list, and the first hard button ends no
 alert (`maskdlg`).
 
+A full replay with its lines counted (LLVM's source coverage) ran 96.7% of
+`palmloom-os`; of the rest, refusals aside, what a program can reach is being
+probed. The first of it found three faults (`unrun`, `openmodes`). A database
+open to write is opened to write by no other, and one open exclusively by
+none; what a program leaves open is closed as it ends, or Connect 4 could not
+open its own again. A tune's step is a beat's part, rounded, so many times,
+so that tunes are some hundredths of a second shorter; and a tune with a note
+of no status, or a system message begun by 0xF7, is none. Right as they were:
+a file opened twice but for that, `FrmActiveState` with no form active, a
+field's and a table's events handed on, a repeating button left and come back
+to, and a dialog's check box, popup trigger and push buttons.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

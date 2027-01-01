@@ -338,7 +338,11 @@ impl Engine {
     /// step cut to whole ticks as it is added [measured: case:playsmf, the
     /// System's seven tunes]. Or the error of one of another format, or of
     /// what is no tune [read out: Palm III ROM 3.0 +$1B140 to +$1B2F4;
-    /// measured: case:refused].
+    /// measured: case:refused]: a track that ends with no event to say so,
+    /// a tempo of under three bytes, a note with no status since a message
+    /// of the system's, and any of those but 0xF0, 0xF7 too, which the ROM
+    /// means to take and asks for 0xF0 twice [read out: +$1B31A to
+    /// +$1B5E2; measured: case:unrun].
     fn smf_events(&self, tune: u32) -> Result<Result<Vec<SmfEvent>, i32>, Stop> {
         const ERR_FORMAT: i32 = 0x0807;
         const ERR_DATA: i32 = 0x0808;
@@ -353,15 +357,15 @@ impl Engine {
         // By a beat, or by the frame: its frames a second, and the steps
         // of each.
         let time = self.read16(tune + 12)?;
-        let division = u64::from(time);
+        let division = u32::from(time);
         let by_frames = if time & 0x8000 != 0 {
-            let frames: u64 = match time.to_be_bytes()[0].cast_signed() {
+            let frames: u32 = match time.to_be_bytes()[0].cast_signed() {
                 -30 | -29 => 30,
                 -25 => 25,
                 -24 => 24,
                 _ => return Ok(Err(ERR_DATA)),
             };
-            Some(frames * u64::from(time & 0xFF))
+            Some(frames * u32::from(time & 0xFF))
         } else {
             None
         };
@@ -373,20 +377,34 @@ impl Engine {
         }
         let mut at = tune + head + 8;
         let end = at + self.read32(tune + head + 4)?;
-        let (mut tempo, mut status, mut tick, mut events) = (500_000_u64, 0, 0_u32, Vec::new());
-        while at < end {
-            let step = u64::from(self.smf_number(&mut at)?);
-            let ticks = by_frames.map_or_else(|| step * tempo / division / 10_000, |each| step * 100 / each);
-            tick += ticks as u32;
+        let (mut tempo, mut status, mut tick, mut events) = (500_000_u32, 0, 0_u32, Vec::new());
+        loop {
+            // A beat's part first, and then so many of it; none shorter
+            // than a tick but of no time at all.
+            let step = self.smf_number(&mut at, end)?;
+            let Some(step) = step.filter(|_| at < end) else {
+                return Ok(Err(ERR_DATA));
+            };
+            let ticks = by_frames.map_or_else(
+                || (tempo / division).wrapping_mul(step).wrapping_mul(100) / 1_000_000,
+                |each| step.wrapping_mul(100) / each,
+            );
+            tick = tick.wrapping_add(if step == 0 { 0 } else { ticks.max(1) });
             let mut found = SmfKind::Other;
             let byte = self.byte(at)?;
             match byte {
                 0xFF => {
+                    status = 0;
                     let kind = self.byte(at + 1)?;
                     at += 2;
-                    let length = self.smf_number(&mut at)?;
+                    let Some(length) = self.smf_number(&mut at, end)? else {
+                        return Ok(Err(ERR_DATA));
+                    };
                     if kind == 0x51 {
-                        tempo = u64::from(self.read32(at - 1)? & 0x00FF_FFFF);
+                        if length < 3 {
+                            return Ok(Err(ERR_DATA));
+                        }
+                        tempo = self.read32(at - 1)? & 0x00FF_FFFF;
                     }
                     if kind == 0x2F {
                         events.push(SmfEvent { tick, kind: SmfKind::Last });
@@ -394,15 +412,22 @@ impl Engine {
                     }
                     at += length;
                 }
-                0xF0 | 0xF7 => {
+                0xF0 => {
+                    status = 0;
                     at += 1;
-                    let length = self.smf_number(&mut at)?;
+                    let Some(length) = self.smf_number(&mut at, end)? else {
+                        return Ok(Err(ERR_DATA));
+                    };
                     at += length;
                 }
+                0xF1..=0xFE => return Ok(Err(ERR_DATA)),
                 _ => {
                     if byte & 0x80 != 0 {
                         status = byte;
                         at += 1;
+                    }
+                    if status == 0 {
+                        return Ok(Err(ERR_DATA));
                     }
                     let (channel, key) = (status & 15, self.byte(at)?);
                     found = match status >> 4 {
@@ -418,17 +443,19 @@ impl Engine {
         Ok(Ok(events))
     }
 
-    /// A number of a tune's, seven bits a byte, the last's top bit clear.
-    fn smf_number(&self, at: &mut u32) -> Result<u32, Stop> {
+    /// A number of a tune's, seven bits a byte, the last's top bit clear;
+    /// none where the track ends first.
+    fn smf_number(&self, at: &mut u32, end: u32) -> Result<Option<u32>, Stop> {
         let mut number = 0;
-        loop {
+        while *at < end {
             let byte = self.byte(*at)?;
             *at += 1;
             number = number << 7 | u32::from(byte & 0x7F);
             if byte & 0x80 == 0 {
-                return Ok(number);
+                return Ok(Some(number));
             }
         }
+        Ok(None)
     }
 
     /// `Boolean SndCreateMidiList(UInt32 creator, Boolean multipleDBs,

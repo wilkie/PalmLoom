@@ -1,0 +1,3 @@
+about = "Databases opened while they are open, in each mode, and what DmGetLastErr says"
+configurations = ["iii-30"]
+timeout = 300

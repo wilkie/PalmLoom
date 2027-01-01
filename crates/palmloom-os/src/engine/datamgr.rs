@@ -9,7 +9,7 @@
 // Every routine ends with an answer, though some cannot fail.
 #![allow(clippy::unnecessary_wraps)]
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 use super::memory::STORAGE_HEAP;
 use super::{Answer, Engine, Stop, fatal, fault};
@@ -26,6 +26,7 @@ const ERR_CHUNK_SIZE: u32 = 0x0103;
 const ERR_DATABASE_OPEN: u32 = 0x0205;
 const ERR_CANT_OPEN: u32 = 0x0206;
 const ERR_CANT_FIND: u32 = 0x0207;
+const ERR_OPEN_FOR_WRITES: u32 = 0x0216;
 /// `dmErrReadOnly` [measured: case:romopened].
 const ERR_READ_ONLY: u32 = 0x0204;
 const ERR_ROM_BASED: u32 = 0x020E;
@@ -167,8 +168,9 @@ pub(super) struct DataManager {
     rom_open: BTreeMap<u32, u32>,
     /// Whether the program installed has been deleted.
     pub(super) own_deleted: bool,
-    /// Those of them opened to write, which only the program's own is.
-    to_write: BTreeSet<u32>,
+    /// The mode each of them was opened in: to write only where it was
+    /// open already.
+    rom_modes: BTreeMap<u32, u16>,
     /// What the system keeps of each open database, by reference: the
     /// database and its chunks.
     kept: BTreeMap<u32, (u32, Vec<u32>)>,
@@ -652,6 +654,53 @@ impl Engine {
         Some(u32::from(u16::from_be_bytes([count[0], count[1]])))
     }
 
+    /// The modes a database is open in: the program's own and the ROM's
+    /// System to read and Graffiti's shortcuts to write, by the system, and
+    /// each opening since.
+    fn openings(&self, id: u32) -> Vec<u16> {
+        let mut modes = Vec::new();
+        if id == self.running.unwrap_or(super::launched::SELF) {
+            modes.push(1);
+        } else if Some(id) == self.rom_database_named(b"System") {
+            modes.push(5);
+        } else if self.dm.databases.iter().any(|held| held.id == id && held.name == b"Graffiti ShortCuts") {
+            modes.push(7);
+        }
+        let given = |reference: &u32| !self.dm.before.iter().any(|(before, _)| before == reference);
+        modes.extend(self.dm.open.iter().filter(|(at, _)| given(at)).filter(|(_, held)| held.0 == id).map(|(_, held)| held.1));
+        for (at, _) in self.dm.rom_open.iter().filter(|(at, held)| given(at) && **held == id) {
+            modes.extend(self.dm.rom_modes.get(at));
+        }
+        modes
+    }
+
+    /// The error a database is not opened for: open exclusively, or to be
+    /// while it is open; open to write already; or, not open yet, not to be
+    /// written. One open already is not asked whether it may be [read out:
+    /// Palm III ROM 3.0 +$F2A4 to +$F3B2; measured: case:openmodes].
+    fn open_refused(&self, id: u32, mode: u16, read_only: bool) -> Option<u32> {
+        const WRITE: u16 = 2;
+        const EXCLUSIVE: u16 = 8;
+        let open = self.openings(id);
+        let any = |bit: u16| open.iter().any(|held| held & bit != 0);
+        if any(EXCLUSIVE) || mode & EXCLUSIVE != 0 && !open.is_empty() {
+            Some(ERR_DATABASE_OPEN)
+        } else if mode & WRITE != 0 && any(WRITE) {
+            Some(ERR_OPEN_FOR_WRITES)
+        } else if mode & WRITE != 0 && open.is_empty() && read_only {
+            Some(ERR_READ_ONLY)
+        } else {
+            None
+        }
+    }
+
+    /// A database not opened: nil, and the error.
+    fn not_opened(&mut self, error: u32) -> Answer {
+        self.dm.last_error = error;
+        self.cpu.registers.a[0] = 0;
+        Ok(())
+    }
+
     /// `DmOpenRef DmOpenDatabase(UInt16 cardNo, LocalID dbID, UInt16
     /// mode)`.
     pub(super) fn dm_open_database(&mut self) -> Answer {
@@ -672,17 +721,12 @@ impl Engine {
         {
             return fault("the preferences' database after a preference set: not measured");
         }
-        let Some(database) = self.database(id) else {
+        if self.database(id).is_none() {
             return fault(format!(
                 "DmOpenDatabase of {id:08x}: no such database, and not measured"
             ));
-        };
-        database.opens += 1;
-        let reference = self.new_reference(id)?;
-        self.keep_open(reference, id, mode);
-        self.dm.order.push(reference);
-        self.cpu.registers.a[0] = reference;
-        Ok(())
+        }
+        self.open_made(id, mode)
     }
 
     /// Opens one of the ROM's databases, or the probe's own.
@@ -691,18 +735,13 @@ impl Engine {
         // own [measured: case:datebook#first], and the Launcher each
         // program's, the probe's among them [measured: case:launcher].
         // The probe's own may be [measured: case:romopened].
-        if mode & 0x0002 != 0 && id != super::launched::SELF {
-            // The ROM's, not to be written: nil [measured:
-            // case:romopened].
-            self.dm.last_error = ERR_READ_ONLY;
-            self.cpu.registers.a[0] = 0;
-            return Ok(());
+        // The ROM's, not to be written: nil [measured: case:romopened].
+        if let Some(error) = self.open_refused(id, mode, true) {
+            return self.not_opened(error);
         }
         let reference = self.new_reference(id)?;
         self.dm.rom_open.insert(reference, id);
-        if mode & 0x0002 != 0 {
-            self.dm.to_write.insert(reference);
-        }
+        self.dm.rom_modes.insert(reference, mode);
         self.dm.order.push(reference);
         self.cpu.registers.a[0] = reference;
         Ok(())
@@ -716,7 +755,7 @@ impl Engine {
             return fatal("DataMgr.c", 2281, "Err closing DB");
         }
         self.dm.order.retain(|&open| open != reference);
-        self.dm.to_write.remove(&reference);
+        self.dm.rom_modes.remove(&reference);
         if self.dm.rom_open.remove(&reference).is_none() {
             let Some(&was) = self.dm.open.get(&reference) else {
                 return fault(format!("{reference:08x} closed is no open database"));
@@ -745,6 +784,21 @@ impl Engine {
             self.free(reference, "an open database's reference")?;
         }
         self.dm_error(0)
+    }
+
+    /// The databases a program leaves open closed as it ends, the last
+    /// opened first, but those to be left so [read out: Palm III ROM 3.0's
+    /// `SysAppExit`, +$7B52 to +$7BA8; measured: case:corpus/connect4back,
+    /// its own opened to write again as it is run again].
+    pub(super) fn close_left_open(&mut self) -> Answer {
+        const LEAVE_OPEN: u16 = 4;
+        for reference in self.dm.order.clone().into_iter().rev() {
+            let mode = (self.dm.open.get(&reference).map(|held| held.1)).or(self.dm.rom_modes.get(&reference).copied());
+            if mode.is_some_and(|mode| mode & LEAVE_OPEN == 0) {
+                self.with_arguments(&reference.to_be_bytes(), Self::dm_close_database)?;
+            }
+        }
+        Ok(())
     }
 
     /// `Err DmOpenDatabaseInfo(DmOpenRef dbP, LocalID *dbIDP, UInt16
@@ -1758,7 +1812,13 @@ impl Engine {
         let Some(database) = self.database(id) else {
             return fault(format!("{id:08x}: no such database"));
         };
-        database.opens += 1;
+        let read_only = database.attributes & 0x0002 != 0;
+        if let Some(error) = self.open_refused(id, mode, read_only) {
+            return self.not_opened(error);
+        }
+        if let Some(database) = self.database(id) {
+            database.opens += 1;
+        }
         let reference = self.new_reference(id)?;
         self.keep_open(reference, id, mode);
         self.dm.order.push(reference);
@@ -3498,7 +3558,7 @@ impl Engine {
         // A database open to read only refused, before its index is looked
         // at [read out: +$129DC; measured: case:ownresources].
         if let Some(database) = self.rom_opened(reference) {
-            if !self.dm.to_write.contains(&reference) {
+            if self.dm.rom_modes.get(&reference).is_none_or(|mode| mode & 0x0002 == 0) {
                 self.cpu.registers.d[0] = ERR_READ_ONLY;
                 return Ok(());
             }
