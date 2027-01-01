@@ -1906,8 +1906,13 @@ impl Engine {
         };
         let height = i32::from(self.read16(event + 14)? as i16);
         let at = self.read16(event + 16)?;
+        // The insertion point off meanwhile, or what moves would take it
+        // along [read out: +$4D8B6; measured: case:tabzoo5#49].
+        let on = self.inspt.enabled;
+        self.insertion_enable(false)?;
         self.fit_edited_row(table, field, height)?;
-        self.show_grown(field, at)
+        self.show_grown(field, at)?;
+        self.insertion_enable(on)
     }
 
     /// The row edited as tall as its field now is, the field's rectangle

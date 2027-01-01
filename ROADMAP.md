@@ -2884,6 +2884,14 @@ its pixels, where ours drew it all again. Not modelled: a field scrolled by
 `FldScrollField` past its last line, where `FldScrollable` says it cannot
 be, and then typed in, breaks its lines from there.
 
+A program of a table of records as To Do's, a tick box, a number or a popup
+trigger, and a text edited in place, tapped, typed in and paged (`tabzoo`,
+eight seeds), parted in two things: a key that scrolled a field with no
+scroll bar told of it by a `fldChangedEvent`, and the insertion point was
+moved with the rows as one grew past the table's foot. And the pen held
+still in a drag was said to move every second tick (`penwait`): a
+`penMoveEvent` comes only where it has.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

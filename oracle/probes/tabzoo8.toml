@@ -1,0 +1,3 @@
+about = "A table of records with texts edited in it, tapped, typed in and paged in a pseudo-random order, seed 8"
+configurations = ["iii-30"]
+timeout = 900

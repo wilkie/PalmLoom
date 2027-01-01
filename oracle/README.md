@@ -1197,6 +1197,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `livezoo` to `livezoo8` | 45 steps each of `flowzoo`'s program with fields, and taps anywhere, keys typed, a menu's items tapped, and alerts and dialogs opened by a form's handler |
 | `underzoo` to `underzoo8` | Five fields of several lines over labels, and 14 calls of each in a pseudo-random order: keys, arrows, `FldInsert`, `FldDelete`, `FldSetSelection`, `FldSetInsPtPosition`, `FldScrollField`; where it is scrolled to, and a picture |
 | `penzoo` to `penzoo4` | `underzoo`'s fields, some of one line, tapped and dragged over and out of by the pen, with some keys, `FldSetSelection` and `FldScrollField` |
+| `tabzoo` to `tabzoo8` | 50 steps each of a program of a table of records as To Do's, its texts edited in place by an event loop: taps, drags, keys, records paged, the focus let go; the events that came, the rows' heights, and a picture |
+| `penwait` | `EvtGetEvent` by its timeout while the pen is down, held still or moved: the `nilEvent`s and `penMoveEvent`s till it is up |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

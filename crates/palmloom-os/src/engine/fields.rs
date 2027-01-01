@@ -2880,7 +2880,6 @@ impl Engine {
     /// field handles.
     fn key_put_in(&mut self, field: u32, key: u16) -> Result<bool, Stop> {
         let at = self.insertion(field);
-        let top = self.top_line(field);
         let shown = self.shown_with_scroll_bar(field)?;
         let mut inserted = false;
         // A character or a backspace over a selection too long to keep
@@ -2889,6 +2888,10 @@ impl Engine {
         // case:keylimit].
         let (first, last) = self.selection(field)?;
         let keeps = last - first <= UNDO_KEPT;
+        // A character typed with the insertion point hidden brings it back
+        // and tells of it [read out: +$3389E to +$338B0, +$33AB8].
+        let moves = matches!(key, 0x08 | UP_ARROW | DOWN_ARROW | LEFT_ARROW | RIGHT_ARROW);
+        let brought = first == last && !moves && typed(key) && self.fields.hidden.contains(&field);
         if !keeps && (key == BACKSPACE || typed(key)) {
             self.alert(UNDO_ALERT, [0; 3])?;
             if self.cpu.registers.d[0] != 0 {
@@ -2984,11 +2987,12 @@ impl Engine {
             _ => return Ok(false),
         }
         // Its lines scrolled, a `fldChangedEvent` queued, for the program's
-        // scroll bar [measured: case:memoundo#undone, Memo Pad's, its
-        // trace].
+        // scroll bar, only where the field says it has one [measured:
+        // case:memoundo#undone, Memo Pad's, its trace; case:tabzoo#39, a
+        // table's field, which has none, as its row grows].
         // Over a selection, `FldInsert` puts it in, which always queues one
         // [read out: +$33866, +$365FA; measured: case:memoretyped].
-        if self.top_line(field) != top || inserted || self.scroll_bar_moved(field, shown)? {
+        if brought || inserted || self.scroll_bar_moved(field, shown)? {
             self.queue_field_changed(field)?;
         }
         Ok(true)

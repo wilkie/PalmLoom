@@ -1,0 +1,3 @@
+about = "How many events EvtGetEvent gives while the pen is down, held or moving, by its timeout"
+configurations = ["iii-30"]
+timeout = 300

@@ -299,6 +299,8 @@ struct Drag {
     /// How many ticks the host moves it for.
     ticks: u32,
     next: u32,
+    /// Where the last event of it said the pen was, on the display.
+    told: (i16, i16),
     /// Whether it was lifted before the program came to it: then nothing
     /// follows it [measured: case:busyzoo#2 form].
     over: bool,
@@ -339,11 +341,13 @@ impl Drag {
         let lifted = frame_from(moved + u64::from(DWELL_END) * 1000) + LIFTED;
         let after = lifted.saturating_sub(u64::from(down) * 1000 + BEHIND);
         let until = down + after.div_ceil(2_000) as u32 * MOVE_TICKS + 4;
+        let told = (points[0].0, digitized(i32::from(points[0].1)) as i16);
         Self {
             points,
             down,
             until,
             put,
+            told,
             ticks,
             next: down + MOVE_TICKS,
             over: false,
@@ -1538,7 +1542,10 @@ impl Engine {
             && let Some((_, _, until)) = self.events.touch
             && self.events.ticks < until
         {
-            self.woken_at(until);
+            // The low battery's key ends it sooner [measured:
+            // case:corpus/heldmail#p34, its alert while the pen is held].
+            let key = self.battery_key_by(until).filter(|&key| key > self.events.ticks);
+            self.woken_at(key.unwrap_or(until));
             return self.evt_get_event();
         }
         self.keys_slept_through(timeout);
@@ -1815,8 +1822,9 @@ impl Engine {
     }
 
     /// Dragged: a move every second tick, at the point the pen has
-    /// reached, while it is down, waited for within the timeout; whether
-    /// one is written [measured: case:pendrag].
+    /// reached, while it is down, waited for within the timeout; none
+    /// while it is held where it was last said to be; whether one is
+    /// written [measured: case:pendrag, case:penwait].
     fn pen_moved(&mut self, at: u32, timeout: i32, (left, top): (i16, i16)) -> Result<bool, super::Stop> {
         let Some(drag) = &self.events.drag else {
             return Ok(false);
@@ -1824,13 +1832,17 @@ impl Engine {
         let Some((_, _, until)) = self.events.touch else {
             return Ok(false);
         };
-        let next = drag.next;
+        let mut next = drag.next.max(self.events.ticks);
+        while next < until && drag.at(next) == drag.told {
+            next += MOVE_TICKS;
+        }
         if next >= until || (timeout >= 0 && next > self.events.ticks.wrapping_add(timeout as u32)) {
             return Ok(false);
         }
-        self.woken_at(self.events.ticks.max(next));
+        self.woken_at(next);
         if let Some(drag) = &mut self.events.drag {
             drag.next = self.events.ticks + MOVE_TICKS;
+            drag.told = drag.at(self.events.ticks);
         }
         self.pen_dragged();
         let (x, y, _) = self.events.pen;
