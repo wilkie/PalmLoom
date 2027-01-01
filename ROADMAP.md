@@ -2870,6 +2870,14 @@ its handlers (`livezoo`, eight seeds) parted in one thing, in the first
 four: a character typed at the end of its line is drawn alone, and a label
 under the rest of the field stays, where ours drew the line again.
 
+Fields of several lines over labels (`underzoo`, eight seeds), typed in,
+changed, selected, scrolled and moved through by the arrows, tell which
+lines are drawn again: those alone that a key, a backspace or `FldDelete`
+changed; a line scrolled moves the pixels there and draws the one come in,
+which ours did not draw at all for an arrow. Found with them: where the
+field is scrolled to as the insertion point goes above it, as a word goes
+up from its first line, and as a key is typed with it out of sight.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

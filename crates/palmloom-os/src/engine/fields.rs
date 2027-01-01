@@ -747,7 +747,11 @@ impl Engine {
     pub(super) fn set_insertion(&mut self, field: u32, at: u16) -> Answer {
         let shape = self.shape(field)?;
         let end = usize::from(at).min(shape.text.len());
-        let above = end.checked_sub(1).is_some_and(|before| shape.text[before] != b'\n');
+        // Above what is shown, the field is scrolled up only until a line
+        // begins at it or before: where one begins at it, on that line
+        // [read out: +$34B88; measured: case:underzoo7#7].
+        let first = shape.starts.get(self.top_line(field)).copied().unwrap_or(shape.text.len());
+        let above = end > first && end.checked_sub(1).is_some_and(|before| shape.text[before] != b'\n');
         self.put_insertion(field, at, above)
     }
 
@@ -788,8 +792,10 @@ impl Engine {
         // that is past the last too [read out: Palm III ROM 3.0 +$34B90,
         // +$34BC8; measured: case:fieldscroll].
         let first = shape.starts.get(top).copied().unwrap_or(shape.text.len());
-        let on_first = top > 0 && usize::from(at) == first;
-        if above && !on_first {
+        // But an arrow goes to the end of the line above it [read out:
+        // +$35376; measured: case:underzoo7#34].
+        let on_first = !above && top > 0 && usize::from(at) == first;
+        if above {
             self.fields.upper.insert(field, at);
         } else {
             self.fields.upper.remove(&field);
@@ -1194,6 +1200,7 @@ impl Engine {
         let was_top = self.top_line(field);
         let was_line = self.insertion_line(field, &self.shape(field)?);
         let blockless = self.read32(field + HANDLE)? == 0;
+        let before = self.laid_shape(field)?;
         let mut whole = self.field_text(field)?;
         let (first, last) = self.selection(field)?;
         let (from, to) = if first < last {
@@ -1206,6 +1213,12 @@ impl Engine {
             return Ok(false);
         }
         self.unselected(field)?;
+        // Scrolled out of what is shown, it is brought there first [read
+        // out: +$3389E; measured: case:underzoo5#49].
+        if typed && first >= last {
+            self.insertion_brought(field)?;
+        }
+        let shown_from = self.top_line(field);
         let begun = !typed && self.begins_at_change(field, from)?;
         whole.splice(from..to, text.iter().copied());
         self.set_field_text(field, &whole, typed)?;
@@ -1246,12 +1259,27 @@ impl Engine {
             let scrolled = self.scroll_cost(field, was_top)?;
             self.spend(scrolled);
         }
-        let alone = typed
-            && first >= last
-            && self.top_line(field) == was_top
-            && self.insertion_line(field, &self.shape(field)?) == was_line
-            && self.draw_typed(field, usize::from(after))?;
-        if !alone {
+        // Over a selection it is put in as `FldInsert` does, every line
+        // drawn [read out: +$33866, +$341CE].
+        let mut drawn = false;
+        if typed && first >= last && self.top_line(field) >= shown_from {
+            let ends = self.typed_at_end(field, usize::from(after))?;
+            drawn = ends
+                && self.top_line(field) == shown_from
+                && self.insertion_line(field, &self.shape(field)?) == was_line
+                && self.draw_typed(field, usize::from(after))?;
+            if !drawn {
+                // Within its line, the line before is looked at too: a
+                // word may go up to it [read out: +$33A42].
+                let from = if ends { was_line } else { was_line.saturating_sub(1).max(shown_from) };
+                drawn = self.draw_changed(field, &before, shown_from, (from, was_line), 1)?;
+                // And then scrolled [read out: +$33A6C, +$33A92].
+                if drawn {
+                    self.scroll_shown(field, shown_from)?;
+                }
+            }
+        }
+        if !drawn {
             self.redraw_field(field)?;
         }
         // Put in, it goes to a field without the focus too [read out: Palm
@@ -1271,6 +1299,135 @@ impl Engine {
         Ok(true)
     }
 
+    /// Whether a character typed, the offset after it given, is the last of
+    /// its line, and no linefeed nor tab [read out: Palm III ROM 3.0
+    /// +$33956, +$35710].
+    fn typed_at_end(&self, field: u32, after: usize) -> Result<bool, Stop> {
+        let single = self.field_attr(field)? & SINGLE_LINE != 0;
+        let text = self.field_text(field)?;
+        let ends = after == text.len() || !single && text[after] == b'\n';
+        Ok(ends && !matches!(text[after - 1], b'\n' | b'\t'))
+    }
+
+    /// A field of several lines drawn again after a change to its text that
+    /// did not scroll it, only in the lines that changed: from one line on,
+    /// the insertion point's, and those that begin elsewhere than they did,
+    /// those after the insertion point's moved by the change, or are of
+    /// another length, to the first after that is as it was. Whether it
+    /// was so; not where the first of them begins elsewhere, a word gone up
+    /// from it, and the field is to be drawn whole [read out: Palm III ROM
+    /// 3.0 +$34364, +$34284, +$33FE0; measured: case:underzoo].
+    fn draw_changed(
+        &mut self,
+        field: u32,
+        before: &Shape,
+        was_top: usize,
+        (from, point): (usize, usize),
+        by: isize,
+    ) -> Result<bool, Stop> {
+        let attr = self.field_attr(field)?;
+        if attr & VISIBLE == 0 || attr & SINGLE_LINE != 0 {
+            return Ok(false);
+        }
+        let line_at = |shape: &Shape, line: usize| {
+            let end = shape.text.len();
+            let start = shape.starts.get(line).copied().unwrap_or(end);
+            (start, shape.starts.get(line + 1).copied().unwrap_or(end))
+        };
+        let shape = self.laid_shape(field)?;
+        if from < was_top {
+            return Ok(false);
+        }
+        if line_at(&shape, from).0 != line_at(before, from).0 {
+            // The first line shown, it is then shown from the line the word
+            // went up to [read out: +$343CE; measured: case:underzoo7#65].
+            if from == was_top && was_top > 0 {
+                let at = self.insertion(field);
+                self.fields.kept.insert(field, (at, was_top as u16 - 1));
+                self.set_insertion(field, at)?;
+            }
+            return Ok(false);
+        }
+        let inside = attr & HAS_FOCUS != 0 && self.inspt.enabled;
+        if inside {
+            self.insertion_enable(false)?;
+        }
+        let [left, top, width, _] = shape.bounds;
+        for line in from..was_top + shape.visible() {
+            let (start, end) = line_at(&shape, line);
+            let (was, was_end) = line_at(before, line);
+            let moved = if line > point { by } else { 0 };
+            if line != point && was.checked_add_signed(moved) == Some(start) && was_end - was == end - start {
+                if line > point {
+                    break;
+                }
+                continue;
+            }
+            if was_end == was && end == start {
+                continue;
+            }
+            let y = top + (line - was_top) as i32 * shape.line;
+            self.rectangle_in_draw([left, y, width, shape.line], 0, Mode::Erase)?;
+            self.draw_field_line(field, &shape, Some((start, end)), y)?;
+        }
+        if inside {
+            self.insertion_enable(true)?;
+        }
+        Ok(true)
+    }
+
+    /// What a field shows brought from the line it began with to the one it
+    /// now does: a line at a time, what is on the screen of its whole lines
+    /// moved, whatever it is, and the line come in drawn [read out: Palm
+    /// III ROM 3.0 +$349EE, +$34A88, +$3498C; measured:
+    /// case:underzoo3#67].
+    fn scroll_shown(&mut self, field: u32, was_top: usize) -> Answer {
+        let attr = self.field_attr(field)?;
+        let now = self.top_line(field);
+        if attr & VISIBLE == 0 || attr & SINGLE_LINE != 0 || now == was_top {
+            return Ok(());
+        }
+        let shape = self.laid_shape(field)?;
+        let visible = shape.visible();
+        if visible == 0 {
+            return Ok(());
+        }
+        let inside = attr & HAS_FOCUS != 0 && self.inspt.enabled;
+        if inside {
+            self.insertion_enable(false)?;
+        }
+        let (_, spans) = self.drawn_lines(field, &shape)?;
+        let [left, top, width, _] = shape.bounds;
+        let whole = [left, top, width, visible as i32 * shape.line];
+        let mut first = was_top;
+        while first != now {
+            let down = now > first;
+            first = if down { first + 1 } else { first - 1 };
+            let vacated = self.scroll_bits(whole, u8::from(!down), shape.line)?;
+            self.rectangle_in_draw(vacated, 0, Mode::Erase)?;
+            let line = if down { first + visible - 1 } else { first };
+            let y = top + (line - first) as i32 * shape.line;
+            self.draw_field_line(field, &shape, spans.get(line).copied(), y)?;
+        }
+        if inside {
+            self.insertion_enable(true)?;
+        }
+        Ok(())
+    }
+
+    /// A field of lines scrolled to its insertion point, where that is on
+    /// none it shows.
+    fn insertion_brought(&mut self, field: u32) -> Answer {
+        let shape = self.shape(field)?;
+        let top = self.top_line(field);
+        let shown = top..top + shape.visible().max(1);
+        if self.field_attr(field)? & SINGLE_LINE != 0 || shown.contains(&self.insertion_line(field, &shape)) {
+            return Ok(());
+        }
+        self.set_insertion(field, self.insertion(field))?;
+        self.scroll_shown(field, top)
+    }
+
     /// A character typed at the end of its line, and fitting there, drawn
     /// alone: what is past it in the field is left, a label under it say.
     /// Whether it was so; else the field is to be drawn again [read out:
@@ -1282,12 +1439,7 @@ impl Engine {
             return Ok(false);
         }
         let shape = self.laid_shape(field)?;
-        let single = attr & SINGLE_LINE != 0;
-        let ends = after == shape.text.len() || !single && shape.text[after] == b'\n';
         let key = shape.text[after - 1];
-        if !ends || matches!(key, b'\n' | b'\t') {
-            return Ok(false);
-        }
         let line = self.insertion_line(field, &shape);
         let start = shape.starts.get(line).copied().unwrap_or(0);
         let [left, top, width, _] = shape.bounds;
@@ -1595,9 +1747,14 @@ impl Engine {
     }
 
     fn take_out(&mut self, field: u32, from: usize, to: usize) -> Answer {
+        let was_top = self.top_line(field);
+        let before = self.laid_shape(field)?;
         let mut whole = self.field_text(field)?;
         let to = to.min(whole.len());
         let from = from.min(to);
+        // The line the insertion point is put on, as it was laid out
+        // [read out: +$366BC; +$33CC8, a line up from its start].
+        let point = before.line_of(from);
         self.unselected(field)?;
         let begun = self.begins_at_change(field, from)?;
         whole.drain(from..to);
@@ -1607,21 +1764,22 @@ impl Engine {
         }
         self.set_insertion(field, from as u16)?;
         self.set_field_attr(field, DIRTY, true)?;
-        self.redraw_field(field)?;
+        if begun || self.top_line(field) != was_top || !self.draw_changed(field, &before, was_top, (point, point), -((to - from) as isize))? {
+            self.redraw_field(field)?;
+        }
         self.queue_height_less(field)
     }
 
-    /// The selection of a single line whose font is taller than the field
-    /// inverted back before its text changes: it is as tall as the font,
-    /// and what is drawn after only as the field [read out: Palm III ROM
-    /// 3.0 +$36662, +$364E8; measured: case:fieldcalls].
+    /// The selection inverted back, as the text changes or is no longer
+    /// selected: not all of the field may be drawn again, and a single
+    /// line's is as tall as its font, where what is drawn after is only as
+    /// the field [read out: Palm III ROM 3.0 +$35BB8, +$36662, +$364E8;
+    /// measured: case:fieldcalls, case:underzoo].
     fn unselected(&mut self, field: u32) -> Answer {
-        let attr = self.field_attr(field)?;
-        if attr & (SINGLE_LINE | VISIBLE) != SINGLE_LINE | VISIBLE || !self.has_selection(field)? {
+        if self.field_attr(field)? & VISIBLE == 0 || !self.has_selection(field)? {
             return Ok(());
         }
-        let shape = self.laid_shape(field)?;
-        if shape.line > shape.bounds[3] { self.invert_selection(field) } else { Ok(()) }
+        self.invert_selection(field)
     }
 
     /// Whether a change made at an offset has the field show from its line
@@ -2012,10 +2170,7 @@ impl Engine {
         set?;
         // Its lines scrolled on the screen too, the focus not its [measured:
         // case:fieldagain#at 100].
-        if self.top_line(field) != was {
-            self.redraw_field(field)?;
-        }
-        Ok(())
+        self.scroll_shown(field, was)
     }
 
     /// `Boolean FldDirty(const FieldType *fldP)`.
@@ -2453,11 +2608,24 @@ impl Engine {
         if had {
             self.insertion_enable(false)?;
         }
-        self.redraw_field(field)?;
         // By more than a line, however few it moves, all of it drawn again
         // [read out: +$375A6; measured: case:scrollpress]; by one, the
-        // rest moved and one line drawn, not measured.
-        if lines != 1 && usize::from(top) != was {
+        // rest moved and one line drawn [read out: +$37496, +$374C0].
+        // And what is selected of the line come in inverted; up from the
+        // text's start none comes in, and that of the first is inverted
+        // back all the same [read out: +$349FE, +$374AA; measured:
+        // case:underzoo5#68].
+        if lines == 1 {
+            self.scroll_shown(field, was)?;
+            if !down && was == 0 && self.field_attr(field)? & VISIBLE != 0 {
+                let shape = self.laid_shape(field)?;
+                let range = self.selection(field)?;
+                if let Some(&span) = self.drawn_lines(field, &shape)?.1.first() {
+                    self.invert_selected(field, &shape, span, range, shape.bounds[1])?;
+                }
+            }
+        } else if usize::from(top) != was {
+            self.redraw_field(field)?;
             self.field_scrolled(field)?;
         }
         self.insertion_restored(field, had, at)
@@ -2664,15 +2832,17 @@ impl Engine {
         }
         let (first, last) = self.selection(field)?;
         let backward = key == UP_ARROW || key == LEFT_ARROW;
+        // What was selected inverted back, and no more [read out: +$35276,
+        // +$35BB8; measured: case:underzoo5#36].
         if first != last {
+            self.unselected(field)?;
             self.set_selection(field, (first, first))?;
-            self.redraw_field(field)?;
-            return self.set_insertion(field, if backward { first } else { last });
+            let top = self.top_line(field);
+            self.set_insertion(field, if backward { first } else { last })?;
+            return self.scroll_shown(field, top);
         }
+        self.insertion_brought(field)?;
         let top = self.top_line(field);
-        if !(top..top + shape.visible().max(1)).contains(&self.insertion_line(field, &shape)) {
-            self.set_insertion(field, first)?;
-        }
         let line = self.insertion_line(field, &shape);
         let at = self.insertion(field);
         let start = |line: usize| shape.starts.get(line).copied().unwrap_or(0);
@@ -2699,6 +2869,7 @@ impl Engine {
         };
         let to = start(line) + column.min(length(line));
         self.put_insertion(field, to as u16, shape.starts.get(line + 1) == Some(&to))?;
+        self.scroll_shown(field, top)?;
         if column > length(line) {
             self.fields.column.insert(field, (to as u16, column));
         }
@@ -2751,6 +2922,8 @@ impl Engine {
                     text.insert(0, taken);
                     text.truncate(BACKSPACES_KEPT);
                     self.fields.undo = Some(Undo::Backspace(text));
+                    // [read out: +$33C06.]
+                    self.insertion_brought(field)?;
                     self.take_out(field, usize::from(at - 1), usize::from(at))?;
                 }
                 // With no key waiting, it shifts as a space does, the field
@@ -3110,8 +3283,9 @@ impl Engine {
         }
         let (first, last) = self.selection(field)?;
         if first != last {
+            // [read out: +$38048.]
+            self.unselected(field)?;
             self.set_selection(field, (first, first))?;
-            self.redraw_field(field)?;
         }
         let at = self.offset_at(field, point)?;
         self.insertion_tapped(field, at, point)?;
