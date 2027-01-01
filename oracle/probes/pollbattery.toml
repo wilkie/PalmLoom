@@ -1,0 +1,3 @@
+about = "Polling for events: The low battery key the system queues a minute after its start"
+configurations = ["iii-30"]
+timeout = 400

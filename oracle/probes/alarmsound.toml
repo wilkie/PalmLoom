@@ -1,0 +1,3 @@
+about = "An alarm come due during a sound and a delay"
+configurations = ["iii-30"]
+timeout = 300

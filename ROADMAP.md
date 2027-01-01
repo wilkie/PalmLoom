@@ -3120,6 +3120,17 @@ more such played once and not kept). Records shuffled by `DmQuickSort` with
 a comparator answering at random agree too (`dmshuffle`, `dmshuffle2`), but
 for about one sort in sixty, where the device stops, and ours.
 
+An alarm come due as the pen is dragged goes off between two of its moves;
+ours had it wait for the pen's lifting (case `alarmpen`). It agrees come due
+with the pen held still, as a stroke is written, as a button is held, during
+the system's alarm sound, and in a program that only looks at the pen and
+the keys, which is told of it once it asks for an event (`alarmstroke`,
+`alarmsound`). A program that polls with no time to wait agrees as keys, a
+button, the pen, the auto-off time and the low battery come (`pollkeys`,
+`pollpen`, `polloff`, `pollbattery`). And Find cancelled with no form up
+left the program the window event of its opening, which its own loop takes
+(`findleft`); dialogs with a form up agree (`dialogleft`).
+
 ## Risks
 
 

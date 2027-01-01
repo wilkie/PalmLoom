@@ -1908,6 +1908,11 @@ impl Engine {
         if next >= until || (timeout >= 0 && next > self.events.ticks.wrapping_add(timeout as u32)) {
             return Ok(false);
         }
+        // An alarm due first goes off between two moves, the pen down
+        // [measured: case:alarmpen#dragged].
+        if self.next_alarm_tick().is_some_and(|alarm| alarm <= next) {
+            return Ok(false);
+        }
         self.woken_at(next);
         if let Some(drag) = &mut self.events.drag {
             drag.next = self.events.ticks + MOVE_TICKS;

@@ -4884,6 +4884,9 @@ impl Engine {
         let Waited::Button(chosen) = self.dialog_wait(form, None)? else {
             return fault("a dialog waited on with no rectangle, a tap in it");
         };
+        // The window events of its opening its own loop has taken
+        // [measured: case:findleft].
+        self.events_taken_by_dialog();
         self.dialog_ended(form, (was, false), insertion, chosen)
     }
 

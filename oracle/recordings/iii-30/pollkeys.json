@@ -1,0 +1,84 @@
+{
+  "case": "pollkeys",
+  "caseHash": "sha256:b255a7334c99b982109b0b53a45be683c7963f3bb983460674ea5faa59d20c9b",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "type ab after 1000",
+          "function": "key",
+          "result": "100"
+        },
+        {
+          "args": "type c after 2500",
+          "function": "key",
+          "result": "100"
+        },
+        {
+          "args": "keys",
+          "function": "event",
+          "result": "4 97 0 at 5"
+        },
+        {
+          "args": "keys",
+          "function": "event",
+          "result": "4 98 0 at 5"
+        },
+        {
+          "args": "keys",
+          "function": "event",
+          "result": "4 99 0 at 13"
+        },
+        {
+          "args": "press 1 after 1000",
+          "function": "button",
+          "result": "300"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "4 516 8 at 5"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "22 stop at 5"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "4 516 136 at 7"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "22 stop at 7"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

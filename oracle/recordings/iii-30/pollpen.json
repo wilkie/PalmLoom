@@ -1,0 +1,99 @@
+{
+  "case": "pollpen",
+  "caseHash": "sha256:1391450afa6550de64a0d56b52cc67cda2cebf11ad4f411f4d9901f8ea6b838d",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 80 80 after 1000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap",
+          "function": "event",
+          "result": "1 80 80 at 6"
+        },
+        {
+          "args": "tap",
+          "function": "event",
+          "result": "2 80 80 at 6"
+        },
+        {
+          "args": "tap 40 60 after 1100",
+          "function": "pen",
+          "result": "1500"
+        },
+        {
+          "args": "held",
+          "function": "event",
+          "result": "1 40 59 at 6"
+        },
+        {
+          "args": "held",
+          "function": "event",
+          "result": "2 40 59 at 13"
+        },
+        {
+          "args": "stroke 20,40 120,40 after 1000",
+          "function": "pen",
+          "result": "800"
+        },
+        {
+          "args": "dragged",
+          "function": "event",
+          "result": "1 20 40 at 6"
+        },
+        {
+          "args": "dragged",
+          "function": "event",
+          "result": "2 120 40 at 11"
+        },
+        {
+          "args": "stroke 30,180 30,210 after 1100",
+          "function": "pen",
+          "result": "600"
+        },
+        {
+          "args": "written",
+          "function": "event",
+          "result": "1 30 181 at 6"
+        },
+        {
+          "args": "written",
+          "function": "event",
+          "result": "2 30 208 at 9"
+        },
+        {
+          "args": "written",
+          "function": "event",
+          "result": "4 105 0 at 9"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1,0 +1,3 @@
+about = "Keys and a hard button as a program polls for events"
+configurations = ["iii-30"]
+timeout = 300

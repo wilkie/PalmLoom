@@ -1,0 +1,3 @@
+about = "An alarm come due as a stroke is written"
+configurations = ["iii-30"]
+timeout = 300
