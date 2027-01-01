@@ -1,0 +1,3 @@
+about = "The low battery over: time"
+configurations = ["iii-30"]
+timeout = 400

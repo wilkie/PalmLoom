@@ -3160,6 +3160,14 @@ Tips, About and an alert agrees, and hard button 1 over all five
 events left after a category is chosen, none is, or Edit Categories is left
 (`categoryleft`).
 
+Graffiti written and a key typed over the Tips, Set Date, About and an alert
+agree, and they and a scroll button with a menu open (`writeover`,
+`writeover2`); so do the auto-off time over Set Date, Set Time, About and an
+alert (`offover3`, `offover4`), the low battery over the first three
+(`batteryover6` to `batteryover8`), and an alert, the Tips, Graffiti Help,
+the keyboard and Set Date over a program's own dialog, from its handler
+(`dialogover`).
+
 ## Risks
 
 

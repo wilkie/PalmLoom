@@ -1,0 +1,3 @@
+about = "The system's dialogs over a program's own dialog, from its handler"
+configurations = ["iii-30"]
+timeout = 300

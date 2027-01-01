@@ -1,0 +1,47 @@
+// The form the dialogover probe works in: a field, a button, a list, a
+// scroll bar, a menu; and the alert the alarm shows.
+
+MENU ID 1500
+BEGIN
+    PULLDOWN "Form"
+    BEGIN
+        MENUITEM "One" ID 1501 "O"
+        MENUITEM "Two" ID 1502
+    END
+END
+
+FORM ID 1000 AT (0 0 160 160)
+USABLE
+MENUID 1500
+BEGIN
+    TITLE "Alarms"
+    FIELD ID 1100 AT (10 30 120 24) LEFTALIGN FONT 0 UNDERLINED MULTIPLELINES MAXCHARS 80
+    LIST "one" "two" "three" "four" ID 1101 AT (90 60 50 44) NONUSABLE VISIBLEITEMS 4
+    LIST "red" "green" "blue" ID 1102 AT (10 60 50 33) VISIBLEITEMS 3
+    BUTTON "Button" ID 1103 AT (10 110 50 14)
+    SCROLLBAR ID 1104 AT (150 30 7 60) VALUE 10 MIN 0 MAX 50 PAGESIZE 5
+END
+
+ALERT ID 1200
+INFORMATION
+DEFAULTBUTTON 0
+BEGIN
+    TITLE "Alarm"
+    MESSAGE "An alarm went off."
+    BUTTONS "OK"
+END
+
+STRING ID 1712 "A tip of one line."
+
+FORM ID 1300 AT (2 50 156 108)
+MODAL
+BEGIN
+    TITLE "Dialog"
+    FIELD ID 1301 AT (8 16 120 12) LEFTALIGN FONT 0 UNDERLINED MAXCHARS 40
+    BUTTON "Alert" ID 1311 AT (4 30 32 12)
+    BUTTON "Tips" ID 1312 AT (42 30 32 12)
+    BUTTON "Graf" ID 1313 AT (82 30 32 12)
+    BUTTON "Keys" ID 1314 AT (4 50 32 12)
+    BUTTON "Day" ID 1315 AT (42 50 32 12)
+    BUTTON "OK" ID 1310 AT (4 86 32 12)
+END

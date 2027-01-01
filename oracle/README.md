@@ -1245,6 +1245,9 @@ in the documentation; all of it is what an engine has to do to agree.
 | `alarmover1`, `alarmover2`, `buttonover2` | an alarm's alert, and the first hard button, over the Tips, Set Date, Set Time, About and an alert |
 | `scrolltwice` | when a scroll button's key is a double tap |
 | `categoryleft` | the events left after a category's popup list and Edit Categories |
+| `writeover`, `writeover2` | Graffiti and a key typed over the Tips, Set Date, About and an alert; they and a scroll button with a menu open |
+| `offover3`, `offover4`, `batteryover6` to `batteryover8` | the auto-off time and the low battery's key over Set Date, Set Time, About and an alert |
+| `dialogover` | an alert, the Tips, Graffiti Help, the keyboard and Set Date over a program's own dialog |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

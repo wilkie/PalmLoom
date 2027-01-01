@@ -1,0 +1,3 @@
+about = "The auto-off time over Set Time and an alert"
+configurations = ["iii-30"]
+timeout = 300

@@ -1,0 +1,3 @@
+about = "Graffiti, a key and a scroll button with a menu open"
+configurations = ["iii-30"]
+timeout = 300
