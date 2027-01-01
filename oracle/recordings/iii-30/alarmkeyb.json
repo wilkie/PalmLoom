@@ -1,0 +1,164 @@
+{
+  "case": "alarmkeyb",
+  "caseHash": "sha256:04bcc4de8cfea6d77545cb281ef4c9d1893b3a42027edec5671da99524da1e5e",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 40 90 after 1500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "keyboard, gone off",
+          "function": "picture",
+          "result": "4500"
+        },
+        {
+          "args": "tap 20 147 after 5500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "keyboard, alert gone",
+          "function": "picture",
+          "result": "6500"
+        },
+        {
+          "args": "tap 60 90 after 7000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "tap 22 150 after 8000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "5 0 0 at 0"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "1 40 89 at 8"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "11 40 89 at 8"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "12 40 89 at 9"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "2 40 89 at 9"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "4 269 8 at 15"
+        },
+        {
+          "args": "keyboard, gone off",
+          "function": "drawn",
+          "result": "0B8B80EF 4591 0 0 159 159"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "6 18 55 at 29"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "5 18 55 at 29"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "2 20 145 at 29"
+        },
+        {
+          "args": "keyboard, alert gone",
+          "function": "drawn",
+          "result": "AC80D619 1908 0 0 159 124"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "1 60 89 at 36"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "2 60 89 at 36"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "1 22 149 at 41"
+        },
+        {
+          "args": "keyboard",
+          "function": "event",
+          "result": "2 22 149 at 41"
+        },
+        {
+          "args": "keyboard",
+          "function": "triggered",
+          "result": "1"
+        },
+        {
+          "args": "keyboard",
+          "function": "triggered, fifths after",
+          "result": "15"
+        },
+        {
+          "args": "keyboard",
+          "function": "displayed",
+          "result": "1"
+        },
+        {
+          "args": "keyboard",
+          "function": "displayed, fifths after",
+          "result": "15"
+        },
+        {
+          "args": "at the end",
+          "function": "drawn",
+          "result": "C1C8C918 1929 0 0 159 124"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -97,6 +97,9 @@ impl Engine {
             let (x, y) = self.tap_later()?;
             let ([left, top, _, _], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
+            // In its window, as the window events of its leaving say
+            // [measured: case:dialogsleft, case:dialogsleft2].
+            self.set_last_point((point.0 as i16, point.1 as i16));
             // An arrow held pages on, each page as the wait for the next
             // repeat is over [measured: case:graffitihelphold].
             if let Some((index, true)) = self.help_arrow_at(form, arrows, point)? {

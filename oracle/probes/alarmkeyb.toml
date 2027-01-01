@@ -1,0 +1,3 @@
+about = "An alarm with an alert come due: the keyboard up"
+configurations = ["iii-30"]
+timeout = 300

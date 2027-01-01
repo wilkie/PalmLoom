@@ -1,0 +1,119 @@
+{
+  "case": "alarmlist",
+  "caseHash": "sha256:10404c286caf653e23f086962b81d934ac14e971c82675db038d2fefbd7b0ecc",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "popped up, gone off",
+          "function": "picture",
+          "result": "3500"
+        },
+        {
+          "args": "tap 20 147 after 4500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "popped up, alert gone",
+          "function": "picture",
+          "result": "5500"
+        },
+        {
+          "args": "tap 110 76 after 6000",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "popped up, gone off",
+          "function": "drawn",
+          "result": "5084E81F 5518 0 0 159 159"
+        },
+        {
+          "args": "",
+          "function": "LstPopupList",
+          "result": "-1"
+        },
+        {
+          "args": "popped up",
+          "function": "event",
+          "result": "6 18 55 at 24"
+        },
+        {
+          "args": "popped up",
+          "function": "event",
+          "result": "2 20 145 at 24"
+        },
+        {
+          "args": "popped up, alert gone",
+          "function": "drawn",
+          "result": "E1F4D8E6 1930 0 0 159 124"
+        },
+        {
+          "args": "popped up",
+          "function": "event",
+          "result": "5 110 75 at 31"
+        },
+        {
+          "args": "popped up",
+          "function": "event",
+          "result": "1 110 75 at 31"
+        },
+        {
+          "args": "popped up",
+          "function": "event",
+          "result": "2 110 75 at 31"
+        },
+        {
+          "args": "popped up",
+          "function": "triggered",
+          "result": "1"
+        },
+        {
+          "args": "popped up",
+          "function": "triggered, fifths after",
+          "result": "10"
+        },
+        {
+          "args": "popped up",
+          "function": "displayed",
+          "result": "1"
+        },
+        {
+          "args": "popped up",
+          "function": "displayed, fifths after",
+          "result": "10"
+        },
+        {
+          "args": "at the end",
+          "function": "drawn",
+          "result": "E1F4D8E6 1930 0 0 159 124"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -961,6 +961,18 @@ impl Engine {
             && !self.events.changes.iter().any(|&(kind, entered, _, _)| kind == WIN_ENTER && entered == window)
     }
 
+    /// An alert shown over a popup list, which closes with it: the alert's
+    /// exit stays to come, what it was to make active does not [read out:
+    /// Palm III ROM 3.0 +$4A3D2, +$426A6; measured: case:alarmlist].
+    pub(super) fn activation_over_left(&mut self, list: u32) {
+        if self.events.active == list {
+            return;
+        }
+        self.events.activating = None;
+        self.events.changes.retain(|change| change.0 == WIN_EXIT);
+        self.events.active = 0;
+    }
+
     /// The window events made so far taken by a dialog's own loop.
     pub(super) fn events_taken_by_dialog(&mut self) {
         self.events.changes.clear();

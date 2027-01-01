@@ -3131,6 +3131,14 @@ button, the pen, the auto-off time and the low battery come (`pollkeys`,
 left the program the window event of its opening, which its own loop takes
 (`findleft`); dialogs with a form up agree (`dialogleft`).
 
+An alarm whose alert comes up over a menu, the keyboard, or a button, a
+list, a scroll bar or a field held agrees (`alarmmenu`, `alarmkeyb`,
+`alarmheld`). Over a popup list, which closes with it, ours left the program
+window events too many where the form's own enter was still to come
+(`alarmlist`, `alarmlist2`). The Tips and Graffiti Help left the pen's point
+in the display's coordinates, not their window's, in the window events after
+them (`dialogsleft`, `dialogsleft2`).
+
 ## Risks
 
 

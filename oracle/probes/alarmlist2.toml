@@ -1,0 +1,3 @@
+about = "The events a popup list leaves, its form entered or not, an alarm over it or not"
+configurations = ["iii-30"]
+timeout = 300

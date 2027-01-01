@@ -2679,7 +2679,10 @@ impl Engine {
         if !undrawn {
             self.draw_list_items(list)?;
         }
-        let was_active = self.events.active;
+        // A form whose enter is still to come is not the active one yet
+        // [measured: case:alarmlist, case:alarmlist2#not entered].
+        let was_active = if self.window_entered(self.events.active) { self.events.active } else { 0 };
+        self.events_taken_by_dialog();
         self.events.active = window;
         let kept = (self.read16(list + 18)?, first);
         let mut typed = Vec::new();
@@ -2766,6 +2769,7 @@ impl Engine {
             self.restore_bits(saved, (cut[0], cut[1]))?;
         }
         self.draw = was_draw;
+        self.activation_over_left(window);
         self.set_active_window(was_active);
         // Nothing chosen, its selection and its top as they were, whatever
         // was looked up or paged to [read out: Palm III ROM 3.0 +$426AE;

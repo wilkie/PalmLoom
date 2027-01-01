@@ -129,6 +129,9 @@ impl Engine {
             let (x, y) = self.tap_later()?;
             let ([left, top, _, _], _) = self.window_rectangles(form)?;
             let point = (i32::from(x) - left, i32::from(y) - top);
+            // In its window, as the window events of its leaving say
+            // [measured: case:dialogsleft, case:dialogsleft2].
+            self.set_last_point((point.0 as i16, point.1 as i16));
             // An arrow, enabled: a page its way, and held, one as the wait
             // for each repeat is over, till a page takes it to the end
             // [read out: +$3F45E to +$3F4A8; measured: case:formhelp#arrow

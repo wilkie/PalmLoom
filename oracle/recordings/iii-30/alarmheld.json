@@ -1,0 +1,419 @@
+{
+  "case": "alarmheld",
+  "caseHash": "sha256:d1745b30a3bb24292ee0b6a28cd0da0185347295118c82252765938a3ffe6297",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "tap 30 117 after 1000",
+          "function": "pen",
+          "result": "2000"
+        },
+        {
+          "args": "tap 20 147 after 4500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "5 0 0 at 0"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "1 30 117 at 6"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "7 30 117 at 6"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "9 30 117 at 15"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "2 30 117 at 15"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "4 269 8 at 15"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "6 18 55 at 24"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "5 18 55 at 24"
+        },
+        {
+          "args": "button",
+          "function": "event",
+          "result": "2 20 145 at 24"
+        },
+        {
+          "args": "button",
+          "function": "triggered",
+          "result": "1"
+        },
+        {
+          "args": "button",
+          "function": "triggered, fifths after",
+          "result": "15"
+        },
+        {
+          "args": "button",
+          "function": "displayed",
+          "result": "1"
+        },
+        {
+          "args": "button",
+          "function": "displayed, fifths after",
+          "result": "15"
+        },
+        {
+          "args": "tap 30 76 after 1000",
+          "function": "pen",
+          "result": "2000"
+        },
+        {
+          "args": "tap 20 147 after 4500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "1 30 75 at 6"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "11 30 75 at 6"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "12 30 75 at 15"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "2 30 75 at 15"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "4 269 8 at 15"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "6 18 55 at 24"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "5 18 55 at 24"
+        },
+        {
+          "args": "list",
+          "function": "event",
+          "result": "2 20 145 at 24"
+        },
+        {
+          "args": "list",
+          "function": "triggered",
+          "result": "1"
+        },
+        {
+          "args": "list",
+          "function": "triggered, fifths after",
+          "result": "15"
+        },
+        {
+          "args": "list",
+          "function": "displayed",
+          "result": "1"
+        },
+        {
+          "args": "list",
+          "function": "displayed, fifths after",
+          "result": "15"
+        },
+        {
+          "args": "tap 153 85 after 1000",
+          "function": "pen",
+          "result": "2000"
+        },
+        {
+          "args": "tap 20 147 after 4500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "1 153 84 at 6"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "32 153 84 at 6"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 6"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 6"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 7"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 7"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 8"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 8"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 9"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 9"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 10"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 10"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 11"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 11"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 12"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 12"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 13"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 13"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 14"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 14"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 15"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "34 153 84 at 15"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "33 153 84 at 15"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "2 153 84 at 15"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "4 269 8 at 15"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "6 18 55 at 24"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "5 18 55 at 24"
+        },
+        {
+          "args": "scroll bar",
+          "function": "event",
+          "result": "2 20 145 at 24"
+        },
+        {
+          "args": "scroll bar",
+          "function": "triggered",
+          "result": "1"
+        },
+        {
+          "args": "scroll bar",
+          "function": "triggered, fifths after",
+          "result": "15"
+        },
+        {
+          "args": "scroll bar",
+          "function": "displayed",
+          "result": "1"
+        },
+        {
+          "args": "scroll bar",
+          "function": "displayed, fifths after",
+          "result": "15"
+        },
+        {
+          "args": "stroke 20,36 100,36 after 1100",
+          "function": "pen",
+          "result": "2000"
+        },
+        {
+          "args": "tap 20 147 after 4500",
+          "function": "pen",
+          "result": "200"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "1 20 36 at 6"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "15 20 36 at 6"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "2 100 36 at 18"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "4 269 8 at 18"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "6 18 55 at 24"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "5 18 55 at 24"
+        },
+        {
+          "args": "field",
+          "function": "event",
+          "result": "2 20 145 at 24"
+        },
+        {
+          "args": "field",
+          "function": "triggered",
+          "result": "1"
+        },
+        {
+          "args": "field",
+          "function": "triggered, fifths after",
+          "result": "18"
+        },
+        {
+          "args": "field",
+          "function": "displayed",
+          "result": "1"
+        },
+        {
+          "args": "field",
+          "function": "displayed, fifths after",
+          "result": "18"
+        },
+        {
+          "args": "at the end",
+          "function": "drawn",
+          "result": "EC3DA280 1882 0 0 159 124"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

@@ -1236,6 +1236,8 @@ in the documentation; all of it is what an engine has to do to agree.
 | `alarmpen`, `alarmstroke`, `alarmsound` | an alarm come due with the pen held or dragged, writing or on a button, and during a sound or a loop that only looks at the pen |
 | `pollkeys`, `pollpen`, `polloff`, `pollbattery` | keys, a button, the pen, the auto-off time and the low battery's key, as the program asks for events with no time to wait |
 | `findleft`, `dialogleft` | the events left after Find cancelled with no form up, and after Find and the program's own dialogs with one |
+| `alarmmenu`, `alarmkeyb`, `alarmheld`, `alarmlist`, `alarmlist2` | an alarm's alert over a menu, the keyboard, controls held and a popup list, and the events after |
+| `dialogsleft`, `dialogsleft2` | the events left after an alert, the Tips, Graffiti Help and Set Date, with no form up and with one |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

@@ -1,0 +1,3 @@
+about = "An alarm with an alert come due: a list popped up"
+configurations = ["iii-30"]
+timeout = 300
