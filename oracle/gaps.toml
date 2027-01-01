@@ -68,13 +68,13 @@ reason = "The reference has the pen as port D's lowest bit, which the ROM and Ga
 case = "heapplace"
 where = { function = "place", args = "code 1's handle" }
 kind = "gap"
-reason = "The program's code and its resources are where PalmLoom's own workings keep them, in the card's addresses past as much of the storage heap as is modelled, and its resources' handles there with their top bit; the reference's are in its storage heap's chunks, among the databases it holds as a probe starts (case:ramheaps)."
+reason = "The program's code and its resources are where PalmLoom's own workings keep them, at the end of the device's RAM, in the card's addresses, and its resources' handles there with their top bit; the reference's are in its storage heap's chunks, among the databases it holds as a probe starts (case:ramheaps)."
 
 [[gap]]
 case = "heapplace"
 where = { function = "place", args = "code 1" }
 kind = "gap"
-reason = "The program's code and its resources are where PalmLoom's own workings keep them, in the card's addresses past as much of the storage heap as is modelled, and its resources' handles there with their top bit; the reference's are in its storage heap's chunks, among the databases it holds as a probe starts (case:ramheaps)."
+reason = "The program's code and its resources are where PalmLoom's own workings keep them, at the end of the device's RAM, in the card's addresses, and its resources' handles there with their top bit; the reference's are in its storage heap's chunks, among the databases it holds as a probe starts (case:ramheaps)."
 
 [[gap]]
 case = "corpus/daliclock"
@@ -124,7 +124,7 @@ reason = "PilHack shows memory from address 0: the reference's exception vectors
 case = "handletable"
 where = { function = "handle apart", args = "record 144" }
 kind = "gap"
-reason = "The first table of handles' pointers made goes high in the storage heap in both, but PalmLoom models 512K of it where the reference's is the rest of the RAM, so it is nearer: the tables after it, 214 bytes apart in both, agree."
+reason = "The first table of handles' pointers made goes high in the storage heap in both, but PalmLoom keeps the room of the program's own database, and of the system's chunks it does not make, at the heap's end, so it is nearer: the tables after it, 214 bytes apart in both, agree."
 
 [[gap]]
 case = "trapcost4"

@@ -381,6 +381,14 @@ impl Engine {
         data + 84 + 22 * count
     }
 
+    /// The storage heap's bytes it takes: a chunk's room is even [measured:
+    /// case:corpus/pconvpro, whose resources are odd, its handles' table
+    /// before them].
+    pub(super) fn own_database_room(&self) -> u32 {
+        let odd = self.own.1.iter().filter(|(.., bytes)| bytes.len() % 2 == 1).count();
+        self.own_database_size() + if self.dm.own_deleted { 0 } else { odd as u32 }
+    }
+
     /// `Err DmDatabaseSize(UInt16 cardNo, LocalID dbID, UInt32
     /// *numRecordsP, UInt32 *totalBytesP, UInt32 *dataBytesP)`: its
     /// entries; the bytes of their contents, the app info's not counted;

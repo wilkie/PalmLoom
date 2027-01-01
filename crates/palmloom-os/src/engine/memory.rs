@@ -25,13 +25,10 @@ const HEAP: u32 = 0x0000_1480;
 const HEAP_SIZE: u32 = 93_056;
 /// The storage heap the Data Manager's records are in: heap 1, where
 /// `MemHeapPtr` says, in the card's addresses, its RAM just after the
-/// dynamic heap's [measured: case:heapplace#heap 1]. As much of it as is
-/// modelled: the reference's is the rest of the RAM.
+/// dynamic heap's [measured: case:heapplace#heap 1], and its size, as
+/// `MemHeapSize` answers [measured: case:dbdirectory]: the rest of the RAM.
 const STORAGE: u32 = super::CARD | 0x0001_810E;
-const STORAGE_SIZE: u32 = 0x0008_0000;
-/// The reference's storage heap's size, as `MemHeapSize` answers
-/// [measured: case:dbdirectory].
-const REFERENCE_STORAGE_SIZE: u32 = 1_998_578;
+const STORAGE_SIZE: u32 = 1_998_578;
 /// What the reference's storage heap holds as a probe starts that
 /// PalmLoom's does not, but the probe's own database: its own workings,
 /// and its databases' headers [measured: case:ramheaps], less what
@@ -112,6 +109,9 @@ const SYSTEM_FIXED: [(u32, u32); 30] = [
     (92_478, 500),
     (92_986, 36),
 ];
+/// The display's bits, room for them at two a pixel: the sixteenth of them
+/// [measured: case:unrun5#from heap 0].
+pub(super) const SCREEN_BITS: u32 = HEAP + SYSTEM_FIXED[15].0 + HEADER;
 /// The last of them.
 const SYSTEM_LAST: (u32, u32) = (93_030, 14);
 /// What a program's start makes after its globals, not to move, before it
@@ -134,7 +134,7 @@ const RESIZE_KEPT: u32 = HEADER;
 
 /// `memErrChunkLocked`: a chunk that cannot grow where it is and may not
 /// move [measured: case:memory#resize/locked, a chunk after it, 6 to 200].
-const ERR_CHUNK_LOCKED: u32 = 0x0101;
+pub(super) const ERR_CHUNK_LOCKED: u32 = 0x0101;
 /// The most bytes a chunk holds [read out: Palm III ROM 3.0 +$B334].
 pub(super) const MOST_IN_CHUNK: u32 = 65_505;
 /// `memErrNotEnoughSpace`.
@@ -228,7 +228,7 @@ pub(super) fn heaps() -> [Heap; 2] {
     let unused = (HANDLES - STORAGE_HANDLES) * 4;
     [
         heap(0, HEAP, HEAP_HEADER, (HEAP_SIZE, HEAP_END), DYNAMIC_HANDLES),
-        heap(1, STORAGE, unused, (STORAGE_SIZE, 0), STORAGE_HANDLES),
+        heap(1, STORAGE, unused, (STORAGE_SIZE, UNHELD), STORAGE_HANDLES),
     ]
 }
 
@@ -251,7 +251,7 @@ impl Heap {
     }
 
     fn contains(&self, address: u32) -> bool {
-        (self.base..self.base + self.size).contains(&address)
+        (self.base..self.after()).contains(&address)
     }
 
     fn is_handle(&self, handle: u32) -> bool {
@@ -486,8 +486,30 @@ impl Engine {
         self.new_chunk_at(heap, size, handle, handle.is_some())
     }
 
+    /// The storage heap's end, before what the reference's holds and
+    /// PalmLoom's does not: the program's own database, and the system's
+    /// (`UNHELD`) as they have grown. So it is full when the reference's is
+    /// [measured: case:unrun5#filled]. The engine's own chunks are in that
+    /// room: how much more they take than there is of it.
+    fn keep_storage_end(&mut self) -> u32 {
+        let kept = self.own_database_room() + UNHELD + self.header_bytes();
+        let taken = super::RAM_END - self.next;
+        let most = super::RAM_END - self.storage_used();
+        self.heaps[STORAGE_HEAP].end = kept.max(taken).min(most);
+        taken.saturating_sub(kept)
+    }
+
+    /// Where the storage heap's last chunk ends.
+    pub(super) fn storage_used(&self) -> u32 {
+        let heap = &self.heaps[STORAGE_HEAP];
+        heap.chunks.last_key_value().map_or(heap.first(), |(&at, chunk)| chunk.end(at))
+    }
+
     /// The same, from the bottom or from the top.
     fn new_chunk_at(&mut self, heap: usize, size: u32, handle: Option<u32>, low: bool) -> Option<u32> {
+        if heap == STORAGE_HEAP {
+            self.keep_storage_end();
+        }
         let (at, spare) = if let Some(found) = self.heaps[heap].place(size, low, MADE_KEPT) {
             found
         } else {
@@ -517,6 +539,9 @@ impl Engine {
     fn resize(&mut self, at: u32, size: u32, asked: &str) -> Result<u32, Stop> {
         let chunk = self.chunk_at(at, asked)?;
         let index = self.heap_of(at).expect("a chunk found is in a heap");
+        if index == STORAGE_HEAP {
+            self.keep_storage_end();
+        }
         if self.heaps[index].resize_here(at, size) {
             self.write_headers(index)?;
             return Ok(0);
@@ -1449,7 +1474,7 @@ impl Engine {
     pub(super) fn mem_heap_size(&mut self) -> Answer {
         self.cpu.registers.d[0] = match self.arg16(0)? {
             0 => HEAP_SIZE,
-            1 => REFERENCE_STORAGE_SIZE,
+            1 => STORAGE_SIZE,
             2 => self.rom_sizes.1,
             _ => return no_such_heap(),
         };
@@ -1515,20 +1540,14 @@ impl Engine {
 
     /// The same of the storage heap.
     fn storage_free_bytes(&mut self) -> (u32, u32) {
-        let own = self.own_database_size() + UNHELD + self.header_bytes();
-        let more = REFERENCE_STORAGE_SIZE - STORAGE_SIZE - own;
-        let holes = self.heaps[STORAGE_HEAP].holes();
-        let mut free: u32 = holes.iter().map(|(from, to)| to - from).sum();
-        free += more + UNPLACED;
-        let last = holes.last().filter(|(_, to)| *to == self.heaps[STORAGE_HEAP].after());
-        let largest = holes
-            .iter()
-            .map(|(from, to)| to - from)
-            .chain(last.map(|(from, to)| to - from + more))
-            .chain([more])
-            .max()
-            .unwrap_or(more);
-        (free, largest)
+        let more = self.keep_storage_end();
+        let after = self.heaps[STORAGE_HEAP].after();
+        let runs = self.heaps[STORAGE_HEAP].holes();
+        let free: u32 = runs.iter().map(|(from, to)| to - from).sum();
+        // The last with what the engine's chunks take of it.
+        let size = |&(from, to): &(u32, u32)| to - from + if to == after { more } else { 0 };
+        let largest = runs.iter().map(size).max().unwrap_or(0);
+        (free + more + UNPLACED, largest)
     }
 
     /// `MemHeapFreeBytes` of the dynamic heap: its free runs' bytes, their

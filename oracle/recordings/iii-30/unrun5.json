@@ -1,0 +1,404 @@
+{
+  "case": "unrun5",
+  "caseHash": "sha256:92ad63d660e30ef20afcb2ad2b3d76f5ed73c5e35b497890bba9097227128a44",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "stroke 40,66 40,120 after 100",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 40,66 40,120 after 100",
+          "function": "events",
+          "result": "5 1 11 13 2 "
+        },
+        {
+          "args": "stroke 40,66 40,120 after 100",
+          "function": "LstGetSelection",
+          "result": "3"
+        },
+        {
+          "args": "stroke 40,66 40,120 after 100",
+          "function": "drawn",
+          "result": "5AD76A49 2618 0 0 159 138"
+        },
+        {
+          "args": "stroke 40,66 40,20 after 100",
+          "function": "pen",
+          "result": "100"
+        },
+        {
+          "args": "stroke 40,66 40,20 after 100",
+          "function": "events",
+          "result": "1 11 13 2 "
+        },
+        {
+          "args": "stroke 40,66 40,20 after 100",
+          "function": "LstGetSelection",
+          "result": "3"
+        },
+        {
+          "args": "stroke 40,66 40,20 after 100",
+          "function": "drawn",
+          "result": "BAA6778F 3219 0 0 159 138"
+        },
+        {
+          "args": "stroke 40,45 140,120 40,120 after 100",
+          "function": "pen",
+          "result": "600"
+        },
+        {
+          "args": "stroke 40,45 140,120 40,120 after 100",
+          "function": "events",
+          "result": "1 11 13 2 "
+        },
+        {
+          "args": "stroke 40,45 140,120 40,120 after 100",
+          "function": "LstGetSelection",
+          "result": "3"
+        },
+        {
+          "args": "stroke 40,45 140,120 40,120 after 100",
+          "function": "drawn",
+          "result": "D9167EC2 2049 0 0 159 138"
+        },
+        {
+          "args": "stroke 40,45 140,60 40,66 after 100",
+          "function": "pen",
+          "result": "600"
+        },
+        {
+          "args": "stroke 40,45 140,60 40,66 after 100",
+          "function": "events",
+          "result": "1 11 12 2 "
+        },
+        {
+          "args": "stroke 40,45 140,60 40,66 after 100",
+          "function": "LstGetSelection",
+          "result": "4"
+        },
+        {
+          "args": "stroke 40,45 140,60 40,66 after 100",
+          "function": "drawn",
+          "result": "D9D4C097 2695 0 0 159 138"
+        },
+        {
+          "args": "stroke 50,132 50,110 50,132 after 100",
+          "function": "pen",
+          "result": "600"
+        },
+        {
+          "args": "off and back",
+          "function": "events",
+          "result": "1 7 10 2 "
+        },
+        {
+          "args": "off and back",
+          "function": "repeats, any",
+          "result": "1"
+        },
+        {
+          "args": "off and back",
+          "function": "drawn",
+          "result": "D9D4C097 2695 0 0 159 138"
+        },
+        {
+          "args": "stroke 50,132 120,110 after 100",
+          "function": "pen",
+          "result": "300"
+        },
+        {
+          "args": "off",
+          "function": "events",
+          "result": "1 7 10 8 2 "
+        },
+        {
+          "args": "off",
+          "function": "drawn",
+          "result": "D9D4C097 2695 0 0 159 138"
+        },
+        {
+          "args": "within code 1",
+          "function": "here",
+          "result": "1"
+        },
+        {
+          "args": "from heap 0",
+          "function": "the display's bits",
+          "result": "81908"
+        },
+        {
+          "args": "6000",
+          "function": "FileWrite",
+          "result": "6000 0 0"
+        },
+        {
+          "args": "written",
+          "function": "attributes",
+          "result": "64 96 "
+        },
+        {
+          "args": "sought",
+          "function": "attributes",
+          "result": "64 96 "
+        },
+        {
+          "args": "10",
+          "function": "FileRead",
+          "result": "10 0 0"
+        },
+        {
+          "args": "read",
+          "function": "attributes",
+          "result": "64 64 "
+        },
+        {
+          "args": "into the spoilt",
+          "function": "FileRead",
+          "result": "96 5635 0"
+        },
+        {
+          "args": "into the spoilt",
+          "function": "FileTell",
+          "result": "4096"
+        },
+        {
+          "args": "into the spoilt",
+          "function": "its size",
+          "result": "6000"
+        },
+        {
+          "args": "into the spoilt",
+          "function": "attributes",
+          "result": "64 64 "
+        },
+        {
+          "args": "in the spoilt",
+          "function": "FileWrite",
+          "result": "0 5635 0"
+        },
+        {
+          "args": "in the spoilt",
+          "function": "FileTell",
+          "result": "5000"
+        },
+        {
+          "args": "in the spoilt",
+          "function": "its size",
+          "result": "6000"
+        },
+        {
+          "args": "100",
+          "function": "FileTruncate",
+          "result": "0 0 0"
+        },
+        {
+          "args": "truncated",
+          "function": "FileTell",
+          "result": "100"
+        },
+        {
+          "args": "truncated",
+          "function": "its size",
+          "result": "100"
+        },
+        {
+          "args": "truncated",
+          "function": "attributes",
+          "result": "96 "
+        },
+        {
+          "args": "",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "FileDelete",
+          "result": "0"
+        },
+        {
+          "args": "100",
+          "function": "FileWrite",
+          "result": "100 0 0"
+        },
+        {
+          "args": "filled",
+          "function": "DmGetLastErr",
+          "result": "513"
+        },
+        {
+          "args": "filled",
+          "function": "records",
+          "result": "32"
+        },
+        {
+          "args": "filled",
+          "function": "DmGetLastErr",
+          "result": "513"
+        },
+        {
+          "args": "filled",
+          "function": "records",
+          "result": "33"
+        },
+        {
+          "args": "filled",
+          "function": "DmGetLastErr",
+          "result": "513"
+        },
+        {
+          "args": "filled",
+          "function": "records",
+          "result": "34"
+        },
+        {
+          "args": "filled",
+          "function": "DmGetLastErr",
+          "result": "513"
+        },
+        {
+          "args": "filled",
+          "function": "records",
+          "result": "35"
+        },
+        {
+          "args": "filled",
+          "function": "DmGetLastErr",
+          "result": "513"
+        },
+        {
+          "args": "filled",
+          "function": "records",
+          "result": "36"
+        },
+        {
+          "args": "0 bytes",
+          "function": "DmNewRecord",
+          "result": "0"
+        },
+        {
+          "args": "0 bytes",
+          "function": "DmGetLastErr",
+          "result": "513"
+        },
+        {
+          "args": "grown, full",
+          "function": "DmResizeRecord",
+          "result": "0"
+        },
+        {
+          "args": "grown, full",
+          "function": "DmGetLastErr",
+          "result": "258"
+        },
+        {
+          "args": "grown, full",
+          "function": "its size",
+          "result": "60000"
+        },
+        {
+          "args": "8000, full",
+          "function": "FileWrite",
+          "result": "3996 5633 5647"
+        },
+        {
+          "args": "full",
+          "function": "FileTell",
+          "result": "4096"
+        },
+        {
+          "args": "full",
+          "function": "its size",
+          "result": "4096"
+        },
+        {
+          "args": "full",
+          "function": "FileOpen",
+          "result": "1"
+        },
+        {
+          "args": "full",
+          "function": "its error",
+          "result": "0"
+        },
+        {
+          "args": "80 of 100, full",
+          "function": "FileWrite",
+          "result": "0 5633 5647"
+        },
+        {
+          "args": "more",
+          "function": "FileTell",
+          "result": "0"
+        },
+        {
+          "args": "more",
+          "function": "its size",
+          "result": "0"
+        },
+        {
+          "args": "more",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "full",
+          "function": "FileClose",
+          "result": "0"
+        },
+        {
+          "args": "the filling",
+          "function": "DmDeleteDatabase",
+          "result": "0"
+        },
+        {
+          "args": "no handler",
+          "function": "FrmDispatchEvent",
+          "result": "Form.c:3772 No event handler"
+        },
+        {
+          "args": "open, no such form",
+          "function": "FrmDispatchEvent",
+          "result": "0"
+        },
+        {
+          "args": "open, no handler",
+          "function": "FrmDispatchEvent",
+          "result": "Form.c:3772 No event handler"
+        },
+        {
+          "args": "locked",
+          "function": "DmResizeRecord",
+          "result": "DataMgr.c:4908 Resizing record"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

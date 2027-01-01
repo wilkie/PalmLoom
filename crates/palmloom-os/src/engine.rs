@@ -80,16 +80,20 @@ const CYCLES_PER_TICK: u64 = 164_636;
 const TICK: f64 = 164_636.0;
 /// A Palm III's RAM, as the reference configuration has it.
 const RAM: usize = 2 << 20;
+/// What the bus answers: as much again past the device's RAM, for those of
+/// the engine's own chunks the RAM has no room left for (`chunk`).
+const ANSWERED: usize = 2 * RAM;
 /// Where the card's RAM is in the 32 bits of an address, its storage heap's
 /// chunks and the ROM's addressed in it [measured: case:heapplace, heap 1,
 /// heap 2 and code 1]; the bus sees 24, so RAM's start as well.
 const CARD: u32 = 0x1000_0000;
-/// Where the engine's own chunks are handed out from -- the program's code,
-/// its stack, its globals: in the card's addresses, past as much of the
-/// storage heap as is modelled (`memory`). On the reference the code is
-/// in the storage heap [measured: case:heapplace#code 1] and the rest in
-/// the dynamic one.
-const FIRST_CHUNK: u32 = CARD | 0x000A_0000;
+/// Where the engine's own chunks are handed out down from -- the program's
+/// code, its screen, what the system tells it of itself: the device's RAM's
+/// end, in the card's addresses, the storage heap's last (`memory`), for
+/// programs look whether an address is in RAM [measured: case:appinfo]. On
+/// the reference the code is in the storage heap [measured:
+/// case:heapplace#code 1], and the rest in the dynamic one.
+const RAM_END: u32 = CARD | RAM as u32;
 /// The ROM's place in the 32 bits of an address; the bus sees 24.
 const ROM: u32 = 0x10C0_0000;
 /// The engine's words at `ENGINE_BASE`: where `TRAP #15` arrives, and where
@@ -229,6 +233,8 @@ pub struct Engine {
     pub machine: Machine,
     /// Where the next chunk is handed out from.
     next: u32,
+    /// The next past the RAM.
+    spilt: u32,
     heaps: [memory::Heap; 2],
     dm: datamgr::DataManager,
     /// The floating-point emulator's FPSCR.
@@ -394,8 +400,9 @@ impl Engine {
 
         let mut engine = Self {
             cpu: Cpu::default(),
-            machine: Machine::new(RAM, (0..TRAPS + 4).map(|word| 0xA000 | word).chain(DIALOG_LOOP_CODE).collect()),
-            next: FIRST_CHUNK,
+            machine: Machine::new(ANSWERED, (0..TRAPS + 4).map(|word| 0xA000 | word).chain(DIALOG_LOOP_CODE).collect()),
+            next: RAM_END,
+            spilt: RAM_END,
             heaps: memory::heaps(),
             dm: datamgr::DataManager::default(),
             fpscr: float::AT_LAUNCH,
@@ -1695,17 +1702,22 @@ impl Engine {
         self.write(address, &value.to_be_bytes())
     }
 
-    /// A chunk of noughts, at an even address. Never taken back.
+    /// A chunk of noughts, at an even address: below those before it, or
+    /// past the RAM where the storage heap's are in the way. Never taken
+    /// back.
     fn chunk(&mut self, size: u32) -> Result<u32, Stop> {
-        let at = self.next;
-        let after = at.checked_add(size.next_multiple_of(2));
-        match after {
-            Some(after) if (after & ADDRESS_MASK) as usize <= RAM => {
-                self.next = after;
-                Ok(at)
+        let size = size.next_multiple_of(2);
+        if size > self.next - self.storage_used() {
+            let at = self.spilt;
+            if size as usize > ANSWERED - (at - CARD) as usize {
+                return fault(format!("no room for a chunk of {size} bytes"));
             }
-            _ => fault(format!("no room for a chunk of {size} bytes")),
+            self.spilt += size;
+            return Ok(at);
         }
+        self.next -= size;
+        self.write(self.next, &vec![0; size as usize])?;
+        Ok(self.next)
     }
 
     fn resource(&self, kind: [u8; 4], id: u16) -> Option<&[u8]> {

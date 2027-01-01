@@ -2993,6 +2993,17 @@ once as a program starts, by the system, and three calls of its sockets were
 not there. Its other errors were right, and so was what `MdmHangUp` sends, seen among the records, which go out by the same
 port: a space, `+++` and `ATQ0H0`.
 
+The next (`unrun5`) filled the storage, and PalmLoom's was full after eight
+records of 60,000 bytes where the device's takes 32: its heap told of two
+megabytes and had half of one, the program's code and the engine's other chunks
+after it. Those go down from the RAM's end now, where the device's heap has the
+program's own database, and the heap is the device's size. A record there is no room for, or of no bytes, is nil and an error, as is
+one that cannot grow; one locked that would have to move is fatal. And a file
+stream keeps hold of the block it is at, busy where it is written, till it goes
+to another or is closed, flushed or truncated. The program's `code` 1, asked
+for, is the code that runs, where PalmLoom had made a copy; and the display's bits are
+in the dynamic heap, in the chunk of 6,400 bytes the heap's walk had shown.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

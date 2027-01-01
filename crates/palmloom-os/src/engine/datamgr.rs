@@ -21,6 +21,8 @@ use super::{Answer, Engine, Stop, fatal, fault};
 /// two compared, 25,905 to 27,056, and three, 38,502 to 39,653).
 const COMPARED: u64 = 12_450;
 const ERR_CHUNK_SIZE: u32 = 0x0103;
+/// `dmErrMemError`.
+const ERR_MEMORY: u32 = 0x0201;
 
 /// The Data Manager's errors [measured: case:datamgr].
 const ERR_DATABASE_OPEN: u32 = 0x0205;
@@ -977,8 +979,14 @@ impl Engine {
         self.records_writable(self.arg32(0)?, 4027, "Err creating new rec")?;
         let (reference, at, size) = (self.arg32(0)?, self.arg32(4)?, self.arg32(8)?);
         let asked = usize::from(self.read16(at)?);
-        let Some(handle) = self.new_handle(STORAGE_HEAP, size)? else {
-            return fault("DmNewRecord with no room: not measured");
+        // Of no bytes no chunk is made, and it is as if there were no room
+        // [read out: +$11148, +$12282; measured: case:unrun5#filled,
+        // #0 bytes].
+        let made = if size == 0 { None } else { self.new_handle(STORAGE_HEAP, size)? };
+        let Some(handle) = made else {
+            self.cpu.registers.a[0] = 0;
+            self.dm.last_error = ERR_MEMORY;
+            return Ok(());
         };
         let (database, _) = self.opened(reference)?;
         let index = asked.min(database.records.len());
@@ -1216,8 +1224,17 @@ impl Engine {
             self.dm.last_error = ERR_CHUNK_SIZE;
             return Ok(());
         }
-        if self.resize_handle(handle, size)? != 0 {
-            return fault("DmResizeRecord with no room: not measured");
+        // A chunk locked is fatal; for one there is no room for, a new one
+        // would be sought, where there is none either [read out: +$11CAC;
+        // measured: case:unrun5#grown, full].
+        match self.resize_handle(handle, size)? {
+            0 => {}
+            super::memory::ERR_CHUNK_LOCKED => return fatal("DataMgr.c", 4908, "Resizing record"),
+            error => {
+                self.cpu.registers.a[0] = 0;
+                self.dm.last_error = error;
+                return Ok(());
+            }
         }
         self.cpu.registers.a[0] = handle;
         Ok(())

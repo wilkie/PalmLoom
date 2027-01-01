@@ -236,8 +236,15 @@ impl Engine {
         if let Some((handle, _)) = self.got.iter().find(|(_, of)| **of == key) {
             return Ok(*handle);
         }
-        let at = self.chunk(data.len() as u32)?;
-        self.write(at, data)?;
+        // The running program's code is where it runs [measured:
+        // case:unrun5#within code 1].
+        let at = if key == (*b"code", 1, 0) && self.own_entry != 0 {
+            self.own_entry
+        } else {
+            let at = self.chunk(data.len() as u32)?;
+            self.write(at, data)?;
+            at
+        };
         // Its top bit set, as a handle's is [measured:
         // case:heapplace#code 1's handle, the program's own].
         let handle = self.chunk(4)? | super::memory::HANDLE_BIT;

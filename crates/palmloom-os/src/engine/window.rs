@@ -575,8 +575,9 @@ impl Engine {
     /// not measured, and nil here.
     pub(super) fn make_display(&mut self) -> Answer {
         // Room for the display at two bits a pixel, its bits where they
-        // were at one [measured: case:gray#mode].
-        self.screen = self.chunk((ROW_BYTES * 2 * SCREEN) as u32)?;
+        // were at one [measured: case:gray#mode]. In one of the system's
+        // chunks in the dynamic heap [measured: case:unrun5#from heap 0].
+        self.screen = super::memory::SCREEN_BITS;
         // The display controller is pointed at them [measured:
         // case:lcdaddress].
         self.machine.screen_start = self.screen;

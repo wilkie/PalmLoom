@@ -27,6 +27,11 @@ const LAST_ERROR: u32 = 14;
 const SIZE: u32 = 16;
 const BLOCKS: u32 = 20;
 const AT: u32 = 24;
+/// The block the stream has hold of: its handle, its index, and whether it
+/// was got to be written, busy till it is let go of.
+const HELD: u32 = 28;
+const HELD_INDEX: u32 = 32;
+const HELD_BUSY: u32 = 36;
 
 // Its flags.
 const OPEN: u16 = 0x8000;
@@ -75,6 +80,7 @@ pub(super) const DM_DATABASE_INFO: u16 = 0xA046;
 pub(super) const DM_DELETE_DATABASE: u16 = 0xA042;
 pub(super) const DM_FIND_DATABASE: u16 = 0xA045;
 pub(super) const DM_GET_LAST_ERR: u16 = 0xA04E;
+const DM_GET_RECORD: u16 = 0xA05C;
 pub(super) const DM_NEW_RECORD: u16 = 0xA055;
 pub(super) const DM_NUM_RECORDS: u16 = 0xA04F;
 pub(super) const DM_OPEN_DATABASE: u16 = 0xA049;
@@ -315,27 +321,66 @@ impl Engine {
         Ok(Ok(()))
     }
 
-    /// Where a block is, its header with it; the last, to be written, made
-    /// its full size again.
+    /// The block a stream has hold of let go of: one got to be written
+    /// released, dirty [read out: +$2FAF2; measured: case:unrun5#read].
+    fn let_go(&mut self, stream: u32) -> Answer {
+        if self.read32(stream + HELD)? != 0 && self.byte(stream + HELD_BUSY)? != 0 {
+            let (database, index) = (self.read32(stream + DATABASE)?, self.read16(stream + HELD_INDEX + 2)?);
+            self.ask(DM_RELEASE_RECORD, &pushed().long(database).word(index).byte(1))?;
+        }
+        self.write32(stream + HELD, 0)
+    }
+
+    fn hold(&mut self, stream: u32, handle: u32, index: u32, busy: bool) -> Answer {
+        self.write32(stream + HELD, handle)?;
+        self.write32(stream + HELD_INDEX, index)?;
+        self.write(stream + HELD_BUSY, &[u8::from(busy)])
+    }
+
+    /// Where a block is, its header with it, the stream's hold on it kept:
+    /// got to be written, it stays busy till another is asked for, or the
+    /// stream is closed, flushed or truncated [read out: +$2FF88;
+    /// measured: case:unrun5#written].
     fn block_at(&mut self, stream: u32, index: u32, to_write: bool) -> Done<u32> {
+        let held = self.read32(stream + HELD)?;
+        let handle = if held != 0
+            && self.read32(stream + HELD_INDEX)? == index
+            && (!to_write || self.byte(stream + HELD_BUSY)? != 0)
+        {
+            held
+        } else {
+            self.let_go(stream)?;
+            let database = self.read32(stream + DATABASE)?;
+            let call = if to_write { DM_GET_RECORD } else { DM_QUERY_RECORD };
+            let (_, handle) = self.ask(call, &pushed().long(database).word(index as u16))?;
+            if handle == 0 {
+                return Ok(Err(CORRUPT));
+            }
+            self.hold(stream, handle, index, to_write)?;
+            handle
+        };
+        let at = self.read32(handle)?;
+        if self.read32(at)? != BLOCK_MAGIC || self.read32(at + 4)? > BLOCK {
+            self.let_go(stream)?;
+            return Ok(Err(CORRUPT));
+        }
+        Ok(Ok(at))
+    }
+
+    /// A block to be made longer: the last made its full size again first
+    /// [read out: +$2FFA2, +$301D0].
+    fn block_to_grow(&mut self, stream: u32, index: u32) -> Done<u32> {
         let database = self.read32(stream + DATABASE)?;
         let flags = self.read16(stream + FLAGS)?;
-        if to_write && flags & COMPRESSED != 0 && index + 1 == self.read32(stream + BLOCKS)? {
+        if flags & COMPRESSED != 0 && index + 1 == self.read32(stream + BLOCKS)? {
+            self.let_go(stream)?;
             let arguments = pushed().long(database).word(index as u16).long(BLOCK + HEADER);
             if self.ask(DM_RESIZE_RECORD, &arguments)?.1 == 0 {
                 return Ok(Err(CORRUPT));
             }
             self.write16(stream + FLAGS, flags & !COMPRESSED)?;
         }
-        let (_, handle) = self.ask(DM_QUERY_RECORD, &pushed().long(database).word(index as u16))?;
-        if handle == 0 {
-            return Ok(Err(CORRUPT));
-        }
-        let at = self.read32(handle)?;
-        if self.read32(at)? != BLOCK_MAGIC || self.read32(at + 4)? > BLOCK {
-            return Ok(Err(CORRUPT));
-        }
-        Ok(Ok(at))
+        self.block_at(stream, index, true)
     }
 
     /// A block after the last, of so much in it.
@@ -351,9 +396,10 @@ impl Engine {
         let block = self.read32(handle)?;
         self.write32(block, BLOCK_MAGIC)?;
         self.write32(block + 4, size)?;
-        self.ask(DM_RELEASE_RECORD, &pushed().long(database).word(index).byte(1))?;
         self.write32(stream + SIZE, self.read32(stream + SIZE)? + size)?;
         self.write32(stream + BLOCKS, self.read32(stream + BLOCKS)? + 1)?;
+        self.let_go(stream)?;
+        self.hold(stream, handle, u32::from(index), true)?;
         Ok(Ok(()))
     }
 
@@ -372,7 +418,7 @@ impl Engine {
                     return Ok(Err(error));
                 }
             } else {
-                let Ok(at) = self.block_at(stream, index, true)? else {
+                let Ok(at) = self.block_to_grow(stream, index)? else {
                     return Ok(Err(CORRUPT));
                 };
                 let was = self.read32(at + 4)?;
@@ -400,10 +446,12 @@ impl Engine {
         {
             let within = self.read32(at + 4)?;
             if within < BLOCK {
+                self.let_go(stream)?;
                 let arguments = pushed().long(database).word((count - 1) as u16).long(within + HEADER);
                 self.ask(DM_RESIZE_RECORD, &arguments)?;
             }
         }
+        self.let_go(stream)?;
         let mut gone = None;
         if self.read32(stream + MODE)? & TEMPORARY != 0 {
             let at = self.locals();
@@ -495,6 +543,7 @@ impl Engine {
             left -= some;
             to = to.wrapping_add_signed(some);
             if self.read16(stream + FLAGS)? & DESTRUCTIVE != 0 && within.wrapping_add_signed(some) == held {
+                self.let_go(stream)?;
                 let database = self.read32(stream + DATABASE)?;
                 if self.ask(DM_REMOVE_RECORD, &pushed().long(database).word(index as u16))?.0 as u16 != 0 {
                     error = CORRUPT;
@@ -669,6 +718,7 @@ impl Engine {
         if to == size {
             return Ok(Ok(()));
         }
+        self.let_go(stream)?;
         let kept = if to == 0 { 0 } else { to / BLOCK + 1 };
         let database = self.read32(stream + DATABASE)?;
         let mut count = self.read32(stream + BLOCKS)?;
@@ -683,7 +733,7 @@ impl Engine {
         self.write32(stream + SIZE, to)?;
         self.write32(stream + AT, self.read32(stream + AT)?.min(to))?;
         if count > 0 {
-            let Ok(at) = self.block_at(stream, to / BLOCK, false)? else {
+            let Ok(at) = self.block_at(stream, to / BLOCK, true)? else {
                 return Ok(Err(CORRUPT));
             };
             self.write32(at + 4, to % BLOCK)?;
@@ -723,8 +773,8 @@ impl Engine {
             5 if flags & FAILED != 0 => answer = IO,
             6 if sized(self, 1)? => self.write(value, &[u8::from(flags & CREATED != 0)])?,
             7 if sized(self, 4)? => self.write32(value, self.read32(stream + DATABASE)?)?,
-            // Every block is written as it is changed.
-            2 | 5 | 8 => {}
+            2 | 5 => {}
+            8 => self.let_go(stream)?,
             _ => (own, answer) = (INVALID_PARAM, INVALID_PARAM),
         }
         self.stream_done(Some(stream), own, 0, u32::from(answer))

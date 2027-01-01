@@ -1,0 +1,9 @@
+// The form the unrun5 probe works in.
+
+FORM ID 1500 AT (0 0 160 160)
+USABLE
+BEGIN
+    TITLE "Past the ends"
+    LIST "a" "b" "c" "d" "e" "f" "g" "h" "i" "j" ID 1501 AT (30 40 60 44) VISIBLEITEMS 4
+    REPEATBUTTON "More" ID 1502 AT (30 126 36 12)
+END
