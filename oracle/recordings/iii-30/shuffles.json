@@ -1,0 +1,1340 @@
+{
+  "case": "shuffles",
+  "caseHash": "sha256:02904394874baf70630550cadf09f0c5cd0e45cc8aaed4d439c8e1fbf05acb12",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "quick 26 52 2",
+          "function": "shuffled",
+          "result": "98 0 -1932881298  85 65 80 79 74 63 64 76 66 78 60 73 82 72 70 61 75 77 71 69"
+        },
+        {
+          "args": "quick 32 95 2",
+          "function": "shuffled",
+          "result": "120 0 -1873425010  73 77 90 63 84 89 86 82 74 69 76 71 72 79 65 66 88 75 81 60"
+        },
+        {
+          "args": "quick 32 137 2",
+          "function": "shuffled",
+          "result": "119 0 1745133422  82 87 72 88 86 91 63 65 69 79 67 70 66 62 83 73 77 76 78 81"
+        },
+        {
+          "args": "quick 13 175 2",
+          "function": "shuffled",
+          "result": "42 0 -892315474  67 65 72 60 63 62 66 71 68 70 69 64 61"
+        },
+        {
+          "args": "quick 40 327 2",
+          "function": "shuffled",
+          "result": "177 0 1516226222  62 83 98 85 72 76 79 80 81 88 90 75 63 84 69 95 94 73 74 93"
+        },
+        {
+          "args": "quick 52 426 2",
+          "function": "shuffled",
+          "result": "235 0 -1146966642  96 73 65 109 74 61 110 100 70 108 85 86 82 98 89 62 106 68 72 104"
+        },
+        {
+          "args": "quick 13 427 2",
+          "function": "shuffled",
+          "result": "35 0 1248111342  67 62 60 65 61 63 64 69 68 66 70 71 72"
+        },
+        {
+          "args": "quick 52 447 2",
+          "function": "shuffled",
+          "result": "239 0 -2006326066  91 109 71 69 81 111 73 66 67 68 94 75 65 103 89 79 61 95 88 74"
+        },
+        {
+          "args": "quick 52 538 2",
+          "function": "shuffled",
+          "result": "217 0 703781742  109 104 82 110 86 72 83 64 63 69 61 107 70 105 85 93 103 102 94 75"
+        },
+        {
+          "args": "quick 16 603 2",
+          "function": "shuffled",
+          "result": "60 0 -1127726802  74 60 66 72 65 71 63 62 67 61 73 69 70 68 64 75"
+        },
+        {
+          "args": "quick 40 656 2",
+          "function": "shuffled",
+          "result": "194 0 345705262  95 88 78 83 74 67 65 68 86 79 73 80 69 89 72 61 93 75 82 81"
+        },
+        {
+          "args": "quick 52 664 2",
+          "function": "shuffled",
+          "result": "240 0 649179310  72 63 83 103 61 109 60 82 77 76 73 99 91 88 65 105 75 67 108 96"
+        },
+        {
+          "args": "quick 52 678 2",
+          "function": "shuffled",
+          "result": "260 0 1213264302  67 76 104 83 70 80 103 66 60 69 105 98 61 93 63 110 90 102 77 75"
+        },
+        {
+          "args": "quick 16 694 2",
+          "function": "shuffled",
+          "result": "48 0 2127340046  65 70 63 67 74 61 64 75 72 71 69 68 60 73 66 62"
+        },
+        {
+          "args": "quick 13 728 2",
+          "function": "shuffled",
+          "result": "37 0 -647812242  64 65 66 67 62 72 70 60 68 69 63 71 61"
+        },
+        {
+          "args": "quick 32 1026 2",
+          "function": "shuffled",
+          "result": "138 0 243038990  84 65 63 82 74 79 85 76 72 77 66 89 68 80 71 67 64 60 78 90"
+        },
+        {
+          "args": "quick 32 1152 2",
+          "function": "shuffled",
+          "result": "119 0 -330230674  68 82 76 73 80 66 86 64 65 71 69 84 78 63 61 75 60 77 91 79"
+        },
+        {
+          "args": "quick 26 1228 2",
+          "function": "shuffled",
+          "result": "104 0 -214675538  83 73 65 79 84 82 61 74 77 78 68 70 71 80 85 67 62 63 72 64"
+        },
+        {
+          "args": "quick 13 1316 2",
+          "function": "shuffled",
+          "result": "32 0 380984942  72 71 68 63 66 60 65 67 64 69 70 62 61"
+        },
+        {
+          "args": "quick 52 1329 2",
+          "function": "shuffled",
+          "result": "214 0 2556462  86 106 70 72 61 109 94 105 85 108 71 69 68 65 64 63 88 99 75 98"
+        },
+        {
+          "args": "quick 13 0 2",
+          "function": "shuffled",
+          "result": "40 0 1523064046  64 65 68 67 60 63 66 62 61 69 71 72 70"
+        },
+        {
+          "args": "quick 16 1 2",
+          "function": "shuffled",
+          "result": "55 0 262205134  60 73 71 67 68 74 66 75 69 65 62 64 70 72 63 61"
+        },
+        {
+          "args": "quick 20 2 2",
+          "function": "shuffled",
+          "result": "59 0 -252244690  60 69 79 64 77 73 72 66 67 68 78 61 75 70 63 71 65 74 62 76"
+        },
+        {
+          "args": "quick 26 3 2",
+          "function": "shuffled",
+          "result": "81 0 118972334  62 83 78 75 76 67 81 66 73 74 60 71 72 70 69 64 68 77 65 79"
+        },
+        {
+          "args": "quick 32 4 2",
+          "function": "shuffled",
+          "result": "124 0 1179889070  77 83 73 72 71 86 75 87 60 67 70 69 90 89 65 81 64 80 66 91"
+        },
+        {
+          "args": "quick 40 5 2",
+          "function": "shuffled",
+          "result": "175 0 272267790  81 80 66 85 73 75 63 74 97 94 93 65 92 95 71 99 61 77 86 78"
+        },
+        {
+          "args": "quick 52 6 2",
+          "function": "shuffled",
+          "result": "236 0 1668230926  84 109 79 83 110 101 60 111 94 76 74 86 69 73 88 103 99 70 77 106"
+        },
+        {
+          "args": "quick 13 7 2",
+          "function": "shuffled",
+          "result": "41 0 -592104690  66 69 63 67 61 64 62 65 60 68 72 70 71"
+        },
+        {
+          "args": "quick 16 8 2",
+          "function": "shuffled",
+          "result": "45 0 -400500754  69 61 62 63 71 65 66 67 68 60 70 73 72 64 74 75"
+        },
+        {
+          "args": "quick 20 9 2",
+          "function": "shuffled",
+          "result": "54 0 -392453234  77 79 73 68 67 61 63 76 74 70 60 71 72 69 66 75 65 78 64 62"
+        },
+        {
+          "args": "quick 26 10 2",
+          "function": "shuffled",
+          "result": "111 0 -151056754  60 72 80 68 74 65 69 61 84 82 75 70 63 62 76 85 64 77 67 71"
+        },
+        {
+          "args": "quick 32 11 2",
+          "function": "shuffled",
+          "result": "129 0 -1731523410  66 72 61 68 87 63 85 74 67 79 82 62 70 71 73 77 76 90 65 60"
+        },
+        {
+          "args": "quick 40 12 2",
+          "function": "shuffled",
+          "result": "159 0 422657070  70 68 85 73 61 86 88 64 72 65 69 91 74 62 71 80 84 83 78 81"
+        },
+        {
+          "args": "quick 52 13 2",
+          "function": "shuffled",
+          "result": "238 0 403424430  100 79 106 83 110 102 80 111 61 105 74 84 64 82 85 81 94 72 92 91"
+        },
+        {
+          "args": "insertion 5 7 2",
+          "function": "shuffled",
+          "result": "7 0 824185294  62 60 61 63 64"
+        },
+        {
+          "args": "insertion 10 8 2",
+          "function": "shuffled",
+          "result": "20 0 663060558  69 65 67 60 62 61 63 64 66 68"
+        },
+        {
+          "args": "insertion 15 9 2",
+          "function": "shuffled",
+          "result": "39 0 1326808750  69 73 61 67 63 62 68 60 72 64 65 66 70 71 74"
+        },
+        {
+          "args": "insertion 20 10 2",
+          "function": "shuffled",
+          "result": "63 0 1742504718  67 60 74 66 63 61 71 73 72 62 65 78 76 69 64 75 68 70 77 79"
+        },
+        {
+          "args": "insertion 25 11 2",
+          "function": "shuffled",
+          "result": "68 0 865571854  65 74 71 81 60 62 79 75 61 78 84 63 67 64 66 83 68 69 70 72"
+        },
+        {
+          "args": "insertion 30 12 2",
+          "function": "shuffled",
+          "result": "81 0 647832174  83 63 70 62 88 60 61 82 85 64 65 66 73 86 67 68 69 71 87 72"
+        },
+        {
+          "args": "insertion 35 13 2",
+          "function": "shuffled",
+          "result": "112 0 1855008878  77 79 83 84 76 73 60 63 61 88 70 64 65 68 62 92 80 67 66 75"
+        },
+        {
+          "args": "insertion 40 14 2",
+          "function": "shuffled",
+          "result": "102 0 -478081714  74 60 86 94 65 85 77 61 62 66 63 76 95 81 68 67 64 69 70 71"
+        },
+        {
+          "args": "quick 13 100 3",
+          "function": "shuffled",
+          "result": "33 0 1179327726  60 71 72 70 69 68 66 67 65 64 63 62 61"
+        },
+        {
+          "args": "quick 16 107 3",
+          "function": "shuffled",
+          "result": "48 0 1810951438  71 75 70 61 63 74 68 65 72 73 60 69 67 66 64 62"
+        },
+        {
+          "args": "quick 19 114 3",
+          "function": "shuffled",
+          "result": "57 0 2072286126  69 77 70 76 74 73 64 65 72 71 60 66 68 67 62 75 63 61 78"
+        },
+        {
+          "args": "quick 22 121 3",
+          "function": "shuffled",
+          "result": "62 0 1367429198  69 74 79 81 62 76 75 73 60 71 70 72 68 67 80 66 65 64 77 61"
+        },
+        {
+          "args": "quick 25 128 3",
+          "function": "shuffled",
+          "result": "98 0 -284611058  79 76 72 61 71 69 80 78 73 64 74 81 62 77 65 60 67 70 63 66"
+        },
+        {
+          "args": "quick 28 135 3",
+          "function": "shuffled",
+          "result": "92 0 -956357042  84 73 83 81 87 64 65 75 82 74 69 62 86 80 77 60 76 72 78 79"
+        },
+        {
+          "args": "quick 31 142 3",
+          "function": "shuffled",
+          "result": "122 0 -1238384018  67 76 60 87 83 77 79 72 88 80 74 73 89 64 70 75 90 86 82 68"
+        },
+        {
+          "args": "quick 34 149 3",
+          "function": "shuffled",
+          "result": "135 0 1451692622  74 77 76 75 78 88 60 81 83 82 84 87 73 90 61 63 91 80 72 64"
+        },
+        {
+          "args": "quick 37 156 3",
+          "function": "shuffled",
+          "result": "134 0 988161134  82 78 81 72 92 79 87 86 85 83 77 88 90 80 91 95 76 61 96 75"
+        },
+        {
+          "args": "quick 40 163 3",
+          "function": "shuffled",
+          "result": "172 0 -847139218  74 90 71 85 79 94 93 81 77 76 75 82 83 73 69 88 91 68 92 67"
+        },
+        {
+          "args": "quick 43 170 3",
+          "function": "shuffled",
+          "result": "187 0 -1719282418  96 81 87 97 74 80 95 66 68 60 70 98 65 89 100 84 61 99 82 93"
+        },
+        {
+          "args": "quick 46 177 3",
+          "function": "shuffled",
+          "result": "199 0 -1334167666  73 101 86 88 84 99 93 66 90 79 81 83 74 80 96 82 69 103 61 89"
+        },
+        {
+          "args": "1/32/1998 0",
+          "function": "DateToAscii",
+          "result": "1/32/98"
+        },
+        {
+          "args": "1/32/1998 0",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 1/32/98"
+        },
+        {
+          "args": "1/32/1998 1",
+          "function": "DateToAscii",
+          "result": "32/1/98"
+        },
+        {
+          "args": "1/32/1998 1",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 32/1/98"
+        },
+        {
+          "args": "1/32/1998 2",
+          "function": "DateToAscii",
+          "result": "32.1.98"
+        },
+        {
+          "args": "1/32/1998 2",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 32.1.98"
+        },
+        {
+          "args": "1/32/1998 3",
+          "function": "DateToAscii",
+          "result": "32-1-98"
+        },
+        {
+          "args": "1/32/1998 3",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 32-1-98"
+        },
+        {
+          "args": "1/32/1998 4",
+          "function": "DateToAscii",
+          "result": "98/1/32"
+        },
+        {
+          "args": "1/32/1998 4",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 98/1/32"
+        },
+        {
+          "args": "1/32/1998 5",
+          "function": "DateToAscii",
+          "result": "98.1.32"
+        },
+        {
+          "args": "1/32/1998 5",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 98.1.32"
+        },
+        {
+          "args": "1/32/1998 6",
+          "function": "DateToAscii",
+          "result": "98-1-32"
+        },
+        {
+          "args": "1/32/1998 6",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 98-1-32"
+        },
+        {
+          "args": "1/32/1998 7",
+          "function": "DateToAscii",
+          "result": "Jan 32, 1998"
+        },
+        {
+          "args": "1/32/1998 8",
+          "function": "DateToAscii",
+          "result": "32 Jan 1998"
+        },
+        {
+          "args": "1/32/1998 9",
+          "function": "DateToAscii",
+          "result": "32. Jan 1998"
+        },
+        {
+          "args": "1/32/1998 10",
+          "function": "DateToAscii",
+          "result": "January 1998"
+        },
+        {
+          "args": "1/32/1998 11",
+          "function": "DateToAscii",
+          "result": "32 Jan, 1998"
+        },
+        {
+          "args": "1/32/1998 12",
+          "function": "DateToAscii",
+          "result": "1998.1.32"
+        },
+        {
+          "args": "2/31/1998 0",
+          "function": "DateToAscii",
+          "result": "2/31/98"
+        },
+        {
+          "args": "2/31/1998 0",
+          "function": "DateToDOWDMFormat",
+          "result": "Tue 2/31/98"
+        },
+        {
+          "args": "2/31/1998 1",
+          "function": "DateToAscii",
+          "result": "31/2/98"
+        },
+        {
+          "args": "2/31/1998 1",
+          "function": "DateToDOWDMFormat",
+          "result": "Tue 31/2/98"
+        },
+        {
+          "args": "2/31/1998 2",
+          "function": "DateToAscii",
+          "result": "31.2.98"
+        },
+        {
+          "args": "2/31/1998 2",
+          "function": "DateToDOWDMFormat",
+          "result": "Tue 31.2.98"
+        },
+        {
+          "args": "2/31/1998 3",
+          "function": "DateToAscii",
+          "result": "31-2-98"
+        },
+        {
+          "args": "2/31/1998 3",
+          "function": "DateToDOWDMFormat",
+          "result": "Tue 31-2-98"
+        },
+        {
+          "args": "2/31/1998 4",
+          "function": "DateToAscii",
+          "result": "98/2/31"
+        },
+        {
+          "args": "2/31/1998 4",
+          "function": "DateToDOWDMFormat",
+          "result": "Tue 98/2/31"
+        },
+        {
+          "args": "2/31/1998 5",
+          "function": "DateToAscii",
+          "result": "98.2.31"
+        },
+        {
+          "args": "2/31/1998 5",
+          "function": "DateToDOWDMFormat",
+          "result": "Tue 98.2.31"
+        },
+        {
+          "args": "2/31/1998 6",
+          "function": "DateToAscii",
+          "result": "98-2-31"
+        },
+        {
+          "args": "2/31/1998 6",
+          "function": "DateToDOWDMFormat",
+          "result": "Tue 98-2-31"
+        },
+        {
+          "args": "2/31/1998 7",
+          "function": "DateToAscii",
+          "result": "Feb 31, 1998"
+        },
+        {
+          "args": "2/31/1998 8",
+          "function": "DateToAscii",
+          "result": "31 Feb 1998"
+        },
+        {
+          "args": "2/31/1998 9",
+          "function": "DateToAscii",
+          "result": "31. Feb 1998"
+        },
+        {
+          "args": "2/31/1998 10",
+          "function": "DateToAscii",
+          "result": "February 1998"
+        },
+        {
+          "args": "2/31/1998 11",
+          "function": "DateToAscii",
+          "result": "31 Feb, 1998"
+        },
+        {
+          "args": "2/31/1998 12",
+          "function": "DateToAscii",
+          "result": "1998.2.31"
+        },
+        {
+          "args": "12/0/1998 0",
+          "function": "DateToAscii",
+          "result": "12/0/98"
+        },
+        {
+          "args": "12/0/1998 0",
+          "function": "DateToDOWDMFormat",
+          "result": "Mon 12/0/98"
+        },
+        {
+          "args": "12/0/1998 1",
+          "function": "DateToAscii",
+          "result": "0/12/98"
+        },
+        {
+          "args": "12/0/1998 1",
+          "function": "DateToDOWDMFormat",
+          "result": "Mon 0/12/98"
+        },
+        {
+          "args": "12/0/1998 2",
+          "function": "DateToAscii",
+          "result": "0.12.98"
+        },
+        {
+          "args": "12/0/1998 2",
+          "function": "DateToDOWDMFormat",
+          "result": "Mon 0.12.98"
+        },
+        {
+          "args": "12/0/1998 3",
+          "function": "DateToAscii",
+          "result": "0-12-98"
+        },
+        {
+          "args": "12/0/1998 3",
+          "function": "DateToDOWDMFormat",
+          "result": "Mon 0-12-98"
+        },
+        {
+          "args": "12/0/1998 4",
+          "function": "DateToAscii",
+          "result": "98/12/0"
+        },
+        {
+          "args": "12/0/1998 4",
+          "function": "DateToDOWDMFormat",
+          "result": "Mon 98/12/0"
+        },
+        {
+          "args": "12/0/1998 5",
+          "function": "DateToAscii",
+          "result": "98.12.0"
+        },
+        {
+          "args": "12/0/1998 5",
+          "function": "DateToDOWDMFormat",
+          "result": "Mon 98.12.0"
+        },
+        {
+          "args": "12/0/1998 6",
+          "function": "DateToAscii",
+          "result": "98-12-0"
+        },
+        {
+          "args": "12/0/1998 6",
+          "function": "DateToDOWDMFormat",
+          "result": "Mon 98-12-0"
+        },
+        {
+          "args": "12/0/1998 7",
+          "function": "DateToAscii",
+          "result": "Dec 0, 1998"
+        },
+        {
+          "args": "12/0/1998 8",
+          "function": "DateToAscii",
+          "result": "0 Dec 1998"
+        },
+        {
+          "args": "12/0/1998 9",
+          "function": "DateToAscii",
+          "result": "0. Dec 1998"
+        },
+        {
+          "args": "12/0/1998 10",
+          "function": "DateToAscii",
+          "result": "December 1998"
+        },
+        {
+          "args": "12/0/1998 11",
+          "function": "DateToAscii",
+          "result": "0 Dec, 1998"
+        },
+        {
+          "args": "12/0/1998 12",
+          "function": "DateToAscii",
+          "result": "1998.12.0"
+        },
+        {
+          "args": "3/99/1998 0",
+          "function": "DateToAscii",
+          "result": "3/99/98"
+        },
+        {
+          "args": "3/99/1998 0",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 3/99/98"
+        },
+        {
+          "args": "3/99/1998 1",
+          "function": "DateToAscii",
+          "result": "99/3/98"
+        },
+        {
+          "args": "3/99/1998 1",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 99/3/98"
+        },
+        {
+          "args": "3/99/1998 2",
+          "function": "DateToAscii",
+          "result": "99.3.98"
+        },
+        {
+          "args": "3/99/1998 2",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 99.3.98"
+        },
+        {
+          "args": "3/99/1998 3",
+          "function": "DateToAscii",
+          "result": "99-3-98"
+        },
+        {
+          "args": "3/99/1998 3",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 99-3-98"
+        },
+        {
+          "args": "3/99/1998 4",
+          "function": "DateToAscii",
+          "result": "98/3/99"
+        },
+        {
+          "args": "3/99/1998 4",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 98/3/99"
+        },
+        {
+          "args": "3/99/1998 5",
+          "function": "DateToAscii",
+          "result": "98.3.99"
+        },
+        {
+          "args": "3/99/1998 5",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 98.3.99"
+        },
+        {
+          "args": "3/99/1998 6",
+          "function": "DateToAscii",
+          "result": "98-3-99"
+        },
+        {
+          "args": "3/99/1998 6",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 98-3-99"
+        },
+        {
+          "args": "3/99/1998 7",
+          "function": "DateToAscii",
+          "result": "Mar 99, 1998"
+        },
+        {
+          "args": "3/99/1998 8",
+          "function": "DateToAscii",
+          "result": "99 Mar 1998"
+        },
+        {
+          "args": "3/99/1998 9",
+          "function": "DateToAscii",
+          "result": "99. Mar 1998"
+        },
+        {
+          "args": "3/99/1998 10",
+          "function": "DateToAscii",
+          "result": "March 1998"
+        },
+        {
+          "args": "3/99/1998 11",
+          "function": "DateToAscii",
+          "result": "99 Mar, 1998"
+        },
+        {
+          "args": "3/99/1998 12",
+          "function": "DateToAscii",
+          "result": "1998.3.99"
+        },
+        {
+          "args": "3/4/0 0",
+          "function": "DateToAscii",
+          "result": "3/4/00"
+        },
+        {
+          "args": "3/4/0 0",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 3/4/00"
+        },
+        {
+          "args": "3/4/0 1",
+          "function": "DateToAscii",
+          "result": "4/3/00"
+        },
+        {
+          "args": "3/4/0 1",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 4/3/00"
+        },
+        {
+          "args": "3/4/0 2",
+          "function": "DateToAscii",
+          "result": "4.3.00"
+        },
+        {
+          "args": "3/4/0 2",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 4.3.00"
+        },
+        {
+          "args": "3/4/0 3",
+          "function": "DateToAscii",
+          "result": "4-3-00"
+        },
+        {
+          "args": "3/4/0 3",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 4-3-00"
+        },
+        {
+          "args": "3/4/0 4",
+          "function": "DateToAscii",
+          "result": "00/3/4"
+        },
+        {
+          "args": "3/4/0 4",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 00/3/4"
+        },
+        {
+          "args": "3/4/0 5",
+          "function": "DateToAscii",
+          "result": "00.3.4"
+        },
+        {
+          "args": "3/4/0 5",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 00.3.4"
+        },
+        {
+          "args": "3/4/0 6",
+          "function": "DateToAscii",
+          "result": "00-3-4"
+        },
+        {
+          "args": "3/4/0 6",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 00-3-4"
+        },
+        {
+          "args": "3/4/0 7",
+          "function": "DateToAscii",
+          "result": "Mar 4, 00"
+        },
+        {
+          "args": "3/4/0 8",
+          "function": "DateToAscii",
+          "result": "4 Mar 00"
+        },
+        {
+          "args": "3/4/0 9",
+          "function": "DateToAscii",
+          "result": "4. Mar 00"
+        },
+        {
+          "args": "3/4/0 10",
+          "function": "DateToAscii",
+          "result": "March 00"
+        },
+        {
+          "args": "3/4/0 11",
+          "function": "DateToAscii",
+          "result": "4 Mar, 00"
+        },
+        {
+          "args": "3/4/0 12",
+          "function": "DateToAscii",
+          "result": "00.3.4"
+        },
+        {
+          "args": "3/4/1903 0",
+          "function": "DateToAscii",
+          "result": "3/4/03"
+        },
+        {
+          "args": "3/4/1903 0",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 3/4/03"
+        },
+        {
+          "args": "3/4/1903 1",
+          "function": "DateToAscii",
+          "result": "4/3/03"
+        },
+        {
+          "args": "3/4/1903 1",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 4/3/03"
+        },
+        {
+          "args": "3/4/1903 2",
+          "function": "DateToAscii",
+          "result": "4.3.03"
+        },
+        {
+          "args": "3/4/1903 2",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 4.3.03"
+        },
+        {
+          "args": "3/4/1903 3",
+          "function": "DateToAscii",
+          "result": "4-3-03"
+        },
+        {
+          "args": "3/4/1903 3",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 4-3-03"
+        },
+        {
+          "args": "3/4/1903 4",
+          "function": "DateToAscii",
+          "result": "03/3/4"
+        },
+        {
+          "args": "3/4/1903 4",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 03/3/4"
+        },
+        {
+          "args": "3/4/1903 5",
+          "function": "DateToAscii",
+          "result": "03.3.4"
+        },
+        {
+          "args": "3/4/1903 5",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 03.3.4"
+        },
+        {
+          "args": "3/4/1903 6",
+          "function": "DateToAscii",
+          "result": "03-3-4"
+        },
+        {
+          "args": "3/4/1903 6",
+          "function": "DateToDOWDMFormat",
+          "result": "Wed 03-3-4"
+        },
+        {
+          "args": "3/4/1903 7",
+          "function": "DateToAscii",
+          "result": "Mar 4, 1903"
+        },
+        {
+          "args": "3/4/1903 8",
+          "function": "DateToAscii",
+          "result": "4 Mar 1903"
+        },
+        {
+          "args": "3/4/1903 9",
+          "function": "DateToAscii",
+          "result": "4. Mar 1903"
+        },
+        {
+          "args": "3/4/1903 10",
+          "function": "DateToAscii",
+          "result": "March 1903"
+        },
+        {
+          "args": "3/4/1903 11",
+          "function": "DateToAscii",
+          "result": "4 Mar, 1903"
+        },
+        {
+          "args": "3/4/1903 12",
+          "function": "DateToAscii",
+          "result": "1903.3.4"
+        },
+        {
+          "args": "3/4/2040 0",
+          "function": "DateToAscii",
+          "result": "3/4/40"
+        },
+        {
+          "args": "3/4/2040 0",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 3/4/40"
+        },
+        {
+          "args": "3/4/2040 1",
+          "function": "DateToAscii",
+          "result": "4/3/40"
+        },
+        {
+          "args": "3/4/2040 1",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 4/3/40"
+        },
+        {
+          "args": "3/4/2040 2",
+          "function": "DateToAscii",
+          "result": "4.3.40"
+        },
+        {
+          "args": "3/4/2040 2",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 4.3.40"
+        },
+        {
+          "args": "3/4/2040 3",
+          "function": "DateToAscii",
+          "result": "4-3-40"
+        },
+        {
+          "args": "3/4/2040 3",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 4-3-40"
+        },
+        {
+          "args": "3/4/2040 4",
+          "function": "DateToAscii",
+          "result": "40/3/4"
+        },
+        {
+          "args": "3/4/2040 4",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 40/3/4"
+        },
+        {
+          "args": "3/4/2040 5",
+          "function": "DateToAscii",
+          "result": "40.3.4"
+        },
+        {
+          "args": "3/4/2040 5",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 40.3.4"
+        },
+        {
+          "args": "3/4/2040 6",
+          "function": "DateToAscii",
+          "result": "40-3-4"
+        },
+        {
+          "args": "3/4/2040 6",
+          "function": "DateToDOWDMFormat",
+          "result": "Sun 40-3-4"
+        },
+        {
+          "args": "3/4/2040 7",
+          "function": "DateToAscii",
+          "result": "Mar 4, 2040"
+        },
+        {
+          "args": "3/4/2040 8",
+          "function": "DateToAscii",
+          "result": "4 Mar 2040"
+        },
+        {
+          "args": "3/4/2040 9",
+          "function": "DateToAscii",
+          "result": "4. Mar 2040"
+        },
+        {
+          "args": "3/4/2040 10",
+          "function": "DateToAscii",
+          "result": "March 2040"
+        },
+        {
+          "args": "3/4/2040 11",
+          "function": "DateToAscii",
+          "result": "4 Mar, 2040"
+        },
+        {
+          "args": "3/4/2040 12",
+          "function": "DateToAscii",
+          "result": "2040.3.4"
+        },
+        {
+          "args": "2 0",
+          "function": "DayOfWeek",
+          "result": "6"
+        },
+        {
+          "args": "2 0",
+          "function": "DayOfMonth",
+          "result": "15"
+        },
+        {
+          "args": "3 0",
+          "function": "DayOfWeek",
+          "result": "0"
+        },
+        {
+          "args": "3 0",
+          "function": "DayOfMonth",
+          "result": "16"
+        },
+        {
+          "args": "2 1582",
+          "function": "DayOfWeek",
+          "result": "2"
+        },
+        {
+          "args": "2 1582",
+          "function": "DayOfMonth",
+          "result": "18"
+        },
+        {
+          "args": "3 1582",
+          "function": "DayOfWeek",
+          "result": "2"
+        },
+        {
+          "args": "3 1582",
+          "function": "DayOfMonth",
+          "result": "18"
+        },
+        {
+          "args": "2 1899",
+          "function": "DayOfWeek",
+          "result": "3"
+        },
+        {
+          "args": "2 1899",
+          "function": "DayOfMonth",
+          "result": "19"
+        },
+        {
+          "args": "3 1899",
+          "function": "DayOfWeek",
+          "result": "3"
+        },
+        {
+          "args": "3 1899",
+          "function": "DayOfMonth",
+          "result": "19"
+        },
+        {
+          "args": "2 1900",
+          "function": "DayOfWeek",
+          "result": "4"
+        },
+        {
+          "args": "2 1900",
+          "function": "DayOfMonth",
+          "result": "20"
+        },
+        {
+          "args": "3 1900",
+          "function": "DayOfWeek",
+          "result": "4"
+        },
+        {
+          "args": "3 1900",
+          "function": "DayOfMonth",
+          "result": "20"
+        },
+        {
+          "args": "2 1904",
+          "function": "DayOfWeek",
+          "result": "1"
+        },
+        {
+          "args": "2 1904",
+          "function": "DayOfMonth",
+          "result": "17"
+        },
+        {
+          "args": "3 1904",
+          "function": "DayOfWeek",
+          "result": "2"
+        },
+        {
+          "args": "3 1904",
+          "function": "DayOfMonth",
+          "result": "18"
+        },
+        {
+          "args": "2 1999",
+          "function": "DayOfWeek",
+          "result": "1"
+        },
+        {
+          "args": "2 1999",
+          "function": "DayOfMonth",
+          "result": "17"
+        },
+        {
+          "args": "3 1999",
+          "function": "DayOfWeek",
+          "result": "1"
+        },
+        {
+          "args": "3 1999",
+          "function": "DayOfMonth",
+          "result": "17"
+        },
+        {
+          "args": "2 2000",
+          "function": "DayOfWeek",
+          "result": "2"
+        },
+        {
+          "args": "2 2000",
+          "function": "DayOfMonth",
+          "result": "18"
+        },
+        {
+          "args": "3 2000",
+          "function": "DayOfWeek",
+          "result": "3"
+        },
+        {
+          "args": "3 2000",
+          "function": "DayOfMonth",
+          "result": "19"
+        },
+        {
+          "args": "2 2001",
+          "function": "DayOfWeek",
+          "result": "4"
+        },
+        {
+          "args": "2 2001",
+          "function": "DayOfMonth",
+          "result": "20"
+        },
+        {
+          "args": "3 2001",
+          "function": "DayOfWeek",
+          "result": "4"
+        },
+        {
+          "args": "3 2001",
+          "function": "DayOfMonth",
+          "result": "20"
+        },
+        {
+          "args": "2 2099",
+          "function": "DayOfWeek",
+          "result": "0"
+        },
+        {
+          "args": "2 2099",
+          "function": "DayOfMonth",
+          "result": "16"
+        },
+        {
+          "args": "3 2099",
+          "function": "DayOfWeek",
+          "result": "0"
+        },
+        {
+          "args": "3 2099",
+          "function": "DayOfMonth",
+          "result": "16"
+        },
+        {
+          "args": "2 2100",
+          "function": "DayOfWeek",
+          "result": "1"
+        },
+        {
+          "args": "2 2100",
+          "function": "DayOfMonth",
+          "result": "17"
+        },
+        {
+          "args": "3 2100",
+          "function": "DayOfWeek",
+          "result": "1"
+        },
+        {
+          "args": "3 2100",
+          "function": "DayOfMonth",
+          "result": "17"
+        },
+        {
+          "args": "2 2101",
+          "function": "DayOfWeek",
+          "result": "2"
+        },
+        {
+          "args": "2 2101",
+          "function": "DayOfMonth",
+          "result": "18"
+        },
+        {
+          "args": "3 2101",
+          "function": "DayOfWeek",
+          "result": "2"
+        },
+        {
+          "args": "3 2101",
+          "function": "DayOfMonth",
+          "result": "18"
+        },
+        {
+          "args": "2 2400",
+          "function": "DayOfWeek",
+          "result": "2"
+        },
+        {
+          "args": "2 2400",
+          "function": "DayOfMonth",
+          "result": "18"
+        },
+        {
+          "args": "3 2400",
+          "function": "DayOfWeek",
+          "result": "2"
+        },
+        {
+          "args": "3 2400",
+          "function": "DayOfMonth",
+          "result": "18"
+        },
+        {
+          "args": "0/0/0 0",
+          "function": "DateToAscii",
+          "result": "0/0/00",
+          "section": "no month"
+        },
+        {
+          "args": "0/0/0 1",
+          "function": "DateToAscii",
+          "result": "0/0/00",
+          "section": "no month"
+        },
+        {
+          "args": "0/0/0 2",
+          "function": "DateToAscii",
+          "result": "0.0.00",
+          "section": "no month"
+        },
+        {
+          "args": "0/0/0 3",
+          "function": "DateToAscii",
+          "result": "0-0-00",
+          "section": "no month"
+        },
+        {
+          "args": "0/0/0 4",
+          "function": "DateToAscii",
+          "result": "00/0/0",
+          "section": "no month"
+        },
+        {
+          "args": "0/0/0 5",
+          "function": "DateToAscii",
+          "result": "00.0.0",
+          "section": "no month"
+        },
+        {
+          "args": "0/0/0 6",
+          "function": "DateToAscii",
+          "result": "00-0-0",
+          "section": "no month"
+        },
+        {
+          "args": "0/0/0 12",
+          "function": "DateToAscii",
+          "result": "00.0.0",
+          "section": "no month"
+        },
+        {
+          "args": "13/1/1998 0",
+          "function": "DateToAscii",
+          "result": "13/1/98",
+          "section": "no month"
+        },
+        {
+          "args": "13/1/1998 1",
+          "function": "DateToAscii",
+          "result": "1/13/98",
+          "section": "no month"
+        },
+        {
+          "args": "13/1/1998 2",
+          "function": "DateToAscii",
+          "result": "1.13.98",
+          "section": "no month"
+        },
+        {
+          "args": "13/1/1998 3",
+          "function": "DateToAscii",
+          "result": "1-13-98",
+          "section": "no month"
+        },
+        {
+          "args": "13/1/1998 4",
+          "function": "DateToAscii",
+          "result": "98/13/1",
+          "section": "no month"
+        },
+        {
+          "args": "13/1/1998 5",
+          "function": "DateToAscii",
+          "result": "98.13.1",
+          "section": "no month"
+        },
+        {
+          "args": "13/1/1998 6",
+          "function": "DateToAscii",
+          "result": "98-13-1",
+          "section": "no month"
+        },
+        {
+          "args": "13/1/1998 12",
+          "function": "DateToAscii",
+          "result": "1998.13.1",
+          "section": "no month"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

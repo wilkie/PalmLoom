@@ -3067,6 +3067,15 @@ flushed since is not measured. In the built-in applications the device turns
 itself off and on as it does elsewhere, a menu open too (`offapps`, `offapps2`:
 nothing to mend).
 
+`SysQSort` of a comparator that answers at random, as games shuffle by, runs up
+to the array's end as the ROM's does (`shuffles`), where ours stopped the program
+at once. Further, or past the beginning, some one in a hundred of them, the ROM
+moves memory by less than nothing and does not come back: ours stops there. The
+day of the week is the ROM's own sum now, for days there are not and years before
+1904 and from 2100, and a year of one digit is two. Beam receiving turned on from
+`ExgDisconnect`'s alert says there is no infrared hardware, and changes nothing
+(`exgyes`).
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

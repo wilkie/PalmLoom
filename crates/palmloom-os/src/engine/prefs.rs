@@ -454,9 +454,10 @@ impl Engine {
 
     /// `Err ExgDisconnect(ExgSocketPtr socketP, Err error)` of a socket
     /// never connected, as after a failed `ExgPut`: Talt 11730, which asks
-    /// whether to turn beam receiving on; No, and its error answered
-    /// [measured: case:exgput, case:exgcalls]. Yes, not measured. With no
-    /// error, a fatal one [measured: case:exgcalls].
+    /// whether to turn beam receiving on; and its error answered
+    /// [measured: case:exgput, case:exgcalls]. Yes, the alert that there is
+    /// no infrared hardware first, and nothing turned on [measured:
+    /// case:exgyes]. With no error, a fatal one [measured: case:exgcalls].
     pub(super) fn exg_disconnect(&mut self) -> Answer {
         self.exg_socket()?;
         let error = self.arg16(4)?;
@@ -465,7 +466,7 @@ impl Engine {
         }
         self.alert(RECEIVE_OFF, [0; 3])?;
         if self.cpu.registers.d[0] & 0xFFFF != 1 {
-            return fault("ExgDisconnect's alert answered Yes: not measured");
+            self.alert(NO_INFRARED, [0; 3])?;
         }
         self.answer_number(i32::from(error))
     }

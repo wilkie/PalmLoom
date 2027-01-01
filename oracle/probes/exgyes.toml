@@ -1,0 +1,3 @@
+about = "ExgDisconnect after a failed ExgPut, beam receiving turned on by its alert, and the preferences after"
+configurations = ["iii-30"]
+timeout = 300

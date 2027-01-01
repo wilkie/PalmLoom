@@ -1,0 +1,3 @@
+about = "SysQSort and SysInsertionSort shuffling by a comparator that answers at random, and dates there are not made text"
+configurations = ["iii-30"]
+timeout = 300

@@ -1558,15 +1558,16 @@ impl Engine {
             self.swap_elements(elements, start, pivot)?;
             let (mut up, mut down, mut exchanged) = (start + 1, end - 1, 0);
             loop {
+                // Of a comparator at odds with itself, as one that shuffles
+                // by answering at random is, past the part's ends and the
+                // array's [read out: +$1A02C to +$1A05E; measured:
+                // case:shuffles].
                 while self.compare_elements(elements, up, start)? < 0 {
                     up += 1;
-                    if up == end {
-                        return fault("SysQSort on a comparator at odds with itself: not measured");
-                    }
                 }
                 while self.compare_elements(elements, start, down)? < 0 {
                     if down == start {
-                        return fault("SysQSort on a comparator at odds with itself: not measured");
+                        return fault("SysQSort on a comparator at odds with itself: the device moves memory by less than nothing");
                     }
                     down -= 1;
                 }
@@ -1587,6 +1588,9 @@ impl Engine {
             // [read out: +$1A124].
             if (1..=count >> 5).contains(&exchanged) {
                 break;
+            }
+            if up > end {
+                return fault("SysQSort on a comparator at odds with itself: the device sorts less than nothing");
             }
             let (below, above) = (down + 1 - start, end - up);
             if below > above {

@@ -61,6 +61,20 @@ pub(super) fn weekday(days: i64) -> i64 {
     (days + FIRST_WEEKDAY).rem_euclid(7)
 }
 
+/// The day of the week, from Sunday, of a date the system works it out of,
+/// there is such a day or not: by the years gone, a day for each fourth and
+/// one less for each hundredth, and one more from March 2000 on; none of
+/// a month there is none of [read out: Palm III ROM 3.0
+/// +$43FA0; measured: case:shuffles].
+fn weekday_of(month: u16, day: u16, year: u16) -> Option<i64> {
+    const MONTHS: [u16; 12] = [4, 0, 6, 2, 4, 0, 2, 5, 1, 3, 6, 1];
+    let before = *MONTHS.get(usize::from(month.checked_sub(1)?))?;
+    let past = u16::from(year > 2000 || year == 2000 && month > 2);
+    let years = year.wrapping_sub(u16::from(month < 3));
+    let days = (years >> 2).wrapping_add(years).wrapping_sub(years / 100);
+    Some(i64::from(days.wrapping_add(before).wrapping_add(day).wrapping_add(past) % 7))
+}
+
 impl Engine {
     fn word(&self, at: u32) -> Result<i64, super::Stop> {
         Ok(i64::from(self.read16(at)? as i16))
@@ -186,7 +200,8 @@ impl Engine {
     pub(super) fn day_of(&mut self, of_month: bool) -> Answer {
         let sp = self.cpu.registers.sp();
         let (month, day, year) = (self.word(sp)?, self.word(sp + 2)?, self.word(sp + 4)?);
-        let weekday = weekday(days_to(year, month, day));
+        let weekday = weekday_of(month as u16, day as u16, year as u16)
+            .unwrap_or_else(|| weekday(days_to(year, month, day)));
         let answer = if of_month {
             (day - 1) / 7 * 7 + weekday
         } else {
@@ -935,7 +950,8 @@ pub(super) fn time_text(hours: u8, minutes: u8, format: u8) -> Option<String> {
 }
 
 /// A date as text in a `DateFormatType` [measured: case:timetext]: the
-/// short formats' year two digits, the long ones' four; the months' names
+/// short formats' year two digits, the long ones' whole, of two digits at
+/// least [measured: case:shuffles]; the months' names
 /// English, of three letters but in format 10.
 pub(super) fn date_text(month: u8, day: u8, year: u16, format: u8) -> Option<String> {
     let yy = year % 100;
@@ -958,13 +974,13 @@ pub(super) fn date_text(month: u8, day: u8, year: u16, format: u8) -> Option<Str
         4 => format!("{yy:02}/{month}/{day}"),
         5 => format!("{yy:02}.{month}.{day}"),
         6 => format!("{yy:02}-{month}-{day}"),
-        7 => format!("{short} {day}, {year}"),
-        8 => format!("{day} {short} {year}"),
-        9 => format!("{day}. {short} {year}"),
-        10 => format!("{name} {year}"),
-        11 => format!("{day} {short}, {year}"),
-        12 => format!("{year}.{month}.{whole}"),
-        13 => format!("{year} {short} {day}"),
+        7 => format!("{short} {day}, {year:02}"),
+        8 => format!("{day} {short} {year:02}"),
+        9 => format!("{day}. {short} {year:02}"),
+        10 => format!("{name} {year:02}"),
+        11 => format!("{day} {short}, {year:02}"),
+        12 => format!("{year:02}.{month}.{whole}"),
+        13 => format!("{year:02} {short} {day}"),
         14 => format!("{short} '{yy:02}"),
         _ => return None,
     })
@@ -1012,8 +1028,10 @@ impl Engine {
                 "DateToDOWDMFormat of {month}/{day}/{year} in format {format}: not measured"
             ));
         };
-        let days = days_to(i64::from(year), i64::from(month), i64::from(day));
-        let name = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][weekday(days) as usize];
+        let Some(weekday) = weekday_of(u16::from(month), u16::from(day), year) else {
+            return fault(format!("DateToDOWDMFormat of month {month}: what lies past its months"));
+        };
+        let name = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][weekday as usize];
         let text = format!("{name} {date}");
         self.write_string(self.arg32(8)?, text.as_bytes())
     }
