@@ -2328,7 +2328,29 @@ impl Engine {
         let field = self.field_arg()?;
         let lines = self.arg16(4)?;
         let down = self.byte(self.cpu.registers.sp() + 6)? != 0;
-        self.scroll_field(field, lines, down)
+        let was = self.top_line(field);
+        self.scroll_field(field, lines, down)?;
+        let clocks = self.scrolled_clocks(field, was, lines)?;
+        self.cpu.cycles += clocks as u64;
+        Ok(())
+    }
+
+    /// What `FldScrollField` takes past drawing the field again: 3,400 with
+    /// nothing to scroll; by one, the lines moved and the one come into
+    /// sight drawn; by more, each line's start found, 3,600 (case:trapcost37).
+    fn scrolled_clocks(&self, field: u32, was: usize, asked: u16) -> Result<f64, Stop> {
+        let top = self.top_line(field);
+        let moved = top.abs_diff(was);
+        if moved == 0 || self.field_attr(field)? & VISIBLE == 0 {
+            return Ok(3_400.0 + 3_600.0 * count(moved));
+        }
+        if asked != 1 {
+            return Ok(3_600.0 * count(moved) - 3_000.0);
+        }
+        let shape = self.shape(field)?;
+        let come = if top > was { top + shape.visible().max(1) - 1 } else { top };
+        let chars = if come < shape.starts.len() { shape.line_text(come).len() } else { 0 };
+        Ok(65_000.0 + 5_740.0 * count(chars))
     }
 
     /// What a field scrolled a page, or to a position, spends drawing
@@ -3290,7 +3312,7 @@ impl Engine {
     }
 
     /// Whether a field's insertion point is on a line it shows.
-    fn insertion_shown(&mut self, field: u32) -> Result<bool, Stop> {
+    pub(super) fn insertion_shown(&mut self, field: u32) -> Result<bool, Stop> {
         if self.fields.hidden.contains(&field) {
             return Ok(false);
         }

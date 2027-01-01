@@ -17,6 +17,13 @@ use super::{Answer, Engine};
 
 /// The ticks between the insertion point's turns.
 pub(super) const BLINK_TICKS: u32 = 50;
+
+/// The clocks the insertion point takes to be drawn past the bits under it
+/// saved, and to be taken away past their putting back: its rectangle, 6,700,
+/// and the display made the draw window and not (case:corpus/wwalk308,
+/// traced; timed, case:trapcost37).
+const DRAWN: u64 = 8_500;
+const TAKEN_AWAY: u64 = 1_300;
 /// Its width.
 const WIDTH: i32 = 2;
 
@@ -48,6 +55,7 @@ impl Engine {
         let (x, y) = (i32::from(self.inspt.at.0), i32::from(self.inspt.at.1));
         if self.inspt.on {
             self.restore_bits(self.inspt.saved, (x, y))?;
+            self.cpu.cycles += TAKEN_AWAY;
             self.inspt.on = false;
         } else if self.inspt.height != 0 {
             let height = i32::from(self.inspt.height);
@@ -57,6 +65,7 @@ impl Engine {
             self.own_info()?;
             self.inspt.saved = self.save_bits([x, y, WIDTH, height])?;
             self.rectangle_in_draw([x, y, WIDTH, height], 0, Mode::Draw)?;
+            self.cpu.cycles += DRAWN;
             self.inspt.on = true;
         }
         Ok(())

@@ -2587,8 +2587,9 @@ nineteen calls charged nothing, too little or too much are fitted
 (oracle/README.md, "What the calls of real programs cost"): `FplFToA` takes
 393,000 clocks and was charged none, `FrmSetFocus` of the field that has it
 already 2,700 and not 35,900, and `DmFindSortPosition` 12,450 for each record
-compared. `TblRedrawTable`, `FldScrollField` and `GrfSetState` with the upper
-shift are charged a middle value only. Two pictures of `moonmankeys` are taken
+compared. `GrfSetState` with the upper shift is charged a middle value only,
+as `TblRedrawTable` and `FldScrollField` were until loops timed them
+(`trapcost37`). Two pictures of `moonmankeys` are taken
 out: its ghosts go by random draws, as many as the ticks let it make, and the
 device itself, run by hand three times, drew others than its recording has.
 
@@ -2598,7 +2599,8 @@ The law read out of the ROM holds there with its columns counted in bits, and
 a bitmap drawn is that copy and its widening. `FldInsert` was a fifth of a
 tick too little in a field whose text has no block yet (`timezone`), and
 `FldRecalculateField` was charged nothing where it lays the lines again; one
-of one line it leaves. `FrmCopyLabel` is the furthest off now.
+of one line it leaves. `FrmCopyLabel` looked the furthest off then, and timed
+by itself is within two in a hundred (`trapcost37`).
 
 Second plays of twenty-five programs were recorded next, those whose random
 plays show the most pictures. Two differences were real. A scroll button

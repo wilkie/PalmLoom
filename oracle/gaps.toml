@@ -337,6 +337,12 @@ agree = "13/15"
 reason = "Within a tick: a hundred of GrfGetMacroName 23 ticks for the reference's 24 of one name of three, and twenty shortcuts added and deleted at the front 40 for 41."
 
 [[gap]]
+case = "trapcost37"
+kind = "gap"
+agree = "16/22"
+reason = "Within a tick of each loop: four of FrmCopyLabel's on a form drawn, 87 ticks for the reference's 88 of two hundred calls, eight lines scrolled forty times and back, and four rows of a table redrawn thirty times. The clocks are fitted by objects, lines and characters, not a rule read out."
+
+[[gap]]
 case = "macrocalls"
 where = { function = "SysBatteryInfo", args = "one set" }
 kind = "gap"

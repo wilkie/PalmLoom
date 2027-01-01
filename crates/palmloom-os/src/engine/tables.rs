@@ -436,6 +436,7 @@ impl Engine {
             // measured: case:tableelsewhere#over black].
             if invalid_only {
                 steps.push_back(Step::Erase([left, y, width, tall]));
+                self.cpu.cycles += super::frame_clocks::erase_clocks(f64::from(width), f64::from(tall)) as u64;
             }
             for &(column, x, wide) in &columns {
                 // A number leaves the font bold, and every other item as it
@@ -802,9 +803,12 @@ impl Engine {
             LABEL_ITEM => self.string(self.read32(item + ITEM_PTR)?)?.len() + 1,
             POPUP_ITEM => 8,
             DATE_ITEM => 4,
+            NUMERIC_ITEM => (value as u16).to_string().len(),
             _ => 1,
         };
-        self.cpu.cycles += 10_000 + 5_700 * chars as u64;
+        // A number made into its digits first (case:trapcost37).
+        let made = if self.byte(item)? == NUMERIC_ITEM { 2_000 } else { 0 };
+        self.cpu.cycles += 10_000 + made + 5_700 * chars as u64;
         match self.byte(item)? {
             CHECKBOX_ITEM => {
                 // A control as wide as its column, kept within it [read out:

@@ -68,7 +68,6 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA146, 2_150.0), // FldSetInsPtPosition
     (0xA149, 2_430.0), // FldGetTextHeight
     (0xA14B, 240.0), // FldGetTextLength
-    (0xA14C, 90_000.0), // FldScrollField, of a line
     (0xA14F, 260.0), // FldGetAttributes
     (0xA150, 260.0), // FldSetAttributes
     (0xA15A, 260.0), // FldGetMaxChars
@@ -129,7 +128,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA1DD, 580.0), // TblGetRowID
     (0xA1DE, 580.0), // TblSetRowID
     (0xA1E1, 440.0), // TblGetSelection
-    (0xA1E5, 15_000.0), // TblRedrawTable, past its items
+    (0xA1E5, 6_700.0), // TblRedrawTable, past its rows (case:trapcost37)
     (0xA1E6, 580.0), // TblRowUsable
     (0xA1E7, 450.0), // TblReleaseFocus
     (0xA1E8, 390.0), // TblEditing
@@ -199,6 +198,19 @@ impl Engine {
             // FldRecalculateField: nothing of a field of one line [read out:
             // +$36746]; another's lines laid again, 22,900 to 29,300.
             0xA13D => if self.read16(self.arg32(0)? + 10)? & SINGLE_LINE == 0 { 26_000.0 } else { 270.0 },
+            // FldGrabFocus: one that has it already, little; the insertion
+            // point placed where it shows. FldReleaseFocus: most of it
+            // GrfFieldChange's (a pair of them timed: case:trapcost37; its
+            // parts, case:corpus/wwalk308's trace).
+            0xA143 => {
+                let field = self.arg32(0)?;
+                match (self.has_focus(field)?, self.insertion_shown(field)?) {
+                    (true, _) => 300.0,
+                    (false, true) => 5_000.0,
+                    (false, false) => 2_000.0,
+                }
+            }
+            0xA144 => if self.has_focus(self.arg32(0)?)? { 40_000.0 } else { 300.0 },
             0xA16D => self.fitted_clocks()?,
             0xA18C => self.label_clocks()?,
             0xA191 | 0xA19A => self.title_clocks()?,
@@ -266,7 +278,8 @@ impl Engine {
         {
             let ([left, top, ..], _) = self.window_rectangles(form)?;
             let place = (i32::from(self.read16(at + 2)? as i16), i32::from(self.read16(at + 4)? as i16));
-            clocks += 2_370.0 + self.text_shown(self.byte(at + 8)?, &text, place, (left, top))?;
+            clocks += 2_620.0 + 25.0 * f64::from(text.len() as u32);
+            clocks += self.text_shown(self.byte(at + 8)?, &text, place, (left, top))?;
         }
         Ok(clocks)
     }

@@ -1243,6 +1243,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost32` | What `WinDrawBitmap` costs by where the bitmap is in memory, and outside the clip, and `FntGetFont` |
 | `trapcost33` | What `WinDrawBitmap` of small bitmaps costs, compressed and not, whole and partly off the display |
 | `trapcost34` | What `FldSetText` and `FldDrawField` cost by a field's lines and its text's |
+| `trapcost37` | What `FrmCopyLabel`, `FldScrollField`, `FldGrabFocus`, `FldReleaseFocus` and `TblRedrawTable` cost |
 | `trapcost35` | What `WinScrollRectangle` costs each way, shifted and not, with nothing left to move, and clipped |
 | `prefsetall` | `PrefSetPreferences` changing the country, the formats, Auto-off and the sound levels, and what `PrefGetPreference` then answers |
 | `shortcutfields` | The next and previous field strokes in a shortcut: their keys, 0x103 with the command modifier and 0x10C with none, and the shortcut goes on |
@@ -1408,7 +1409,11 @@ what most of the laws turn on. Clocks, of 16,580,608 a second:
 | `FntCharsInWidth` | 720, and 338 a character that fits |
 | `FrmSetFocus` | In a form not drawn 1,220; to a field 55,000, to the one that has it 2,700, to no field 870 |
 | `FrmSetTitle`, `FrmCopyTitle` | 430 an object; on a form drawn, 30,700 and the title's text besides |
-| `FrmCopyLabel` | 2,900, 1,083 an object passed and 30 a character; on a form drawn, 2,370 and its text besides (3 to 17 in a hundred too little, one program) |
+| `FrmCopyLabel` | 2,900, 1,083 an object passed and 30 a character; on a form drawn, 2,620, 25 more a character and its text besides; `trapcost37` |
+| `FldScrollField` | With nothing to scroll 3,400; by one line 65,000 and 5,740 a character of the line come into sight; by more, 3,600 a line moved, less 3,000, and as `FldDrawField`; `trapcost37` |
+| `FldGrabFocus`, `FldReleaseFocus` | 2,000 to 5,000, and the insertion point and Graffiti's shift; 40,000, most of it `GrfFieldChange`'s; `trapcost37` |
+| The insertion point | Drawn, `WinSaveBits`' and 8,500; taken away, `WinRestoreBits`' and 1,300 |
+| `TblRedrawTable` | 6,700, and each invalid row's erasing and items; `trapcost37` |
 | `RctPtInRectangle` | 336 to 524, by the side the point is past |
 | `DateToDays` | 1,000, and 395 a month of the year passed |
 | `FplLongToFloat` | 3,150; of nought, 600 |
