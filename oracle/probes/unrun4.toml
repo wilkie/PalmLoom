@@ -1,0 +1,3 @@
+about = "More that no other recording reached: a menu with a hidden item, the serial link's sockets refused"
+configurations = ["iii-30"]
+timeout = 300

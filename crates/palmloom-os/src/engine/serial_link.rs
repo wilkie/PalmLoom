@@ -24,12 +24,20 @@ const SIGNATURE: [u8; 3] = [0xBE, 0xEF, 0xED];
 /// The manager's globals: how often it is open, each socket's serial
 /// library where it is open, and the last transaction's number; and the
 /// kernel's timers made for it.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub(super) struct Link {
     opens: u16,
     sockets: [Option<u16>; 5],
     transaction: u8,
     timers: u32,
+}
+
+impl Default for Link {
+    /// As the system starts it: open once, by itself, with no socket [read
+    /// out: Palm III ROM 3.0 +$5FC94; measured: case:unrun4].
+    fn default() -> Self {
+        Self { opens: 1, sockets: [None; 5], transaction: 0, timers: 0 }
+    }
 }
 
 impl Engine {
@@ -91,6 +99,46 @@ impl Engine {
         } else {
             SOCKET_NOT_OPEN
         };
+        Ok(())
+    }
+
+    /// `Err SlkSocketRefNum(UInt16 socket, UInt16 *refNumP)`: the serial
+    /// library it was opened with [read out: +$148A8; measured:
+    /// case:unrun4].
+    pub(super) fn slk_socket_ref_num(&mut self) -> Answer {
+        let (socket, out) = (self.arg16(0)?, self.arg32(2)?);
+        self.cpu.registers.d[0] = match self.socket_library(socket) {
+            Some(library) => {
+                self.write16(out, library)?;
+                0
+            }
+            None => SOCKET_NOT_OPEN,
+        };
+        Ok(())
+    }
+
+    /// `Err SlkSocketSetTimeout(UInt16 socket, Int32 timeout)`: how long
+    /// the rest of a packet is waited for; none comes here [read out:
+    /// +$148EC; measured: case:unrun4].
+    pub(super) fn slk_socket_set_timeout(&mut self) -> Answer {
+        let open = self.socket_library(self.arg16(0)?).is_some();
+        self.cpu.registers.d[0] = if open { 0 } else { SOCKET_NOT_OPEN };
+        Ok(())
+    }
+
+    /// `Err SlkSetSocketListener(UInt16 socket, SlkSocketListenPtr
+    /// socketP)`: refused of a socket there is not, and of a listener that
+    /// lacks its routine, its header, its body or its data; open or not. No
+    /// packet comes for it here [read out: +$14982; measured: case:unrun4].
+    pub(super) fn slk_set_socket_listener(&mut self) -> Answer {
+        let (socket, listener) = (self.arg16(0)?, self.arg32(2)?);
+        let mut whole = usize::from(socket) < self.link.sockets.len();
+        if whole && listener != 0 {
+            for at in (0..16).step_by(4) {
+                whole &= self.read32(listener + at)? != 0;
+            }
+        }
+        self.cpu.registers.d[0] = if whole { 0 } else { BAD_PARAMETER };
         Ok(())
     }
 
@@ -162,13 +210,19 @@ impl Engine {
         if usize::from(socket) >= self.link.sockets.len() {
             return fatal("SerialLinkMgr.c", 706, "Invalid Socket ID");
         }
-        self.cpu.registers.d[0] = if self.socket_library(socket).is_none() {
-            SOCKET_NOT_OPEN
-        } else {
-            match self.none_received(1, timeout)? {
-                SERIAL_TIMED_OUT => TIMED_OUT,
-                error => error,
+        // The library is looked for first: of a socket not open it is
+        // nought, and no socket's [read out: +$14BE2, +$154B2; measured:
+        // case:unrun4#3].
+        if self.socket_library(socket).is_none() {
+            if !self.link.sockets.contains(&Some(0)) {
+                return fatal("SerialLinkMgr.c", 1833, "Can't find refNum");
             }
+            self.cpu.registers.d[0] = SOCKET_NOT_OPEN;
+            return Ok(());
+        }
+        self.cpu.registers.d[0] = match self.none_received(1, timeout)? {
+            SERIAL_TIMED_OUT => TIMED_OUT,
+            error => error,
         };
         Ok(())
     }

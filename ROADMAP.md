@@ -2985,6 +2985,14 @@ hexadecimal digits, and what is fatal of a table with the focus, a form with
 no handler or none to return to, `FrmActiveState`, the clipboard's formats and
 a full event queue.
 
+Two more came of the next (`unrun4`): a menu's item with the bit that hides it
+from Palm OS 3.5 on was not shown, where 3.0 never looks at the bit; and a
+packet waited for on a serial link's socket that is not open is fatal, "Can't
+find refNum", and not an error. The link is open
+once as a program starts, by the system, and three calls of its sockets were
+not there. Its other errors were right, and so was what `MdmHangUp` sends, seen among the records, which go out by the same
+port: a space, `+++` and `ATQ0H0`.
+
 ## Risks
 
 | Risk | Why it matters | What retires it |

@@ -1,0 +1,299 @@
+{
+  "case": "unrun4",
+  "caseHash": "sha256:4cc2e90fc2913831f1b6d80e810f7634ca7be9d72e3dba9e26e4fe4690fac6d8",
+  "configuration": "iii-30",
+  "observations": {
+    "records": {
+      "kind": "records",
+      "storage": "full",
+      "value": [
+        {
+          "args": "whole",
+          "function": "menu events",
+          "result": ""
+        },
+        {
+          "args": "whole",
+          "function": "drawn",
+          "result": "DA16AC58 1541 0 0 159 53"
+        },
+        {
+          "args": "tap 20 20 after 100",
+          "function": "pen",
+          "result": "150"
+        },
+        {
+          "args": "whole, the first",
+          "function": "menu events",
+          "result": "1401 "
+        },
+        {
+          "args": "",
+          "function": "MenuGetActiveMenu",
+          "result": "1"
+        },
+        {
+          "args": "hidden",
+          "function": "menu events",
+          "result": ""
+        },
+        {
+          "args": "hidden",
+          "function": "drawn",
+          "result": "FF877CA7 2128 0 0 159 53"
+        },
+        {
+          "args": "tap 20 20 after 100",
+          "function": "pen",
+          "result": "150"
+        },
+        {
+          "args": "tap 20 20 after 100",
+          "function": "menu events",
+          "result": "1401 "
+        },
+        {
+          "args": "hidden again",
+          "function": "menu events",
+          "result": ""
+        },
+        {
+          "args": "hidden again",
+          "function": "drawn",
+          "result": "FF877CA7 2128 0 0 159 53"
+        },
+        {
+          "args": "tap 20 29 after 100",
+          "function": "pen",
+          "result": "150"
+        },
+        {
+          "args": "tap 20 29 after 100",
+          "function": "menu events",
+          "result": "1402 "
+        },
+        {
+          "args": "hidden again",
+          "function": "menu events",
+          "result": ""
+        },
+        {
+          "args": "hidden again",
+          "function": "drawn",
+          "result": "276B6EA8 2192 0 0 159 53"
+        },
+        {
+          "args": "tap 20 38 after 100",
+          "function": "pen",
+          "result": "150"
+        },
+        {
+          "args": "tap 20 38 after 100",
+          "function": "menu events",
+          "result": ""
+        },
+        {
+          "args": "hidden again",
+          "function": "menu events",
+          "result": ""
+        },
+        {
+          "args": "hidden again",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38"
+        },
+        {
+          "args": "tap 20 49 after 100",
+          "function": "pen",
+          "result": "150"
+        },
+        {
+          "args": "tap 20 49 after 100",
+          "function": "menu events",
+          "result": ""
+        },
+        {
+          "args": "after",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38"
+        },
+        {
+          "args": "the hidden's shortcut",
+          "function": "menu events",
+          "result": ""
+        },
+        {
+          "args": "another's shortcut",
+          "function": "menu events",
+          "result": ""
+        },
+        {
+          "args": "after the shortcuts",
+          "function": "drawn",
+          "result": "621692C1 844 0 0 159 38"
+        },
+        {
+          "args": "",
+          "function": "SysLibFind",
+          "result": "0"
+        },
+        {
+          "args": "",
+          "function": "SlkOpen",
+          "result": "1036"
+        },
+        {
+          "args": "9 asked",
+          "function": "SlkOpenSocket",
+          "result": "1035"
+        },
+        {
+          "args": "4 asked",
+          "function": "SlkOpenSocket",
+          "result": "0"
+        },
+        {
+          "args": "4 asked again",
+          "function": "SlkOpenSocket",
+          "result": "1036"
+        },
+        {
+          "args": "any, none free",
+          "function": "SlkOpenSocket",
+          "result": "1037"
+        },
+        {
+          "args": "any, none free",
+          "function": "socket",
+          "result": "77"
+        },
+        {
+          "args": "4",
+          "function": "SlkSocketRefNum",
+          "result": "0"
+        },
+        {
+          "args": "4",
+          "function": "the serial library's",
+          "result": "1"
+        },
+        {
+          "args": "3",
+          "function": "SlkSocketRefNum",
+          "result": "1038"
+        },
+        {
+          "args": "4",
+          "function": "SlkSocketSetTimeout",
+          "result": "0"
+        },
+        {
+          "args": "3",
+          "function": "SlkSocketSetTimeout",
+          "result": "1038"
+        },
+        {
+          "args": "9",
+          "function": "SlkSetSocketListener",
+          "result": "1035"
+        },
+        {
+          "args": "4, none",
+          "function": "SlkSetSocketListener",
+          "result": "0"
+        },
+        {
+          "args": "4, empty",
+          "function": "SlkSetSocketListener",
+          "result": "1035"
+        },
+        {
+          "args": "4, no data",
+          "function": "SlkSetSocketListener",
+          "result": "1035"
+        },
+        {
+          "args": "3, whole",
+          "function": "SlkSetSocketListener",
+          "result": "0"
+        },
+        {
+          "args": "3, none",
+          "function": "SlkSetSocketListener",
+          "result": "0"
+        },
+        {
+          "args": "3",
+          "function": "SlkCloseSocket",
+          "result": "1038"
+        },
+        {
+          "args": "from 3",
+          "function": "SlkSendPacket",
+          "result": "1038"
+        },
+        {
+          "args": "from 3",
+          "function": "header",
+          "result": "00000000030000000000"
+        },
+        {
+          "args": "4",
+          "function": "SlkCloseSocket",
+          "result": "0"
+        },
+        {
+          "args": "4 again",
+          "function": "SlkCloseSocket",
+          "result": "1038"
+        },
+        {
+          "args": "",
+          "function": "SlkClose",
+          "result": "0"
+        },
+        {
+          "args": "again",
+          "function": "SlkOpen",
+          "result": "1036"
+        },
+        {
+          "args": "again",
+          "function": "SlkClose",
+          "result": "0"
+        },
+        {
+          "args": "3",
+          "function": "SlkReceivePacket",
+          "result": "SerialLinkMgr.c:1833 Can't find refNum"
+        },
+        {
+          "args": "7",
+          "function": "SlkReceivePacket",
+          "result": "SerialLinkMgr.c:706 Invalid Socket ID"
+        }
+      ]
+    }
+  },
+  "oracle": 1,
+  "recorder": "0.1.0",
+  "reference": {
+    "host": {
+      "name": "mame",
+      "version": "0.264"
+    },
+    "label": "Palm III, 2 MB, Palm OS 3.0 (English)",
+    "media": {
+      "rom-iii-30": "sha256:5de71eef687ef32ed94d2353184e80ccd5b15239739d20b882ee83c441c1f3ef"
+    },
+    "options": {
+      "bios": "3.0e",
+      "driver": "palmiii",
+      "launch": "inject",
+      "media": "rom-iii-30",
+      "ramsize": "2M",
+      "rom": "palmos30-en.rom"
+    },
+    "placedBy": "injected"
+  }
+}

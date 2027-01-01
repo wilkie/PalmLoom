@@ -125,6 +125,10 @@ impl Engine {
         Ok(self.read16(pull_down + ITEM_COUNT)? & 0x7FFF)
     }
 
+    /// An item of a pull-down: its ID, its command key, its text. The byte
+    /// after the key, the bit that hides one from Palm OS 3.5 on, is not
+    /// looked at [read out: Palm III ROM 3.0 +$42000 to +$43C00; measured:
+    /// case:unrun4#hidden].
     fn item(&self, pull_down: u32, index: u16) -> Result<u32, Stop> {
         Ok(self.read32(pull_down + ITEMS)? + u32::from(index) * ITEM)
     }
@@ -489,9 +493,6 @@ impl Engine {
         let mut y = 0;
         for item in 0..self.item_count(pull_down)? {
             let at = self.item(pull_down, item)?;
-            if self.byte(at + 3)? != 0 {
-                continue;
-            }
             if item == chosen {
                 self.menu_spends(400.0 + invert_clocks(0, f64::from(width), f64::from(line)));
                 let was = self.draw;
@@ -553,9 +554,6 @@ impl Engine {
         let mut y = 0;
         for item in 0..self.item_count(pull_down)? {
             let at = self.item(pull_down, item)?;
-            if self.byte(at + 3)? != 0 {
-                continue;
-            }
             // Its shortcut's width.
             self.menu_spends(720.0);
             let text = self.string(self.read32(at + 4)?)?;
@@ -1030,9 +1028,6 @@ impl Engine {
         let mut row = self.rect(pull_down + BOUNDS)?[1];
         for item in 0..self.item_count(pull_down)? {
             let at = self.item(pull_down, item)?;
-            if self.byte(at + 3)? != 0 {
-                continue;
-            }
             let separator = self.string(self.read32(at + 4)?)? == b"-";
             row += if separator { 5 } else { line };
             if y < row {
