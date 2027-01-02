@@ -28,7 +28,7 @@ const ATTR: u32 = 10;
 pub(super) const TEXT: u32 = 12;
 pub(super) const HANDLE: u32 = 16;
 /// Where a field of several lines has them, a chunk of its own.
-const LINES: u32 = 20;
+pub(super) const LINES: u32 = 20;
 pub(super) const LENGTH: u32 = 24;
 const BLOCK: u32 = 26;
 const MAX_CHARS: u32 = 28;

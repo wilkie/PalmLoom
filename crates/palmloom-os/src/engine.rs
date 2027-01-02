@@ -723,19 +723,20 @@ impl Engine {
     /// held, and 94.7, dragged [measured: case:penload, traced].
     ///
     /// A hard button pressed or let go, its interrupt looks at the keys at
-    /// this tick and the four after, 7,000 each (Balloon's loop, one press,
-    /// some 28,800 more over the press and four of them, 7,500 over the
-    /// fifth: traced).
+    /// this tick and the four after, 6,662 each and 5,555 the last, which
+    /// starts no timer again (Pocket Racer's, fourteen traced, each within
+    /// 25).
     fn spent(&mut self) {
-        const KEYS_READ: u64 = 7_000;
+        const KEYS_READ: [u64; 5] = [6_662, 6_662, 6_662, 6_662, 5_555];
         self.interrupted();
         while self.cpu.cycles - self.cycles_counted >= CYCLES_PER_TICK {
             self.cycles_counted += CYCLES_PER_TICK;
             self.events.ticks += 1;
             self.cycles_counted -= self.checked();
             let ticks = self.events.ticks;
-            if self.button_keys().iter().any(|&at| (at..at + 5).contains(&ticks)) {
-                self.cycles_counted -= KEYS_READ;
+            let looked = self.button_keys().iter().filter_map(|&at| ticks.checked_sub(at)).min();
+            if let Some(read) = looked.and_then(|since| KEYS_READ.get(since as usize)) {
+                self.cycles_counted -= read;
             }
             if self.digitizer_read() {
                 self.cycles_counted -= self.read_clocks();

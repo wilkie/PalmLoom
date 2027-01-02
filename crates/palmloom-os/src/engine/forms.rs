@@ -301,6 +301,11 @@ enum Followed {
     Left((i32, i32)),
 }
 
+/// `FrmEraseForm`'s steps but the erasing, of the active form
+/// (case:corpus/renjukeys2, traced: 66,155 of a whole screen, 302 of them the
+/// call's).
+const AROUND: u64 = 5_380;
+
 impl Engine {
     pub(super) fn form_arg(&self) -> Result<u32, Stop> {
         let form = self.arg32(0)?;
@@ -938,31 +943,29 @@ impl Engine {
     /// visible.
     pub(super) fn frm_erase_form(&mut self) -> Answer {
         let form = self.form_arg()?;
-        self.spend_erased(form)?;
+        self.spend_erased(form, AROUND)?;
         self.erase_form(form)
     }
 
     /// The clocks of a form erased where it has nothing saved behind it.
-    fn spend_erased(&mut self, form: u32) -> Answer {
-        /// Its steps but the erasing, of the active form (case:corpus/renjukeys2,
-        /// traced: 66,155 of a whole screen, 302 of them the call's).
-        const AROUND: f64 = 5_380.0;
+    fn spend_erased(&mut self, form: u32, around: u64) -> Answer {
         let shown = self.read16(form + ATTR)? & VISIBLE != 0;
         if shown && self.read32(form + BITS_BEHIND)? == 0 {
             let (_, framed) = self.window_rectangles(form)?;
             let [_, _, width, height] = self.cut_to_display(framed)?;
             let erased = self.erased_clocks(width, height);
-            self.cpu.cycles += (AROUND + erased) as u64;
+            self.cpu.cycles += around + erased as u64;
         }
         Ok(())
     }
 
     /// A form closed by its `frmCloseEvent`, its focus let go: its focus,
-    /// its erasing and its deleting, as each costs (`BM`'s, Pairs', Tipu's
-    /// and the Date Book's, traced).
+    /// its erasing, its deleting and its menu's disposing, as each costs (63
+    /// of 30 cases, traced).
     pub(super) fn close_told(&mut self, form: u32) -> Answer {
-        self.spend_erased(form)?;
-        self.cpu.cycles += 5_500 + self.deleted_clocks(form)? as u64;
+        self.spend_erased(form, 0)?;
+        let menu = if self.menu_current() { 6_700 } else { 0 };
+        self.cpu.cycles += 6_600 + menu + self.deleted_clocks(form)? as u64;
         self.erase_form(form)?;
         self.delete_form(form)
     }
@@ -972,7 +975,7 @@ impl Engine {
     /// two, traced).
     fn close_form(&mut self, form: u32) -> Answer {
         self.erase_status()?;
-        self.spend_erased(form)?;
+        self.spend_erased(form, AROUND)?;
         self.cpu.cycles += 2_500 + self.deleted_clocks(form)? as u64;
         self.erase_form(form)?;
         self.delete_form(form)
@@ -1725,6 +1728,13 @@ impl Engine {
                 // Its focus given to none, Graffiti's shift with it
                 // [measured: case:corpus/pbcigarkeys, its trace:
                 // `FrmSetFocus`, `FrmEraseForm`, `FrmDeleteForm`].
+                if focus < self.object_count(form)?
+                    && let (FIELD, field) = self.object(form, focus)?
+                    && self.has_focus(field)?
+                {
+                    // As `FldReleaseFocus` of it costs.
+                    self.cpu.cycles += 39_700;
+                }
                 self.leave_focus(form, NO_ID)?;
                 self.write16(form + FOCUS, NO_ID)?;
                 self.close_told(form)?;

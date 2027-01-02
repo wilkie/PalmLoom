@@ -3410,6 +3410,15 @@ and not 50,200; `DmSet` goes by its length (20,000 more for Tipu's 2,944 bytes).
 A hard button a play presses is held for as many frames as the host holds it.
 Most closings of a whole screen are now within 5,000, a few 13,000 out.
 
+The same closings looked at call by call: a field's text freed is 11,300 clocks
+and where its lines start 4,900 more, where every field was charged 16,100; a
+menu let go of is 6,700, and the focus given up what `FldReleaseFocus` takes,
+neither charged before; and the erasing's own steps had been counted twice. All
+63 closings of 30 cases are within 1,650 clocks, 58 of them within 700. It
+showed in `corpus/pocketrakeys`, where the reference reads the clock a
+three-hundredth of a tick before its edge: the keys looked at after a hard
+button are 6,662 clocks a tick and 5,555 at the fifth, not 7,000.
+
 ## Risks
 
 

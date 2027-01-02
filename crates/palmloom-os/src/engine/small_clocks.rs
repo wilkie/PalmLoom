@@ -183,9 +183,11 @@ const CLOCKS: &[(u16, f64)] = &[
 /// `Crc16CalcBlock`: 30,847 for 256 bytes.
 const CRC_BYTE: f64 = 120.5;
 
-/// A field's text freed: 16,100 as a form is deleted, 10,150 by
-/// `FldFreeMemory`; with none, some 420 (18 forms and 102 calls).
-const TEXT_FREED: f64 = 16_100.0;
+/// A field's text freed as a form is deleted, and where its lines start
+/// with it, had it any of its own; 10,150 by `FldFreeMemory`; with none,
+/// some 420 (seven forms and 102 calls, traced).
+const TEXT_FREED: f64 = 11_300.0;
+const LINES_FREED: f64 = 4_900.0;
 const NO_TEXT: f64 = 420.0;
 
 impl Engine {
@@ -319,6 +321,7 @@ impl Engine {
             clocks += 360.0;
             if let (super::forms::FIELD, at) = self.object(form, index)? {
                 clocks += if self.read32(at + HANDLE)? != 0 { TEXT_FREED } else { NO_TEXT };
+                clocks += if self.read32(at + super::fields::LINES)? != 0 { LINES_FREED } else { 0.0 };
             }
         }
         Ok(clocks)
