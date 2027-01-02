@@ -2410,6 +2410,12 @@ impl Engine {
     /// not at one, LGPMR 0x0073, LSSA where it was [measured: case:lcdgray,
     /// two bits then one].
     fn set_depth(&mut self, depth: i32) -> Answer {
+        // As deep already, nothing is done [read out: +$3998A; measured:
+        // case:corpus/spacetraderkeys2, the program told of the time in
+        // Preferences].
+        if depth == self.depth {
+            return Ok(());
+        }
         self.depth = depth;
         let lcd = &mut self.machine.lcd;
         let gray = depth == 2;

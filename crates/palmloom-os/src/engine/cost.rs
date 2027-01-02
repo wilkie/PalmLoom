@@ -149,7 +149,8 @@ impl Engine {
             // TimGetSeconds: 2,271.5, the loop's own taken away (40,000 in
             // 577 ticks; case:trapcost19).
             0xA0F5 => 2_271.5,
-            0xA0F6 => self.time_set_cost()?,
+            // TimSetSeconds: as it goes (`tell_time_set`).
+            0xA0F6 => 0.0,
             0xA306 => self.flp_em_cost()?,
             0xA0C2 => 669.0,
             // EvtEnqueueKey, and EvtFlushKeyQueue (case:trapcost45).
@@ -811,7 +812,7 @@ impl Engine {
     /// the third, 12,000 clocks and 22,000, the heap looked through further
     /// for a chunk, little more after (five sets in 314 ticks, traced call
     /// by call, case:trapcost40).
-    fn time_set_cost(&self) -> Result<f64, super::Stop> {
+    pub(super) fn time_set_cost(&self) -> Result<f64, super::Stop> {
         let same = self.arg32(0)? == self.seconds_now();
         let beside = 3.7 * TICK * self.made_programs() + self.made_programs_searched();
         let again = match self.events.times_set {

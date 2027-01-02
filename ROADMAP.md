@@ -3289,6 +3289,12 @@ digitizer is read on even ticks or odd: Invaders and its like, woken every third
 tick, wait for the reads or not by it. `PrefSetPreference`, the launch and
 `DmOpenDatabaseByTypeCreator`, by the databases there are, are nearer for it.
 
+Setting the clock tells every program: the one that runs, as a subcall, and
+those installed beside it are run with `sysAppLaunchCmdTimeChange`, three ticks
+on and two and a half apart (`timetold`); the ROM's own are charged for and not
+run. Space Trader, told so while Preferences shows, sets the screen's depth to
+what it is, which wiped the screen and on the device does nothing.
+
 ## Risks
 
 

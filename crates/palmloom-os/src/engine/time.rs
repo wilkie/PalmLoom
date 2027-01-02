@@ -893,6 +893,7 @@ impl Engine {
         // are never set to nought [read out: +$192F8; measured:
         // case:clockwakes].
         let asked = self.arg32(0)?;
+        let clocks = self.time_set_cost()?;
         let seconds = asked.wrapping_add(u32::from(asked % 60 == 0));
         self.events.times_set += 1;
         let now = CLOCK_START.wrapping_add(seconds_of(self.events.ticks));
@@ -906,6 +907,37 @@ impl Engine {
         // next wait comes after a `nilEvent` [read out: Palm III ROM 3.0's
         // `AlmAlarmCallback`; measured: case:clockwakes].
         self.evt_wakeup()?;
+        self.tell_time_set(clocks as u64)
+    }
+
+    /// Every program told that the time is set, launched with command 4 in
+    /// the databases' order [read out: +$1937A, `SysBroadcastActionCode`;
+    /// measured: case:timetold]: the one that runs, as a subcall, and those
+    /// installed beside it. The ROM's, which come after, are not run: what
+    /// they take is in the `clocks` of it all (`time_set_cost`), of which
+    /// 2.99 ticks go before the first is launched and 2.34 before each next
+    /// (six programs', traced).
+    fn tell_time_set(&mut self, clocks: u64) -> Answer {
+        const TIME_CHANGE: u16 = 4;
+        const FIRST: u64 = 492_000;
+        const NEXT: u64 = 385_000;
+        let (mut left, mut before) = (clocks, FIRST);
+        for kind in [*b"appl", *b"panl"].map(u32::from_be_bytes) {
+            for (id, ..) in self.search_order().into_iter().filter(|&(_, is, _)| is == kind).collect::<Vec<_>>() {
+                // One with no code is passed by, its launch in error
+                // [measured: case:launcherdeleteother].
+                let runs = id == super::launched::SELF
+                    || self.ram_program(id)?.is_some_and(|(_, held)| held.iter().any(|(kind, id, _)| kind.0 == *b"code" && *id == 1));
+                if runs {
+                    let passed = before.min(left);
+                    (left, before) = (left - passed, NEXT);
+                    self.cpu.cycles += passed;
+                    self.spent();
+                    self.launch_now(id, TIME_CHANGE, 0)?;
+                }
+            }
+        }
+        self.cpu.cycles += left;
         Ok(())
     }
 

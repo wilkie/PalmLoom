@@ -1266,6 +1266,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `launchleaves` | What is free in the RAM's heaps as preferences and the clock are set and a program is launched and left, twice |
 | `trapcost50`, `trapcost51` | application preferences kept and not, and the search for databases gone on with, timed, alone and with a program installed beside |
 | `twicebridge`, `twicematch` | Bridge and Match-12 run, tapped, left and run again on what they saved, with other formats and the clock at the end of 28 February 2004: both deal by the ticks |
+| `timetold` | A program told that the clock is set: the command, its block, the launch's flags and the time it sees, by `TimSetSeconds` and by `SysBroadcastActionCode` |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |
