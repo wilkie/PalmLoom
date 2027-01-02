@@ -126,6 +126,12 @@ kind = "gap"
 reason = "The reference's check of the battery, each 5 seconds, queues the low battery's key (0x0101) 63.4 seconds after it is booted, and from then EvtGetPen, an event waiting, does not wait for the tick's end: 5,118 of the calls a tick, the rest 0.018 (traced). PalmLoom does not model the battery's check, so every call waits."
 
 [[gap]]
+case = "trapcost4"
+where = { function = "ticks", args = "KeyCurrentState, 20,000" }
+kind = "gap"
+reason = "The battery's check, 60,000 clocks each 500 ticks or so, falls in this loop there, and in another of the probe here: the EvtGetPen loop before it takes 20,000 ticks and not 5,407, the gap above. A call is 384 clocks on both (19,999 of each, traced)."
+
+[[gap]]
 case = "trapcost23"
 where = { function = "ticks", args = "10 of 30, last's end" }
 kind = "gap"
@@ -260,13 +266,6 @@ kind = "gap"
 reason = "Two pixels: the game copies to its form a window off the screen it never cleared, only erased with round corners, which leave the four at its corners as WinCreateOffscreenWindow's memory had them, and what the reference's heap last held there is not kept."
 
 [[gap]]
-case = "corpus/balloonkeys"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "p15" }
-kind = "gap"
-reason = "The game's loop polls for events and draws at once, and PalmLoom's makes the reference's calls in their order for 8,400 calls and 1,450 ticks, falling 0.94 of a tick behind the reference's count (traced), some 100 clocks a call of several traps. A tap then comes on another turn of the loop, and the balloons are drawn otherwise."
-
-[[gap]]
 case = "trapcost22"
 where = { function = "ticks" }
 kind = "gap"
@@ -374,13 +373,6 @@ configuration = "iii-30-install"
 where = { function = "drawn", args = "p13" }
 kind = "gap"
 reason = "The game waits in some 25,000 delays of a hundred microseconds while it draws, and ours take 5 clocks more each of 2,360, 0.4 of a tick by the eighth second and 0.7 by the sixteenth (traced, delay by delay; its delays of 20 and 50 milliseconds agree). After a tick's interrupt more of ours miss a turn of the timer and wait for the next; why is not found."
-
-[[gap]]
-case = "corpus/bigclipkeys"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "p8" }
-kind = "gap"
-reason = "The insertion point is half a blink on from the reference's. A tap on its field at tick 3,305 takes 0.15 of a tick less than there, so the next turn is counted from that tick and not the one after, and a tap 100 ticks on finds it due where the reference's is due a tick later (traced)."
 
 [[gap]]
 case = "corpus/mazeracekeys"

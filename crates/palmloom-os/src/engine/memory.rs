@@ -293,6 +293,19 @@ impl Heap {
         self.chunks.len() + self.holes().len().max(4)
     }
 
+    /// What is passed to find a movable chunk's room from the bottom: the
+    /// chunks, the free runs too small for it, and whether the run it takes
+    /// is parted [read out: Palm III ROM 3.0 +$B428 to +$B5E8].
+    fn passed(&self, size: u32) -> (usize, usize, bool) {
+        let needs = HEADER.saturating_add(Chunk::room(size));
+        let holes = self.holes();
+        let small = holes.iter().take_while(|hole| hole.1 - hole.0 < needs).count();
+        let Some(&(from, to)) = holes.get(small) else {
+            return (self.chunks.len(), holes.len(), false);
+        };
+        (self.chunks.range(..from).count(), small, to - from > needs + HEADER)
+    }
+
     /// Whether a free run ends where this address is.
     fn free_before(&self, at: u32) -> bool {
         let used = self.chunks.range(..at).next_back();
@@ -1144,6 +1157,29 @@ impl Engine {
         let handle = self.new_handle(DYNAMIC, size)?.unwrap_or(0);
         self.cpu.registers.a[0] = handle;
         Ok(())
+    }
+
+    /// The steps of `MemHandleNew`'s two searches in the dynamic heap: the
+    /// handles' pointers held before the first free, and what is passed to
+    /// find its room.
+    pub(super) fn handle_new_steps(&self, size: u32) -> (u32, u32, u32, bool) {
+        let heap = &self.heaps[DYNAMIC];
+        let held = (0..heap.count).take_while(|index| self.read32(heap.handles() + index * 4) != Ok(0)).count();
+        let (chunks, small, parted) = heap.passed(size);
+        let count = |of: usize| u32::try_from(of).unwrap_or(u32::MAX);
+        (count(held), count(chunks), count(small), parted)
+    }
+
+    /// The free runs after a handle's chunk, which freeing it makes one
+    /// with it, 230 clocks each (`MemHandleFree`, 182 calls of 48 programs,
+    /// traced, each within ten).
+    pub(super) fn handle_joins(&self, handle: u32) -> f64 {
+        let Ok((at, chunk)) = self.handle(handle, "MemHandleFree") else {
+            return 0.0;
+        };
+        let (end, heap) = (chunk.end(at), &self.heaps[DYNAMIC]);
+        let limit = heap.limit(end);
+        f64::from(heap.holes().iter().filter(|hole| (end..limit).contains(&hole.0)).fold(0, |runs, _| runs + 1))
     }
 
     /// A chunk by handle in a heap: the handle, or none where there is no

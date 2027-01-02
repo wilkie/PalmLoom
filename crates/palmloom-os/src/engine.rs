@@ -67,17 +67,19 @@ mod time;
 mod window;
 
 /// The 68000's clocks a program has of a tick: the processor's 16,580,608 a
-/// second, 165,806 between one tick and the next, less some 1,170 the
-/// system's interrupts take [measured: case:trapcost, `StrLen`, `MemSet`
+/// second, 165,804 between one tick and the next, less the 1,158 the
+/// system's interrupt takes, and 1,298 more each second the clock's
+/// (`Engine::interrupted`; 5,900 and 58 of them in four loops, traced)
+/// [measured: case:trapcost, `StrLen`, `MemSet`
 /// and `FntCharsWidth` for up to 1,677 ticks, traced; case:trapcost2,
 /// case:trapcost9, case:trapcost11, case:trapcost13, case:trapcost24, 64
 /// loops whose calls are read out to the clock, each a like part longer on
 /// the reference than at the 164,700 counted before; and case:cpuspeed,
 /// loops of 26.2 and 57.7 million clocks in 159 and 350 ticks, from
 /// 164,306 to 164,776 a tick].
-const CYCLES_PER_TICK: u64 = 164_636;
+const CYCLES_PER_TICK: u64 = 164_646;
 /// The same, for costs reckoned in parts of a tick.
-const TICK: f64 = 164_636.0;
+const TICK: f64 = 164_646.0;
 /// A Palm III's RAM, as the reference configuration has it.
 const RAM: usize = 2 << 20;
 /// What the bus answers: as much again past the device's RAM, for those of
@@ -296,6 +298,10 @@ pub struct Engine {
     search_refs: [u32; 2],
     /// The processor's clocks already turned into ticks (`spent`).
     cycles_counted: u64,
+    /// The tick the clock's interrupt, one a second, was last counted in.
+    second_in: u32,
+    /// The tick a hard button's interrupt was last counted in.
+    button_in: u32,
     /// What the program has made and not let go of (`cost.rs`).
     live: cost::Live,
     /// The program's stack's size, from its `pref` 0.
@@ -446,6 +452,8 @@ impl Engine {
             resource_table: 0,
             stack_top: 0,
             cycles_counted: 0,
+            second_in: 0,
+            button_in: 0,
             live: cost::Live::default(),
             search_refs: [0; 2],
             app_info: 0, exceptions: 0,
@@ -705,9 +713,9 @@ impl Engine {
     /// well (BM at ticks 1,110 and, as the pen is lifted, 1,648: traced).
     ///
     /// The pen down, its interrupt reads the digitizer every second tick,
-    /// which takes some 51,250, or 52,750 where it moves: a program's loop
-    /// of 79.6 ticks 94.3, the pen held, and 94.7, dragged [measured:
-    /// case:penload, traced].
+    /// which takes some 51,380, held or moved (160 reads of a steady loop,
+    /// case:pollpen, traced): a program's loop of 79.6 ticks 94.3, the pen
+    /// held, and 94.7, dragged [measured: case:penload, traced].
     ///
     /// A hard button pressed or let go, its interrupt looks at the keys at
     /// this tick and the four after, 7,000 each (Balloon's loop, one press,
@@ -715,8 +723,8 @@ impl Engine {
     /// fifth: traced).
     fn spent(&mut self) {
         const KEYS_READ: u64 = 7_000;
-        const HELD: u64 = 51_250;
-        const DRAGGED: u64 = 52_750;
+        const HELD: u64 = 51_380;
+        self.interrupted();
         while self.cpu.cycles - self.cycles_counted >= CYCLES_PER_TICK {
             self.cycles_counted += CYCLES_PER_TICK;
             self.events.ticks += 1;
@@ -726,10 +734,38 @@ impl Engine {
                 self.cycles_counted -= KEYS_READ;
             }
             if self.digitizer_read() {
-                self.cycles_counted -= if self.dragged() { DRAGGED } else { HELD };
+                self.cycles_counted -= HELD;
             } else {
                 self.cycles_counted -= self.pen_noticed(false);
             }
+            self.interrupted();
+        }
+    }
+
+    /// The interrupts that come within a tick, taken where the program has
+    /// come to them.
+    ///
+    /// A hard button's as it goes down and as it is let go, its key put in
+    /// the queue: 5,640 clocks, before the five reads of the keys [measured:
+    /// case:corpus/pocketrakeys, case:corpus/blockskeys2, each one of some
+    /// 35, traced].
+    ///
+    /// The clock's, each second of the device's power on: 1,298 clocks [measured:
+    /// case:waitwake, its one tick of 515 polls and not 519, traced; 58 of
+    /// four loops, each within two].
+    fn interrupted(&mut self) {
+        const TAKEN: u64 = 1_298;
+        const BUTTON: u64 = 5_640;
+        let tick = self.events.ticks;
+        let come = events::second_within(tick).is_some_and(|at| self.cpu.cycles.saturating_sub(self.cycles_counted) >= at);
+        if come && self.second_in != tick {
+            self.second_in = tick;
+            self.cycles_counted = self.cycles_counted.saturating_sub(TAKEN);
+        }
+        let into = self.cpu.cycles.saturating_sub(self.cycles_counted);
+        if self.button_in != tick && self.button_struck(tick, into) {
+            self.button_in = tick;
+            self.cycles_counted = self.cycles_counted.saturating_sub(BUTTON);
         }
     }
 

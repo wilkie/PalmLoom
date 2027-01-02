@@ -14,7 +14,7 @@ use super::{Engine, Stop};
 const CLOCKS: &[(u16, f64)] = &[
     (0xA007, 300.0), // MemNumHeaps
     (0xA00D, 754.0), // MemHeapFlags
-    (0xA014, 820.0), // MemPtrRecoverHandle
+    (0xA014, 822.0), // MemPtrRecoverHandle
     (0xA018, 1_340.0), // MemPtrHeapID
     (0xA01C, 5_646.0), // MemPtrResize
     (0xA01F, 3_624.0), // MemHandleLockCount
@@ -26,9 +26,9 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA03A, 220.0), // MemNumCards
     (0xA03E, 250.0), // MemHeapDynamic
     (0xA043, 16_350.0), // DmNumDatabases
-    (0xA044, 10_100.0), // DmGetDatabase
+    (0xA044, 10_144.0), // DmGetDatabase
     (0xA04C, 590.0), // DmOpenDatabaseInfo
-    (0xA04E, 770.0), // DmGetLastErr
+    (0xA04E, 772.0), // DmGetLastErr
     (0xA050, 930.0), // DmRecordInfo
     (0xA051, 4_620.0), // DmSetRecordInfo
     (0xA056, 15_020.0), // DmRemoveRecord
@@ -39,7 +39,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA077, 6_500.0), // DmStrCopy
     (0xA07B, 410.0), // DmFindRecordByID
     (0xA07C, 340.0), // DmGetAppInfoID
-    (0xA085, 310.0), // ErrSetJump
+    (0xA085, 314.0), // ErrSetJump
     (0xA088, 768.0), // ErrExceptionList
     (0xA0AC, 1_700.0), // SysCurAppDatabase
     (0xA0B6, 1_570.0), // SysBatteryInfoV20
@@ -60,7 +60,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA111, 250.0), // CtlGetValue
     (0xA113, 260.0), // CtlGetLabel
     (0xA116, 4_556.0), // CtlHitControl
-    (0xA117, 290.0), // CtlSetEnabled
+    (0xA117, 308.0), // CtlSetEnabled
     (0xA118, 320.0), // CtlSetUsable
     (0xA119, 268.0), // CtlEnabled
     (0xA134, 5_940.0), // FldCut
@@ -77,12 +77,12 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA155, 250.0), // FldDirty
     (0xA15A, 260.0), // FldGetMaxChars
     (0xA15C, 360.0), // FldSetUsable
-    (0xA160, 280.0), // FldSetDirty
+    (0xA160, 290.0), // FldSetDirty
     (0xA167, 230.0), // FntCharHeight
     (0xA168, 274.0), // FntLineHeight
     (0xA169, 300.0), // FntAverageCharWidth
     (0xA16A, 460.0), // FntCharWidth
-    (0xA175, 310.0), // FrmGetActiveFormID
+    (0xA175, 280.0), // FrmGetActiveFormID
     (0xA178, 246.0), // FrmGetFocus
     (0xA17B, 3_418.0), // FrmGetFormBounds
     (0xA17C, 234.0), // FrmGetWindowHandle
@@ -115,13 +115,13 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA1B9, 1_970.0), // LstMakeItemVisible
     (0xA1BA, 220.0), // LstGetNumberOfItems
     (0xA1C1, 390.0), // MenuEraseStatus
-    (0xA1C2, 260.0), // MenuGetActiveMenu
-    (0xA1C5, 300.0), // RctCopyRectangle
+    (0xA1C2, 234.0), // MenuGetActiveMenu
+    (0xA1C5, 290.0), // RctCopyRectangle
     (0xA1C6, 310.0), // RctInsetRectangle
     (0xA1C7, 270.0), // RctOffsetRectangle
     (0xA1CD, 3_550.0), // TblGetItemBounds
     (0xA1CF, 478.0), // TblGetItemInt
-    (0xA1D0, 490.0), // TblSetItemInt
+    (0xA1D0, 488.0), // TblSetItemInt
     (0xA1D1, 880.0), // TblSetItemStyle
     (0xA1D2, 340.0), // TblUnhighlightSelection
     (0xA1D4, 246.0), // TblGetNumberOfRows
@@ -133,11 +133,11 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA1DB, 616.0), // TblSetRowHeight
     (0xA1DC, 608.0), // TblGetColumnWidth
     (0xA1DD, 610.0), // TblGetRowID
-    (0xA1DE, 616.0), // TblSetRowID
+    (0xA1DE, 617.0), // TblSetRowID
     (0xA1E1, 440.0), // TblGetSelection
     (0xA1E2, 7_078.0), // TblInsertRow
     (0xA1E5, 6_700.0), // TblRedrawTable, past its rows (case:trapcost37)
-    (0xA1E6, 618.0), // TblRowUsable
+    (0xA1E6, 617.0), // TblRowUsable
     (0xA1E7, 450.0), // TblReleaseFocus
     (0xA1E8, 390.0), // TblEditing
     (0xA1E9, 276.0), // TblGetCurrentField
@@ -145,7 +145,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA1EB, 610.0), // TblGetRowHeight
     (0xA1EC, 630.0), // TblSetColumnWidth
     (0xA1F0, 4_294.0), // TblGetLastUsableRow
-    (0xA1F3, 614.0), // TblGetRowData
+    (0xA1F3, 613.0), // TblGetRowData
     (0xA1F4, 624.0), // TblSetRowData
     (0xA1F5, 614.0), // TblSetColumnSpacing
     (0xA1FC, 680.0), // WinSetActiveWindow

@@ -26,9 +26,8 @@ const PEN_MOVE: u16 = 3;
 const MOVE_TICKS: u32 = 2;
 
 /// The clocks the system's interrupt takes of every tick, not in the
-/// program's own (`CYCLES_PER_TICK`): a hundredth of a second's 165,806
-/// but those.
-pub(super) const TICKS_OWN: u64 = 1_170;
+/// program's own (`CYCLES_PER_TICK`): 165,804 but those.
+pub(super) const TICKS_OWN: u64 = 1_158;
 
 /// The clocks a read of the digitizer takes from a program woken by it:
 /// 159 fewer polls of 308 to the next tick [measured: case:waitpen], and
@@ -359,6 +358,15 @@ const FOUND: u64 = 3_700;
 /// loops, one in each tick longer by the interrupt: traced).
 fn behind(tick: u32) -> u64 {
     226_923 - u64::from(tick) / 80
+}
+
+/// The program's clocks into a tick at which a second of the device's power
+/// on begins, where one does in it.
+pub(super) fn second_within(tick: u32) -> Option<u64> {
+    const SECOND: u64 = 100_000;
+    let past = (u64::from(tick) * 1_000 + behind(tick)) % SECOND;
+    let left = (SECOND - past) % SECOND;
+    (left < 1_000).then(|| (left * (CYCLES_PER_TICK + TICKS_OWN) / 1_000).saturating_sub(TICKS_OWN))
 }
 
 /// The first of the host's display's frames at a time or after it, or the
@@ -1446,11 +1454,15 @@ impl Engine {
     }
 
     /// The pen followed until it is lifted, the ticks passing: where it was
-    /// lifted, on the display.
+    /// lifted, on the display. Each that follows it asks for it in a loop,
+    /// and finds it lifted after the interrupt has read the digitizer, some
+    /// 14,100 clocks into the tick (menus' 387 and fields' 67 taps of 69
+    /// programs, traced).
     pub(super) fn track_pen(&mut self) -> (i16, i16) {
+        const FOUND: u64 = 14_100;
         self.read_pen_requests();
         if let Some((_, _, until)) = self.events.touch {
-            self.woken_at(self.events.ticks.max(until));
+            self.woken_past(self.events.ticks.max(until), FOUND);
         }
         self.pen_dragged();
         let (x, y, _) = self.events.pen;
@@ -1603,7 +1615,12 @@ impl Engine {
         self.events.drawn = None;
         // The insertion point turned first, where it is due [read out:
         // +$331F4].
+        let (from, into) = (self.cpu.cycles, self.cpu.cycles.saturating_sub(self.cycles_counted));
+        let tick = self.events.ticks + (into / CYCLES_PER_TICK) as u32;
         self.insertion_blink()?;
+        if self.cpu.cycles != from {
+            self.keys_after_call((tick, into % CYCLES_PER_TICK + TICKS_OWN));
+        }
         // Not of a window event, given before the wait.
         let waits = self.events.changes.is_empty();
         self.event_got(at, timeout)?;
@@ -1614,6 +1631,24 @@ impl Engine {
             self.write32(WAKE_BY, 0)?;
         }
         Ok(())
+    }
+
+    /// The keys a host asks for as the insertion point is turned, the call
+    /// begun: queued as it is next called, like those asked for while the
+    /// device sleeps, and not by this one [measured:
+    /// case:corpus/weightlokeys2, its trace: a key at 0.10 of the tick, the
+    /// turn from 0.07 to 0.23, and the key's event 50 ticks after].
+    fn keys_after_call(&mut self, called: (u32, u64)) {
+        self.spent();
+        let now = (self.events.ticks, self.cpu.cycles - self.cycles_counted + TICKS_OWN);
+        for later in &mut self.events.later {
+            if let Later::Keys { at, into, asked: false, .. } = later
+                && (*at, *into) > called
+                && (*at, *into) <= now
+            {
+                (*at, *into) = (now.0 + 1, 0);
+            }
+        }
     }
 
     /// The pen gone down: its point, and the tap count left as it was.
@@ -2116,11 +2151,12 @@ impl Engine {
 
     /// A tone waited out, its ticks counted from when the wait begins: 0.02
     /// of a tick, 4,000 clocks, after the call (case:corpus/invaderstaps,
-    /// traced).
+    /// traced), and the program going on 5,648 past the last one's edge (337
+    /// of nine programs, traced).
     pub(super) fn sounded_for(&mut self, ticks: u32) {
         if ticks > 0 {
             let turned = u32::from(self.cpu.cycles - self.cycles_counted + 4_000 >= CYCLES_PER_TICK);
-            self.woken_at(self.events.ticks + turned + ticks);
+            self.woken_past(self.events.ticks + turned + ticks, 5_648);
         }
     }
 
@@ -2148,11 +2184,13 @@ impl Engine {
     fn woken_after(&mut self, tick: u32, clocks: u64) {
         self.events.ticks = tick;
         self.cycles_counted = self.cpu.cycles.saturating_sub(clocks + self.checked());
-    }
-
-    /// Whether the pen is being dragged.
-    pub(super) fn dragged(&self) -> bool {
-        self.events.drag.as_ref().is_some_and(|drag| !drag.over)
+        // A second begun while it slept is over.
+        if second_within(tick).is_some_and(|at| at < clocks) {
+            self.second_in = tick;
+        }
+        if self.button_struck(tick, clocks) {
+            self.button_in = tick;
+        }
     }
 
     /// `UInt16 SysUIBusy(Boolean set, Boolean value)`: the flag, clear
@@ -2311,10 +2349,9 @@ impl Engine {
     /// Ticks waited out, the program asleep.
     pub(super) fn wait_ticks(&mut self, delay: u32) -> Answer {
         let until = self.events.ticks.wrapping_add(delay);
-        // The program going on 5,822 clocks past the tick's edge after a
-        // tick's delay, and 4,600 after 2 to 12 [measured: case:waitwake,
-        // TimGetTicks called 515 and 519 times before the next tick turns].
-        self.woken_past(until, if delay == 1 { 5_822 } else { 4_600 });
+        // The program going on 4,233 clocks past the tick's edge (556 of ten
+        // programs, of 1 to 100 ticks, each within ten, traced).
+        self.woken_past(until, 4_233);
         self.pictures_due()
     }
 
@@ -3032,9 +3069,9 @@ impl Engine {
         self.events.ticks = at - 1;
         let into = (CYCLES_PER_TICK + AWAKE).saturating_sub(early);
         self.cycles_counted = self.cpu.cycles.saturating_sub(into);
+        self.button_in = self.events.ticks;
         self.spent();
     }
-
 
     /// Characters queued as `EvtEnqueueKey` queues them, no key code and no
     /// modifiers, in 2,000 clocks each (case:todonotekey's 35, traced: 4 ms
@@ -3146,6 +3183,14 @@ impl Engine {
     /// it is let go.
     pub(super) fn button_keys(&self) -> Vec<u32> {
         self.buttons().flat_map(|(_, at, _, held)| [at, at + held]).collect()
+    }
+
+    /// Whether a hard button's interrupt comes by so many clocks into a tick,
+    /// the one before its key's.
+    pub(super) fn button_struck(&self, tick: u32, into: u64) -> bool {
+        self.buttons().any(|(_, at, early, held)| {
+            [at, at + held].into_iter().any(|from| from == tick + 1 && into + early >= CYCLES_PER_TICK)
+        })
     }
 
     /// The characters of the hard buttons down now, as the system keeps
@@ -3564,8 +3609,17 @@ impl Engine {
 
     /// `UInt32 TimGetTicks(void)`: they pass only as nil events wait out
     /// their timeouts, a tick each [measured: case:events#nil]. Where they
-    /// start is not measured.
+    /// start is not measured. They are read as the call ends, all but its
+    /// last 40 clocks gone: a tick begun within it is counted [read out:
+    /// Palm III ROM 3.0 +$19398; measured: case:waitwake, traced, the last
+    /// poll 95 clocks before the tick reading the new one].
     pub(super) fn tim_get_ticks(&mut self) -> Answer {
+        const AFTER: u64 = 40;
+        self.cpu.cycles -= AFTER;
+        if self.cpu.cycles > self.cycles_counted {
+            self.spent();
+        }
+        self.cpu.cycles += AFTER;
         self.cpu.registers.d[0] = self.events.ticks;
         Ok(())
     }

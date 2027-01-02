@@ -1654,10 +1654,12 @@ impl Engine {
     }
 
     /// A field tapped: the system's sound asked for, `GrfFieldChange` and
-    /// where in its text the pen is, before it takes the focus: 0.47 of a
-    /// tick in all from the pen's event.
+    /// where in its text the pen is, before its insertion point is on: 56,500
+    /// clocks in all from the pen's event, and 37,000 more in one with the
+    /// focus already (`pen_in_focused`; 67 taps of 30 programs, traced, the
+    /// most within 2,000).
     pub(super) fn spend_entered(&mut self) {
-        self.spend(CHANGED_CLOCKS + 37_000.0);
+        self.spend(55_000.0);
     }
 
     /// Clocks passed in the system's own work.
@@ -3250,7 +3252,13 @@ impl Engine {
             let plain = attr & UNDERLINED == 0;
             return Ok(if plain { 11_600.0 + 10_945.0 * further } else { base - 7_250.0 });
         }
-        Ok(base + line * count(shown) + char * count(chars))
+        // A figure is drawn in 60 less than a letter (570 of Pocket Racer's
+        // numbers of two, traced, within 50).
+        let figures = spans[top..top + shown]
+            .iter()
+            .map(|&(start, end)| shape.text[start..end].iter().filter(|byte| byte.is_ascii_digit()).count())
+            .sum();
+        Ok(base + line * count(shown) + char * count(chars) - 60.0 * count(figures))
     }
 
     /// Whether a point is out of the insertion point's box, where the pen
@@ -3348,6 +3356,7 @@ impl Engine {
     pub(super) fn pen_in_focused(&mut self, field: u32) -> Answer {
         const FOCUSED: u16 = EDITABLE | HAS_FOCUS;
         if self.field_attr(field)? & FOCUSED == FOCUSED {
+            self.spend(37_000.0);
             self.graffiti_state_set([false; 3])?;
         }
         Ok(())

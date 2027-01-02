@@ -607,8 +607,8 @@ impl Engine {
         self.uncover_pull_down(pull_down)?;
         self.forget_window(window)?;
         self.write32(pull_down + MENU_WIN, 0)?;
-        // Past putting back what was behind (170 closed, traced).
-        self.menu_spends(10_400.0);
+        // Past putting back what was behind (29 closed by a tap, traced).
+        self.menu_spends(2_800.0);
         self.invert_title(bar, pull_down)
     }
 
@@ -682,8 +682,9 @@ impl Engine {
         self.restore_bits(self.read32(bar + BITS_BEHIND)?, Self::bar_corner())?;
         self.forget_window(window)?;
         self.write32(bar + BAR_WIN, 0)?;
-        // Past putting back what was behind (149 closed, traced).
-        self.menu_spends(13_500.0);
+        // Past putting back what was behind (some 200 bars closed by a tap,
+        // traced, the most within 300).
+        self.menu_spends(11_720.0);
         self.set_bar_attr(bar, VISIBLE, false)
     }
 

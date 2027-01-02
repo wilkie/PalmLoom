@@ -3330,6 +3330,20 @@ The battery's check shares the digitizer's read with the pen's: 54,300 clocks of
 a tick the pen is looked at in, 60,000 of any other. PAC's loop, 1,260 ticks of
 it and its game, keeps within a hundredth of a tick of the device's.
 
+The interrupts within a tick are counted where they fall: the clock's, 1,298
+clocks at each second of the device's power on, and a hard button's, 5,640 as
+it goes down and as it is let go; the tick's own takes 1,158. The pen followed
+by a menu, a field or a form's title is found lifted 14,100 clocks into its
+tick, and `SysTaskDelay` comes back 4,233 into its last. A menu closed with
+its item chosen costs what the device's does, most within a few clocks, and a
+field tapped within some 2,000. `MemHandleNew` and `MemHandleFree` are counted
+from the heap's own loops, and some thirty calls more by the whole clock, from
+the means of their repeats in 205 programs' traces. A key typed while
+`EvtGetEvent` turns the insertion point waits for its next call, as on the
+device. Balloon's and BigClip's gaps closed; `trapcost4` has one more, the
+battery's check falling in another of its loops. Of the sweep's 270 programs 14
+still part.
+
 ## Risks
 
 

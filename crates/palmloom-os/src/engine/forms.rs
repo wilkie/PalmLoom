@@ -1577,6 +1577,7 @@ impl Engine {
                 self.put_back(kept);
                 self.cpu.registers.pc = resume;
                 let handled = self.cpu.registers.d[0] & 0xFF != 0;
+                self.cpu.cycles += super::cost::DISPATCHED;
                 if !handled {
                     self.cpu.cycles += match self.read16(event)? {
                         super::events::KEY_DOWN => super::cost::KEY_HANDLED,

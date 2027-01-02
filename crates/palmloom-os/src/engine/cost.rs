@@ -15,11 +15,13 @@ use super::frame_clocks::corner_clocks;
 use super::text_clocks::{ERASE, INVERT, INVERTED, PAINT};
 use super::{Answer, Engine, TICK};
 
-/// What `FrmHandleEvent` of a nil event costs, `FrmDispatchEvent`'s form's
-/// handler not handling it, in clocks: the whole dispatch's 1,235, less
-/// the 465 of one whose handler handles it (PAC's 17,435, traced; the
-/// Fire Escape's and Pipe's 1,472 of the other: traced).
-pub(super) const NIL_HANDLED: f64 = 755.0;
+/// What `FrmDispatchEvent` takes once its form's handler is back, in
+/// clocks, 374 before it is called; and, the handler not handling a nil
+/// event, `FrmHandleEvent`'s (the means of 17,000 turns of PAC's loop, whose
+/// handler handles it, and of 40,000 of three more's: traced, each within
+/// one).
+pub(super) const DISPATCHED: u64 = 90;
+pub(super) const NIL_HANDLED: f64 = 760.0;
 /// And of a character's, a pen down's and a control's, any other event's
 /// as a nil one's (case:trapcost44).
 pub(super) const KEY_HANDLED: u64 = 515;
@@ -167,7 +169,7 @@ impl Engine {
             (0xA17A, KEY_DOWN) => 480.0,
             (0xA17A, super::forms::CTL_SELECT) => 565.0,
             (0xA17A, _) => 706.0,
-            _ => 465.0,
+            _ => 374.0,
         })
     }
 
@@ -184,9 +186,9 @@ impl Engine {
             // EvtResetAutoOffTimer: about 310, the loop's own taken away
             // (2,000 in 4 ticks; case:autooffreset).
             0xA130 => 310.0,
-            // TimGetSeconds: 2,271.5, the loop's own taken away (40,000 in
+            // TimGetSeconds: 2,270.5, the loop's own taken away (40,000 in
             // 577 ticks; case:trapcost19).
-            0xA0F5 => 2_271.5,
+            0xA0F5 => 2_270.5,
             // TimSetSeconds: as it goes (`tell_time_set`).
             0xA0F6 => 0.0,
             0xA306 => self.flp_em_cost()?,
@@ -197,12 +199,12 @@ impl Engine {
             0xA12C => 1_000.0,
             // StrLen: 264 and 22 a character (0, 7 and 70 measured).
             0xA0C7 => 264.0 + 22.0 * self.string_length(self.arg32(0)?)?,
-            // StrCopy: 381.0 and 30.04 a character copied (7 and 70).
-            0xA0C5 => 381.0 + 30.04 * self.string_length(self.arg32(4)?)?,
+            // StrCopy: 380 and 30.04 a character copied (7 and 70).
+            0xA0C5 => 380.0 + 30.04 * self.string_length(self.arg32(4)?)?,
             // MemSet: 773.4 and 7.551 a byte (16 and 160).
             0xA027 => set_clocks(self.arg32(0)?, self.arg32(4)?),
-            // MemMove: 538.9 and 16.035 a byte (16 and 160).
-            0xA026 => 538.9 + 16.035 * f64::from(self.arg32(8)?),
+            // MemMove: 537.9 and 16.035 a byte (16 and 160).
+            0xA026 => 537.9 + 16.035 * f64::from(self.arg32(8)?),
             // FntCharsWidth: read out (`text_clocks`).
             0xA16B => self.widths_clocks()?,
             // FntLineWidth, FntWordWrap and FntWordWrapReverseNLines: read
@@ -221,13 +223,13 @@ impl Engine {
             // WinSetClip and WinResetClip: 2,000 of each in turn, 35 ticks
             // (case:trapcost11), shared between them as Sigma's 134 of
             // each are (traced).
-            0xA210 => 2_278.0,
+            0xA210 => 2_260.0,
             0xA211 => 524.0,
             0xA206 => self.erase_window_cost()?,
             0xA229 => self.fill_cost()?,
             0xA21B | 0xA21C => self.frame_cost(selector == 0xA21C)?,
             // WinSetPattern (29 of Solitaire's, traced).
-            0xA224 => 950.0,
+            0xA224 => 948.0,
             // FplInit and ExgRegisterData, one call of each traced.
             0xA0DF => 637_200.0,
             0xA30F => 340_600.0,
@@ -269,7 +271,7 @@ impl Engine {
             // ticks), and MemPtrUnlock (with MemHandleLock, 2,000 in 116
             // ticks): the probe's loop around each its own.
             0xA1FD => 290.0,
-            0xA1FE => 234.0,
+            0xA1FE | 0xA173 => 234.0,
             0xA035 => 4_836.0,
             // SysAppStartup: 7.47 a byte of the program's globals, made
             // and cleared, past what the launch's own clocks hold
@@ -339,20 +341,19 @@ impl Engine {
                     + if self.pen_down_now() { 222.0 } else { 0.0 }
             }
             0xA0A9 if self.nil_event(0)? => self.nil_handled_cost(),
-            0xA1BF if self.nil_event(4)? => 475.0 + self.menu_looked_at(108.0)?,
+            0xA1BF if self.nil_event(4)? => 472.0 + self.menu_looked_at(108.0)?,
             0xA17A if self.nil_event(4)? => 706.0,
-            0xA1A0 if self.nil_event(0)? => 465.0,
+            0xA1A0 if self.nil_event(0)? => 374.0,
             0xA0A9 | 0xA1BF | 0xA17A | 0xA1A0 => self.handled_clocks(selector)?,
-            0xA2CC => 296.0,
-            0xA173 => 236.0,
-            0xA183 => 565.0,
-            0xA2A2 => 288.0,
+            0xA2CC => 300.0,
+            0xA183 => 562.0,
+            0xA2A2 => 278.0,
             0xA135 => self.field_draw_cost(self.arg32(0)?)?,
             0xA171 | 0xA10D | 0xA110 | 0xA114 | 0xA184 | 0xA185 => self.shown_cost(selector)?,
-            0xA04F => 264.0,
-            0xA05B => 2_022.0,
+            0xA04F => 262.0,
+            0xA05B => 2_020.0,
             // DmWrite: 5,591 and 16.01 a byte (16 and 160).
-            0xA076 => 5_559.0 + 16.01 * f64::from(self.arg32(12)?),
+            0xA076 => 5_558.0 + 16.01 * f64::from(self.arg32(12)?),
             // DmGetRecord with DmReleaseRecord 10,211, shared between them as
             // Power Converter Pro's 563 of each are (traced).
             0xA05C => 5_738.0,
@@ -460,13 +461,13 @@ impl Engine {
         Ok(match selector {
             0xA0C6 => {
                 let (to, from) = (self.arg32(0)?, self.arg32(4)?);
-                690.0 + 22.0 * self.string_length(to)? + 30.0 * self.string_length(from)?
+                698.0 + 22.0 * self.string_length(to)? + 30.0 * self.string_length(from)?
             }
             0xA0C8 => 750.0,
             0xA1C4 => 310.0,
             // TblSetRowUsable (79 calls, traced).
-            0xA1D3 => 656.0,
-            0xA1DF => 616.0,
+            0xA1D3 => 655.0,
+            0xA1DF => 617.0,
             _ => self.field_set_cost()?,
         })
     }
@@ -484,22 +485,24 @@ impl Engine {
                 let passed = self.object_index(form, self.arg16(4)?)?;
                 1_400.0 + 1_083.0 * f64::from(passed)
             }
-            // FrmInitForm: 37,800, the device loading the form's resource,
-            // copying it and making its window, and 1,020 an object of it
-            // (63 programs, traced, half of them within 2,400: what else it
-            // turns on is not found).
             0xA16F => self.form_init_clocks(self.arg16(0)?),
-            // MemHandleNew, and some 130 for each made before it.
+            // MemHandleNew: the handles' pointers held passed to find one
+            // free, and the chunks and free runs passed to find room, by
+            // the clocks of their loops, and a run parted [read out: Palm
+            // III ROM 3.0 +$B3B0, +$B442; 2,200 of 3,200 calls of 100
+            // programs, traced, within 20].
             0xA01E => {
                 self.live.handles += 1;
-                6_800.0 + 130.0 * f64::from(self.live.handles - 1)
+                let (held, chunks, small, parted) = self.handle_new_steps(self.arg32(0)?);
+                let steps = f64::from(64 * held + 70 * chunks + 84 * small);
+                5_530.0 + steps + if parted { 155.0 } else { 0.0 }
             }
             0xA02B => {
                 self.live.handles = self.live.handles.saturating_sub(1);
-                5_210.0
+                5_146.0 + 230.0 * self.handle_joins(self.arg32(0)?)
             }
             // MemSemaphoreReserve and MemSemaphoreRelease.
-            0xA03C => 1_440.0,
+            0xA03C => 1_608.0,
             0xA03D => 1_920.0,
             // DmOpenDatabase, and by type and creator: 150,600 where there
             // is none of them, 174,600 with the one the program made, and
@@ -535,7 +538,7 @@ impl Engine {
             0xA0FC => 5_602.0,
             // FntGetFont (4,000 in 6 ticks, the loop but 1: case:trapcost32).
             0xA163 => 206.0,
-            0xA164 => 481.0,
+            0xA164 => 480.0,
             // FrmSetActiveForm: and 359.3 an object of the form's.
             0xA174 => {
                 let form = self.arg32(0)?;
@@ -547,7 +550,7 @@ impl Engine {
             0xA1C9 => 1_092.0,
             // TblMarkTableInvalid: each row marked (three of 11 rows, traced).
             0xA1E0 => 391.0 * f64::from(self.read16(self.arg32(0)? + 14)?),
-            0xA200 => 98.0,
+            0xA200 => 234.0,
             // CategoryGetName of all the categories, and of one.
             0xA104 => if self.arg16(4)? == 0xFF { 44_000.0 } else { 23_300.0 },
             0xA158 => self.text_handle_clocks()?,
@@ -964,7 +967,7 @@ impl Engine {
         Ok(f64::from(length))
     }
 
-    /// What `SysHandleEvent` of a nil event costs: 487 a call; from tick
+    /// What `SysHandleEvent` of a nil event costs: 488 a call; from tick
     /// 1,583 until the pen first goes down, 3,072, as 5,800 turns of PAC's
     /// loop from tick 1,583 to 2,060 have it, and 2,000 calls' 38 ticks (200 calls at ticks 1,568 and 1,588 of a probe's, 0 ticks and
     /// 3; PAC's loop dearer from its call at 1,583 to its tap: traced).
@@ -973,7 +976,7 @@ impl Engine {
         if self.events.ticks >= 1_583 && self.pen_never_down() {
             3_072.0
         } else {
-            487.0
+            488.0
         }
     }
 
