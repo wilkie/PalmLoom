@@ -79,7 +79,7 @@ const FIELD_ATTR: u32 = 10;
 const FIELD_VISIBLE: u16 = 0x4000;
 pub(super) const CONTROL_STYLE: u32 = 16;
 const CONTROL_FONT: u32 = 17;
-const CONTROL_GROUP: u32 = 18;
+pub(super) const CONTROL_GROUP: u32 = 18;
 pub(super) const USABLE: u16 = 0x8000;
 const ENABLED: u16 = 0x4000;
 pub(super) const ON: u16 = 0x1000;
@@ -4438,7 +4438,7 @@ impl Engine {
     /// button's, round of 4, bold, round of 7 two wide, or a rectangle, as
     /// its frame says; a push button's and a selector trigger's a
     /// rectangle; others', none [read out: Palm III ROM 3.0 +$394D2].
-    fn control_frame(&self, control: u32) -> Result<u16, Stop> {
+    pub(super) fn control_frame(&self, control: u32) -> Result<u16, Stop> {
         Ok(match self.byte(control + CONTROL_STYLE)? {
             BUTTON | REPEATING_BUTTON => match (self.control_attr(control)? & FRAME_BITS) >> 8 {
                 1 => ROUND_FRAME,

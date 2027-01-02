@@ -229,6 +229,8 @@ pub(super) struct Events {
     /// tick it was lifted and the column it left, for the emulator's
     /// battery.
     pub(super) presses: Vec<(u32, u32, i16)>,
+    /// When the host puts the pen down: the tick, and the clocks into it.
+    struck: Vec<(u32, u64)>,
     /// The hard buttons pressed so far: the character of each, the tick it
     /// went down so many clocks before, and the ticks it was held.
     pub(super) button_presses: Vec<(u16, u32, u64, u32)>,
@@ -459,11 +461,12 @@ pub enum Step {
     /// into it.
     Picture { name: String, at: u32, into: u64 },
     /// The pen put down at a point of the screen, and lifted so many ticks
-    /// later.
-    Tap { x: i16, y: i16, at: u32, held: u32 },
+    /// later: seen at a tick, put down at another and so many of the
+    /// processor's clocks into it.
+    Tap { x: i16, y: i16, at: u32, held: u32, struck: (u32, u64) },
     /// A stroke of the pen begun at a tick, through the points, over so many
-    /// milliseconds.
-    Stroke { points: Vec<(i16, i16)>, at: u32, ms: u32 },
+    /// milliseconds, put down as a tap is.
+    Stroke { points: Vec<(i16, i16)>, at: u32, ms: u32, struck: (u32, u64) },
     /// Keys typed, their characters queued at a tick and so many of the
     /// processor's clocks into it.
     Keys { text: Vec<u8>, at: u32, into: u64 },
@@ -560,6 +563,7 @@ impl Default for Events {
             changes: VecDeque::new(),
             touch: None,
             presses: Vec::new(),
+            struck: Vec::new(),
             said_down: false,
             seen_again: 0,
             written_by: 0,
@@ -859,10 +863,9 @@ impl Engine {
                     })
                     .collect();
                 if let (Some(points), Ok(after)) = (points, after.parse::<u32>()) {
-                    let at = self.pen_seen(after);
-                    self.events
-                        .later
-                        .push_back(Later::Stroke { points, at, ms });
+                    let (at, struck) = self.pen_seen(after);
+                    self.events.struck.push(struck);
+                    self.events.later.push_back(Later::Stroke { points, at, ms });
                 }
                 continue;
             }
@@ -878,7 +881,8 @@ impl Engine {
                 let Ok(after) = after.parse::<u32>() else {
                     continue;
                 };
-                let at = self.pen_seen(after);
+                let (at, struck) = self.pen_seen(after);
+                self.events.struck.push(struck);
                 // Seen lifted five ticks sooner than it is held after it
                 // is seen down: the press seen ten ticks after the host
                 // makes it, the lifting five (memoclip's taps held 0.2 s:
@@ -905,8 +909,9 @@ impl Engine {
     /// The tick the pen is seen going down, put down so many milliseconds
     /// after the request is written. The host's pen is put down at the next
     /// of its display's frames, sixty a second from the reference's power
-    /// on, and seen at the first tick `SEEN` after that.
-    fn pen_seen(&self, after: u32) -> u32 {
+    /// on, and seen at the first tick `SEEN` after that. Beside it, the tick
+    /// it is put down in, and the clocks into that.
+    fn pen_seen(&self, after: u32) -> (u32, (u32, u64)) {
         // In thousandths of a tick.
         let into = (self.cpu.cycles - self.cycles_counted + TICKS_OWN) * 1000 / (CYCLES_PER_TICK + TICKS_OWN);
         let now = self.events.ticks;
@@ -914,7 +919,9 @@ impl Engine {
         if self.trace {
             eprintln!("PUT {now} {into} {after}");
         }
-        ((frame_from(put) + SEEN).saturating_sub(behind(now + after / 10))).div_ceil(1000) as u32
+        let down = frame_from(put).saturating_sub(behind(now + after / 10));
+        let struck = ((down / 1000) as u32, down % 1000 * CYCLES_PER_TICK / 1000);
+        ((down + SEEN).div_ceil(1000) as u32, struck)
     }
 
     /// A step of a program case's timeline, as the host plays it
@@ -929,13 +936,19 @@ impl Engine {
                 at,
                 into: Some(into),
             },
-            Step::Tap { x, y, at, held } => Later::Tap {
-                x,
-                y: digitized(i32::from(y)) as i16,
-                at,
-                ticks: held,
-            },
-            Step::Stroke { points, at, ms } => Later::Stroke { points, at, ms },
+            Step::Tap { x, y, at, held, struck } => {
+                self.events.struck.push(struck);
+                Later::Tap {
+                    x,
+                    y: digitized(i32::from(y)) as i16,
+                    at,
+                    ticks: held,
+                }
+            }
+            Step::Stroke { points, at, ms, struck } => {
+                self.events.struck.push(struck);
+                Later::Stroke { points, at, ms }
+            }
             Step::Keys { text, at, into } => Later::Keys { text, at, into, asked: false },
             Step::Button { name, at, early, held } => {
                 let Some(character) = button_character(&name) else {
@@ -1371,6 +1384,9 @@ impl Engine {
     /// case:corpus/tjtaps, its delays of 20 milliseconds, traced, within
     /// a thousand].
     ///
+    /// Put down, its interrupt is its own (`pen_struck`), and the tick's after
+    /// it takes 7,558 (Balloon's loop, traced).
+    ///
     /// Of a program `woken` by that tick, less: what its waking waits for
     /// (63 of 20 programs, each within 80, traced).
     pub(super) fn pen_noticed(&self, woken: bool) -> u64 {
@@ -1379,7 +1395,7 @@ impl Engine {
         let taken = self.events.presses.last().map(|&(down, up, _)| (down, up));
         for (down, up) in self.pen_waiting().chain(taken) {
             if down.checked_sub(NOTICED) == Some(now) {
-                return if woken { 5_010 } else { 9_900 };
+                return if woken { 5_010 } else { 7_558 };
             }
             if now < down || !(now - down).is_multiple_of(MOVE_TICKS) {
                 continue;
@@ -1392,6 +1408,12 @@ impl Engine {
             }
         }
         0
+    }
+
+    /// Whether the pen has been put down by so many clocks into a tick, in
+    /// it.
+    pub(super) fn pen_struck(&self, tick: u32, into: u64) -> bool {
+        self.events.struck.iter().any(|&(at, from)| at == tick && into >= from)
     }
 
     /// Whether the digitizer is read this tick: every second one from the
@@ -2191,6 +2213,9 @@ impl Engine {
         if self.button_struck(tick, clocks) {
             self.button_in = tick;
         }
+        if self.pen_struck(tick, clocks) {
+            self.pen_in = tick;
+        }
     }
 
     /// `UInt16 SysUIBusy(Boolean set, Boolean value)`: the flag, clear
@@ -2338,7 +2363,8 @@ impl Engine {
             self.events.touch = None;
             self.events.presses.pop();
             self.events.pen.2 = false;
-            let (at, held) = (self.pen_seen(0), until - self.events.ticks);
+            let ((at, struck), held) = (self.pen_seen(0), until - self.events.ticks);
+            self.events.struck.push(struck);
             self.events.later.push_back(Later::Tap { x, y, at, ticks: held.saturating_sub(4) });
         }
         self.wait_ticks(delay)?;

@@ -9,7 +9,7 @@
 
 use super::forms::{
     ATTR, BITMAP, BITS_BEHIND, BUTTON, CHECKBOX, CONTROL, CONTROL_STYLE, CONTROL_TEXT, DRAWN, FIELD, HELP, LABEL, LIST, MODAL, ON,
-    PUSH_BUTTON, REPEATING_BUTTON, SAVE_BEHIND, TITLE, TITLE_FONT, USABLE, VISIBLE, WINDOW_FLAGS,
+    CONTROL_GROUP, PUSH_BUTTON, REPEATING_BUTTON, SAVE_BEHIND, SELECTOR_TRIGGER, TITLE, TITLE_FONT, USABLE, VISIBLE, WINDOW_FLAGS,
 };
 use super::{Engine, Stop};
 
@@ -85,6 +85,73 @@ impl Engine {
             FIELD => 6_000.0,
             _ => 53_000.0,
         })
+    }
+
+    /// `CtlHideControl`'s: erased, as `CtlEraseControl` erases it, where it
+    /// was drawn [read out: Palm III ROM 3.0 +$38CB2, +$38D6A].
+    pub(super) fn hidden_clocks(&self, control: u32) -> Result<f64, Stop> {
+        const SHOWN: u16 = DRAWN | USABLE;
+        const FRAMES: u16 = 0x0700;
+        if self.control_attr(control)? & SHOWN != SHOWN {
+            return Ok(600.0);
+        }
+        let bounds = self.rect_at(control + 2)?;
+        let style = self.byte(control + CONTROL_STYLE)?;
+        if style == CHECKBOX || self.control_attr(control)? & FRAMES == 0 && style != SELECTOR_TRIGGER {
+            return Ok(650.0 + self.rectangle_clocks(bounds, 0, true)?);
+        }
+        let frame = self.control_frame(control)?;
+        Ok(2_400.0 + self.rectangle_clocks(Self::frames_rectangle(frame, bounds), frame >> 8, true)?)
+    }
+
+    /// `CtlSetValue`'s: shown changed, where it is drawn: a checkbox's mark,
+    /// any other inverted [read out: +$38E3A, +$39544].
+    pub(super) fn value_clocks(&self, control: u32, on: bool) -> Result<f64, Stop> {
+        let attr = self.control_attr(control)?;
+        if attr & DRAWN == 0 || (attr & ON != 0) == on {
+            return Ok(430.0);
+        }
+        if self.byte(control + CONTROL_STYLE)? == CHECKBOX {
+            return Ok(12_000.0);
+        }
+        let [left, _, width, height] = self.rect_at(control + 2)?;
+        Ok(600.0 + super::frame_clocks::invert_clocks(left, f64::from(width), f64::from(height)))
+    }
+
+    /// `FrmGetControlGroupSelection`'s: the objects looked through to the
+    /// group's that is on, a control's more [read out: +$3DEA0]; and which
+    /// it is.
+    pub(super) fn group_clocks(&self, form: u32, group: u8) -> Result<(f64, Option<u32>), Stop> {
+        let (mut others, mut controls) = (0, 0);
+        let mut on = None;
+        for index in 0..self.object_count(form)? {
+            let (kind, control) = self.object(form, index)?;
+            if kind != CONTROL {
+                others += 1;
+                continue;
+            }
+            controls += 1;
+            if self.byte(control + CONTROL_GROUP)? == group && self.control_attr(control)? & ON != 0 {
+                on = Some(control);
+                break;
+            }
+        }
+        let none = if on.is_none() { 250.0 } else { 0.0 };
+        Ok((320.0 + none + 109.0 * f64::from(others) + 222.0 * f64::from(controls), on))
+    }
+
+    /// `FrmSetControlGroupSelection`'s: the group's that is on looked for,
+    /// the other by its ID, and each set [read out: +$3DF10].
+    pub(super) fn group_set_clocks(&self, form: u32, group: u8, id: u16) -> Result<f64, Stop> {
+        const SET: f64 = 960.0;
+        let (looked, on) = self.group_clocks(form, group)?;
+        let passed = self.object_index(form, id)?;
+        let mut clocks = 690.0 + looked + 1_400.0 + 1_083.0 * f64::from(passed);
+        let (_, chosen) = self.object(form, passed)?;
+        if let Some(on) = on.filter(|&on| on != chosen) {
+            clocks += SET + self.value_clocks(on, false)?;
+        }
+        Ok(clocks + SET + self.value_clocks(chosen, true)?)
     }
 
     /// `FrmInitForm`'s: the resource looked for, copied, and its offsets

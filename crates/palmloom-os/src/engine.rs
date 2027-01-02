@@ -302,6 +302,8 @@ pub struct Engine {
     second_in: u32,
     /// The tick a hard button's interrupt was last counted in.
     button_in: u32,
+    /// The tick the pen's interrupt was last taken in.
+    pen_in: u32,
     /// What the program has made and not let go of (`cost.rs`).
     live: cost::Live,
     /// The program's stack's size, from its `pref` 0.
@@ -454,6 +456,7 @@ impl Engine {
             cycles_counted: 0,
             second_in: 0,
             button_in: 0,
+            pen_in: 0,
             live: cost::Live::default(),
             search_refs: [0; 2],
             app_info: 0, exceptions: 0,
@@ -753,9 +756,13 @@ impl Engine {
     /// The clock's, each second of the device's power on: 1,298 clocks [measured:
     /// case:waitwake, its one tick of 515 polls and not 519, traced; 58 of
     /// four loops, each within two].
+    ///
+    /// The pen's, as it is put down: 3,256 clocks, whatever the program does
+    /// then (eleven of seven programs, each within two, traced).
     fn interrupted(&mut self) {
         const TAKEN: u64 = 1_298;
         const BUTTON: u64 = 5_640;
+        const PEN: u64 = 3_256;
         let tick = self.events.ticks;
         let come = events::second_within(self.clock_ticks()).is_some_and(|at| self.cpu.cycles.saturating_sub(self.cycles_counted) >= at);
         if come && self.second_in != tick {
@@ -766,6 +773,11 @@ impl Engine {
         if self.button_in != tick && self.button_struck(tick, into) {
             self.button_in = tick;
             self.cycles_counted = self.cycles_counted.saturating_sub(BUTTON);
+        }
+        let into = self.cpu.cycles.saturating_sub(self.cycles_counted);
+        if self.pen_in != tick && self.pen_struck(tick, into) {
+            self.pen_in = tick;
+            self.cycles_counted = self.cycles_counted.saturating_sub(PEN);
         }
     }
 

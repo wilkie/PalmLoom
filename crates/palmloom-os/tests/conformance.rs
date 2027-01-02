@@ -161,13 +161,13 @@ fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Sto
             let x = point[0].as_i64().ok_or("a tap with no x")? as i16;
             let y = point[1].as_i64().ok_or("a tap with no y")? as i16;
             let (at, held) = pen_seen(frame, step["hold"].as_f64().unwrap_or(0.3));
-            engine.play(Step::Tap { x, y, at, held });
+            engine.play(Step::Tap { x, y, at, held, struck: (tick, into_tick(frame)) });
         } else if let Some(points) = step["stroke"].as_array() {
             let points: Option<Vec<_>> =
                 points.iter().map(|point| Some((point[0].as_i64()? as i16, point[1].as_i64()? as i16))).collect();
             let points = points.filter(|points| points.len() >= 2).ok_or("a stroke of fewer than two points")?;
             let ms = (step["over"].as_f64().unwrap_or(1.0) * 1000.0).round() as u32;
-            engine.play(Step::Stroke { points, at: pen_seen(frame, 0.3).0, ms });
+            engine.play(Step::Stroke { points, at: pen_seen(frame, 0.3).0, ms, struck: (tick, into_tick(frame)) });
         } else if let Some(text) = step["keys"].as_str() {
             engine.play(Step::Keys { text: text.as_bytes().to_vec(), at: tick, into: into_tick(frame) });
         } else if let Some(name) = step["button"].as_str() {

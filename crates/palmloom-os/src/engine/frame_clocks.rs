@@ -7,12 +7,14 @@ use super::{Engine, Stop};
 
 /// What a round corner adds to a rectangle drawn, whatever its size, by its
 /// radius: 3 and 6 the probe's, the rest X Bombe's, Pyramid's and 5x5's
-/// calls. Between two, a part of the way.
-const CORNERS: [(f64, f64); 9] = [
+/// calls, and 4 a hundred of `BigClip`'s and Morse's, traced, within 600.
+/// Between two, a part of the way.
+const CORNERS: [(f64, f64); 10] = [
     (0.0, 0.0),
     (1.0, 2_850.0),
     (2.0, 2_850.0),
     (3.0, 11_100.0),
+    (4.0, 20_300.0),
     (5.0, 20_600.0),
     (6.0, 29_070.0),
     (8.0, 46_700.0),
@@ -24,7 +26,7 @@ const CORNERS: [(f64, f64); 9] = [
 pub(super) fn corner_clocks(radius: u16) -> f64 {
     let radius = f64::from(radius);
     let part = CORNERS.windows(2).find(|pair| radius <= pair[1].0);
-    part.map_or(CORNERS[8].1, |pair| {
+    part.map_or(CORNERS[9].1, |pair| {
         let ((from, low), (to, high)) = (pair[0], pair[1]);
         low + (high - low) * (radius - from) / (to - from)
     })
@@ -66,11 +68,14 @@ impl Engine {
     /// 146 and 1.3 a column, and the corners'; erased, 520 more and 325
     /// for each pixel of the radius.
     pub(super) fn rectangle_cost(&self, erase: bool) -> Result<f64, Stop> {
-        let (rectangle, corner) = (self.arg32(0)?, self.arg16(4)?);
-        let (width, height) = self.extent(rectangle)?;
+        let (left, top, across, down) = self.plain_rectangle(self.arg32(0)?)?;
+        self.rectangle_clocks([left, top, across, down], self.arg16(4)?, erase)
+    }
+
+    /// The same of a rectangle and its corners' radius.
+    pub(super) fn rectangle_clocks(&self, [left, top, across, down]: [i32; 4], corner: u16, erase: bool) -> Result<f64, Stop> {
         if corner == 0 {
             let off = if erase && self.drawing_offscreen()? { 168.0 } else { 0.0 };
-            let (left, top, across, down) = self.plain_rectangle(rectangle)?;
             // As its clip leaves it (Blocks' board, 160 square from column
             // 101, 15 traced).
             let (columns, rows, words, _) = self.line_shown((left, top), (left + across - 1, top + down - 1))?;
@@ -88,8 +93,8 @@ impl Engine {
                 _ => 5_100.0 + f64::from(rows) * (130.0 - whole + 22.0 * f64::from(words)),
             });
         }
-        let left = self.read16(rectangle)?;
-        let within = !left.is_multiple_of(8) || !left.wrapping_add(self.read16(rectangle + 4)?).is_multiple_of(8);
+        let (width, height) = (f64::from(across.max(0)), f64::from(down.max(0)));
+        let within = left.rem_euclid(8) != 0 || (left + across).rem_euclid(8) != 0;
         let sides = 4_700.0 + if within { 400.0 } else { 0.0 };
         let erased = if erase { 520.0 + 325.0 * f64::from(corner) } else { 0.0 };
         Ok(sides + height * (146.0 + 1.3 * width) + corner_clocks(corner) + erased)

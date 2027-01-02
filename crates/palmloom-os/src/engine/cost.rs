@@ -572,7 +572,13 @@ impl Engine {
             },
             0xA179 => self.focus_cost()?,
             0xA13F | 0xA0C6 | 0xA0C8 | 0xA1C4 | 0xA1DF | 0xA1D3 => self.small_cost(selector)?,
-            0xA18B => 13_000.0,
+            0xA18A => self.group_clocks(self.arg32(0)?, self.byte(self.cpu.registers.sp() + 4)?)?.0,
+            0xA18B => {
+                let group = self.byte(self.cpu.registers.sp() + 4)?;
+                self.group_set_clocks(self.arg32(0)?, group, self.arg16(6)?)?
+            }
+            0xA10F => self.hidden_clocks(self.arg32(0)?)?,
+            0xA112 => self.value_clocks(self.arg32(0)?, self.arg16(4)? != 0)?,
             0xA0C9 => self.digits_cost()?,
             // DateToAscii in a short format.
             0xA266 => 5_250.0,

@@ -3355,6 +3355,16 @@ part in 14. What making a database costs is known to come of where the storage
 heap has room for its header and its directory; PalmLoom has an average of it,
 within some 6,000 clocks in most programs and up to 16,000 in others.
 
+The pen put down interrupts the program at that moment, 3,256 clocks in every
+call it came in the middle of (eleven of seven programs, each within two), and
+7,558 more at the next tick; PalmLoom took 9,900 at the tick. EightBall counts
+the rounds of its shaking by the clock, and went round once more here than on
+the device: it agrees now, and the sweep's programs part in 13. Hiding a
+control costs what erasing it does, up to 32,500 clocks that were not counted;
+setting one, what its mark or its inverting does; and choosing one of a group,
+the objects looked through for the one that was on. A round corner of four
+pixels costs 20,300, not the 15,800 taken from those beside it.
+
 ## Risks
 
 
