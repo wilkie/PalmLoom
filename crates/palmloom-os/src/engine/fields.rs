@@ -1323,7 +1323,7 @@ impl Engine {
             // Of one line, less: 28,000 (six fields of two programs, traced,
             // within 4,500).
             let single = self.field_attr(field)? & SINGLE_LINE != 0 && !blockless;
-            let wrapped = if single { 28_000.0 } else { 37_000.0 };
+            let wrapped = if single { 28_000.0 } else { 36_550.0 };
             let again = self.field_draw_cost(field)? + wrapped + 290.0 * count(whole.len()) + if blockless { 24_500.0 } else { 0.0 };
             self.spend(again);
             let scrolled = self.scroll_cost(field, was_top)?;
@@ -2639,7 +2639,7 @@ impl Engine {
             return Ok(3_400.0 + 3_600.0 * count(moved));
         }
         if asked != 1 {
-            return Ok(3_600.0 * count(moved) - 3_000.0);
+            return Ok(3_600.0 * count(moved) + 5_300.0);
         }
         let shape = self.shape(field)?;
         let come = if top > was { top + shape.visible().max(1) - 1 } else { top };
@@ -3140,11 +3140,19 @@ impl Engine {
     /// the lines shown and 740 a line past the first (one, two and nine
     /// lines of room, 0 to 109 characters, drawn before or not, within 4
     /// parts in a hundred: case:trapcost34); and
-    /// 8,900 more where it had no text before (Pocket Racer's three, 8,100
-    /// to 9,600, traced). With no handle, not measured apart: 15,200, what
+    /// some 8,000 more where it had no text before, a handle made for its
+    /// lines (Pocket Racer's three and two of a phone log's, traced, within
+    /// 100). With no handle, not measured apart: 15,200, what
     /// five calls of six took in earlier traces.
     pub(super) fn field_set_cost(&mut self) -> Result<f64, Stop> {
         let (offset, size) = (u32::from(self.arg16(8)?), u32::from(self.arg16(10)?));
+        // Of one line only, its text is not laid out (29 calls of eight
+        // programs, traced; one that had text, as `FldSetTextHandle`'s).
+        let field = self.field_arg()?;
+        if self.field_attr(field)? & SINGLE_LINE != 0 && self.arg32(4)? != 0 {
+            let had = self.read32(field + HANDLE)? != 0;
+            return Ok(if had { 20_950.0 } else { 15_380.0 });
+        }
         self.text_set_clocks(22_400.0, offset, size)
     }
 
@@ -3177,7 +3185,14 @@ impl Engine {
         let Ok((at, _)) = self.handle(handle, "FldSetText") else {
             return Ok(15_200.0);
         };
-        let first = if self.read32(field + HANDLE)? == 0 { 8_900.0 } else { 0.0 };
+        // Its lines' starts put in a handle made for them, its steps
+        // `MemHandleNew`'s.
+        let first = if self.read32(field + HANDLE)? == 0 {
+            let (held, chunks, small, parted) = self.handle_new_steps(4 * room.unsigned_abs());
+            6_880.0 + f64::from(64 * held + 70 * chunks + 84 * small) + if parted { 155.0 } else { 0.0 }
+        } else {
+            0.0
+        };
         let base = base + first;
         let mut text = Vec::new();
         while (text.len() as u32) < size {
@@ -3198,67 +3213,70 @@ impl Engine {
         Ok(base + 1_700.0 + 262.0 * count(chars) + 740.0 * count(further))
     }
 
-    /// What `FldDrawField` costs, in clocks: its lines of text shown and
-    /// their characters, and more underlined (a field 160 wide and 12
-    /// lines high, 0 to 10 lines of 10 and 30 characters, each within a
-    /// tick of 20 draws: case:trapcost22), and the lines it has room for
-    /// (22 fields of one line and one of two, of 9 programs of the corpus,
-    /// traced: most within 5,000).
-    /// One not usable 1,135; one empty and not drawn before, with nothing
-    /// to erase, 18,650 underlined and 11,600 not (traced, in the forms of
-    /// 11 programs).
+    /// What `FldDrawField` costs, in clocks: a line it has room for at a
+    /// time, its text measured and drawn, what is right of it erased where
+    /// the field was shown before, and a gray line under it underlined; of
+    /// one line only, its clip set and put back [read out: Palm III ROM 3.0
+    /// +$3367C, +$333E2]. Fitted to 261 in the forms of 190 programs
+    /// and to Pocket Racer's own calls, traced, and to case:trapcost22,
+    /// case:trapcost23 and case:trapcost34, most within a tick of a loop.
+    /// One not usable, 1,135.
     pub(super) fn field_draw_cost(&mut self, field: u32) -> Result<f64, Stop> {
+        const AROUND: f64 = 2_190.0;
+        const ERASED: f64 = 480.0;
+        const LINE: f64 = 2_930.0;
+        const CLIPPED: f64 = 5_800.0;
+        const LETTER: f64 = 246.0;
         let attr = self.field_attr(field)?;
         if attr & USABLE == 0 {
             return Ok(1_135.0);
         }
         let shape = self.laid_shape(field)?;
         let (top, spans) = self.drawn_lines(field, &shape)?;
+        let (underlined, single) = (attr & UNDERLINED != 0, attr & SINGLE_LINE != 0);
+        let [left, above, width, height] = shape.bounds;
+        let origin = self.window_rectangles(self.draw).map_or((0, 0), |([x, y, ..], _)| (x, y));
+        // In the window's own coordinates, as the text's point is.
+        let shown = [-origin.0, -origin.1, 159 - origin.0, 159 - origin.1];
+        let clip = if single {
+            [
+                left.max(shown[0]),
+                above.max(shown[1]),
+                (left + width - 1).min(shown[2]),
+                (above + height - 1).min(shown[3]),
+            ]
+        } else {
+            shown
+        };
         // One too short for its line shows it all the same (Tank!'s, 10
         // high of a font of 11, traced); one of no height, as a table's
         // text is laid out in before it is drawn, none.
-        let room = shape.visible().max(usize::from(shape.bounds[3] > 0));
-        let shown = spans.len().saturating_sub(top).min(room);
-        let chars: usize = spans[top..top + shown]
-            .iter()
-            .map(|&(start, end)| end - start - usize::from(end > start && shape.text[end - 1] == b'\n'))
-            .sum();
-        let further = count(room.saturating_sub(1));
-        let (base, line, char) = if self.field_attr(field)? & UNDERLINED != 0 {
-            (25_900.0 + 19_145.0 * further, 5_500.0, 5_735.0)
-        } else {
-            // Shown already, erased first: 15,000 with room for a line and
-            // 12,400 for each more (one, two and nine: case:trapcost34,
-            // twelve: case:trapcost22), more where its line is taller than
-            // it is, and so clipped: 3,500 (Tank!'s message, 149 wide, one
-            // traced), and in one narrow 6,000, but 1,010 a character less
-            // (its numbers of one to three digits, 17 wide, 30 traced,
-            // within 1,000; where between the widths it changes, not
-            // measured);
-            // not shown, nothing erased, whatever the room
-            // (Salvo's and MSS's, traced, within 8,000).
-            let short = attr & VISIBLE != 0 && shape.bounds[3] < shape.line;
-            let (clipped, less) = match (short, shape.bounds[2] < 40) {
-                (false, _) => (0.0, 0.0),
-                (true, false) => (3_500.0, 0.0),
-                (true, true) => (6_000.0, 1_010.0),
-            };
-            let first = if attr & VISIBLE == 0 { 6_000.0 } else { 15_000.0 + 12_400.0 * further + clipped };
-            // A taller font's characters more: 9,540 of a line of 19
-            // (Pong's and Taxi's scores, traced, within 1,700).
-            (first, 3_600.0, 5_660.0 - less + 480.0 * f64::from((shape.line - 11).max(0)))
-        };
-        if shown == 0 && attr & VISIBLE == 0 {
-            let plain = attr & UNDERLINED == 0;
-            return Ok(if plain { 11_600.0 + 10_945.0 * further } else { base - 7_250.0 });
+        let room = if single { 1 } else { shape.visible().max(usize::from(height > 0)) };
+        let mut clocks = AROUND + if single { CLIPPED } else { 0.0 };
+        for row in 0..room {
+            let (start, end) = spans.get(top + row).copied().unwrap_or((0, 0));
+            let text = shape.text[start..end].strip_suffix(b"\n").unwrap_or(&shape.text[start..end]);
+            let y = above + row as i32 * shape.line;
+            clocks += LINE + LETTER * count(text.len());
+            let wide = font::line_width(usize::from(shape.font), text).min(width);
+            if !text.is_empty() {
+                let shown = self.text_clocks_within(shape.font, text, (left, y), origin, clip)?;
+                // Less the call of an empty one's.
+                clocks += shown.unwrap_or(3_600.0 + 5_443.0 * count(text.len()));
+                // Its gray line as it is drawn (105 traced, within 120).
+                if underlined {
+                    clocks += 3_050.0 + 2.7 * f64::from(wide);
+                }
+            }
+            let tall = shape.line - i32::from(underlined);
+            if attr & VISIBLE != 0 && wide < width {
+                clocks += ERASED + self.rectangle_clocks([left + wide, y, width - wide, tall], 0, true)?;
+            }
+            if underlined {
+                clocks += if width > 0 { 7_050.0 + 0.5 * f64::from(width) } else { 2_450.0 };
+            }
         }
-        // A figure is drawn in 60 less than a letter (570 of Pocket Racer's
-        // numbers of two, traced, within 50).
-        let figures = spans[top..top + shown]
-            .iter()
-            .map(|&(start, end)| shape.text[start..end].iter().filter(|byte| byte.is_ascii_digit()).count())
-            .sum();
-        Ok(base + line * count(shown) + char * count(chars) - 60.0 * count(figures))
+        Ok(clocks)
     }
 
     /// Whether a point is out of the insertion point's box, where the pen
@@ -3403,6 +3421,9 @@ impl Engine {
     /// `field_dragged` has it.
     pub(super) fn field_followed(&mut self, field: u32, down: (i32, i32)) -> Answer {
         self.read_pen_requests();
+        // Lifted already, a tick waited out (Tank!'s field, a tap of 0.2 s,
+        // traced).
+        self.looked_late()?;
         if !self.drag_timed().is_empty() {
             self.selection_followed(field, down)?;
         }

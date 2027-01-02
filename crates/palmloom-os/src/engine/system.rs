@@ -868,10 +868,11 @@ impl Engine {
     /// button's own of the ROM's, and else Preferences [read out: Palm III
     /// ROM 3.0 +$6F62 to +$7076].
     fn system_switch(&mut self, choice: u8, command: u16) -> Answer {
-        // The choice read and its program looked for, through the running
-        // one's resources too, before `SysUIAppSwitch` (18 of six
-        // programs', traced, within a twentieth of a tick).
-        self.cpu.cycles += 773_900 + 360 * self.resources.len() as u64;
+        // The choice read and its program looked for among the databases,
+        // before `SysUIAppSwitch`: those a program has made, 25,200 each (50
+        // of as many programs, traced, each within 1,700; three of them
+        // with one or two made).
+        self.cpu.cycles += 786_700 + 25_200 * self.made_databases() as u64;
         let own = match choice {
             20 => b"date",
             21 => b"addr",

@@ -553,7 +553,9 @@ impl Engine {
                 3_129.0 + 359.3 * f64::from(objects)
             }
             0xA199 => 1_430.0,
-            0xA19B => 7_560.0,
+            // FrmGotoForm: the form loaded and opened, and closed first where
+            // one is active, 3,070 (290 calls, traced, each within 100).
+            0xA19B => 7_620.0 + if self.forms.active == 0 { 0.0 } else { 3_070.0 },
             0xA1C9 => 1_092.0,
             // TblMarkTableInvalid: each row marked (three of 11 rows, traced).
             0xA1E0 => 391.0 * f64::from(self.read16(self.arg32(0)? + 14)?),

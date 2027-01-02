@@ -313,7 +313,7 @@ impl Engine {
     /// `FrmDeleteForm`: 7,200 and 360 an object, and the text of its
     /// fields freed (28 calls of 13 programs, within 1,000 but for a table's
     /// or a list's).
-    fn deleted_clocks(&self, form: u32) -> Result<f64, Stop> {
+    pub(super) fn deleted_clocks(&self, form: u32) -> Result<f64, Stop> {
         let mut clocks = 7_200.0;
         for index in 0..self.object_count(form)? {
             clocks += 360.0;

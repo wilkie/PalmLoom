@@ -275,7 +275,7 @@ reason = "Within a tick of 20 draws. The clocks of a character are PalmLoom's on
 [[gap]]
 case = "trapcost34"
 kind = "gap"
-agree = "29/40"
+agree = "32/40"
 reason = "Within two ticks, but for ten lines given a field with room for nine, 184 of 500 calls for the reference's 178: the clocks are fitted by lines and characters, not a rule read out."
 
 [[gap]]
@@ -287,8 +287,8 @@ reason = "Within a tick: a hundred of GrfGetMacroName 23 ticks for the reference
 [[gap]]
 case = "trapcost37"
 kind = "gap"
-agree = "16/22"
-reason = "Within a tick of each loop: four of FrmCopyLabel's on a form drawn, 87 ticks for the reference's 88 of two hundred calls, eight lines scrolled forty times and back, and four rows of a table redrawn thirty times. The clocks are fitted by objects, lines and characters, not a rule read out."
+agree = "17/22"
+reason = "Within a tick of each loop: four of FrmCopyLabel's on a form drawn, 87 ticks for the reference's 88 of two hundred calls, and four rows of a table redrawn thirty times. The clocks are fitted by objects, lines and characters, not a rule read out."
 
 [[gap]]
 case = "macrocalls"
@@ -422,3 +422,9 @@ configuration = "iii-30-install"
 where = { function = "free", args = "launched again, heap 1" }
 kind = "gap"
 reason = "The storage heap has 28 bytes fewer free on the reference, and 380 more of them in small runs, from before the program does anything: what installing the program beside it leaves. The cause is not found; the second chunk of a long list of resources, which PalmLoom does not make, is a candidate."
+
+[[gap]]
+case = "corpus/tanktaps"
+where = { function = "drawn", args = "p6" }
+kind = "gap"
+reason = "One digit of the seconds the game has run. Its wait of one tick called at 1159.9555 ends at the next edge on the reference, its interrupt falling between the wait's reading the tick and its sleeping (traced: no sleep follows its SysEvGroupWait); PalmLoom's, by the edge 1,186 other waits keep to, a tick later."

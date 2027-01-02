@@ -151,6 +151,8 @@ impl GraffitiInput {
 pub(super) struct Small {
     /// `EvtWakeup` called, and no wait ended by the pen or a key since.
     woken: bool,
+    /// Whether the pen down has ended a wait and is not said yet.
+    unsaid: bool,
     /// Whether `HwrBatteryLevel` has read the battery.
     pub(super) level_reads: Vec<u32>,
     /// The battery's thresholds and what goes with them.
@@ -347,6 +349,8 @@ pub(super) const WAKE_BY: u32 = 0x1D2;
 /// second tick from the first tick after the host puts it down: this long
 /// after that at the least, in thousandths of a tick (`Engine::pen_seen`).
 const SEEN: u64 = 8_000;
+/// The ticks before the pen is said to be down that the digitizer is read.
+const SETTLING: u32 = 6;
 /// How long before a sample of the pen is said the digitizer found it.
 const FOUND: u64 = 3_700;
 
@@ -1401,9 +1405,9 @@ impl Engine {
                 continue;
             }
             match i64::from(up) - i64::from(now) {
-                3 | 4 => return if woken { 6_090 } else { 7_900 },
-                1 | 2 => return if woken { 5_210 } else { 7_100 },
-                -1 | 0 => return if woken { 0 } else { 9_000 },
+                3 | 4 => return if woken { 6_090 } else { 8_700 },
+                1 | 2 => return if woken { 5_210 } else { 7_760 },
+                -1 | 0 => return if woken { 0 } else { 8_800 },
                 _ => {}
             }
         }
@@ -1424,7 +1428,6 @@ impl Engine {
     /// The last three before it is said to be lifted find it up, and take
     /// next to nothing (BM's taps: traced).
     pub(super) fn digitizer_read(&self) -> bool {
-        const SETTLING: u32 = 6;
         const LIFTING: u32 = 4;
         let now = self.events.ticks;
         let read = |down: u32| now.wrapping_sub(down).is_multiple_of(MOVE_TICKS);
@@ -1438,6 +1441,24 @@ impl Engine {
                 };
                 now + SETTLING >= at && now + LIFTING < at + held && read(at)
             })
+    }
+
+    /// The clocks a read of the digitizer takes of a tick, the program
+    /// running: the three before the pen is said to be down, which only
+    /// gather its points, fewer, the one that says it more (Tank!, Time
+    /// Alarm, `DianaK`, traced, within 300).
+    pub(super) fn read_clocks(&self) -> u64 {
+        const HELD: u64 = 51_380;
+        let now = self.events.ticks;
+        let taken = self.events.presses.last().map(|&(down, _, _)| down);
+        let since = self.pen_waiting().map(|(down, _)| down).chain(taken).map(|down| i64::from(now) - i64::from(down));
+        match since.filter(|since| *since >= -i64::from(SETTLING)).min() {
+            Some(-6) => HELD - 1_364,
+            Some(-4) => HELD - 1_304,
+            Some(-2) => HELD - 1_044,
+            Some(0) => HELD + 1_291,
+            _ => HELD,
+        }
     }
 
     /// How many ticks from now the pen is held.
@@ -1730,6 +1751,7 @@ impl Engine {
         if self.key_given(at)? {
             return Ok(());
         }
+        self.lifted_unsaid();
         let down = self.pen_found_again(timeout);
         if down && !self.events.said_down && !self.events.entered_for_pen {
             let (x, y) = self.pen_put_down();
@@ -1767,8 +1789,7 @@ impl Engine {
         }
         if timeout > 0 && self.wait_timed(timeout as u32)? {
             if self.woken_first() {
-                let point = self.pen_here()?;
-                return self.write_pen_event(at, 0, point);
+                return self.woken_by_nil(at);
             }
             // A key queued in the wait, before the window events of what an
             // alarm showed in it [read out: +$169CC; measured:
@@ -1814,8 +1835,7 @@ impl Engine {
             self.pictures_taken(coming)?;
             self.tap_now();
             if self.woken_first() {
-                let point = self.pen_here()?;
-                return self.write_pen_event(at, 0, point);
+                return self.woken_by_nil(at);
             }
             return self.event_got(at, asked);
         }
@@ -3024,6 +3044,31 @@ impl Engine {
                 self.enqueue_let_go(key, at);
             }
             _ => {}
+        }
+    }
+
+    /// The `nilEvent` of `woken_first`: nothing taken from the pen's queue,
+    /// 2,965 clocks less where it is the pen's (Tank!, traced).
+    fn woken_by_nil(&mut self, at: u32) -> Answer {
+        if self.pen_down_now() && !self.events.said_down {
+            self.events.small.unsaid = true;
+            self.cycles_counted += 2_965;
+        }
+        let point = self.pen_here()?;
+        self.write_pen_event(at, 0, point)
+    }
+
+    /// The pen that ended a wait given a `nilEvent`, or a window's event
+    /// before its own, lifted since: both are still in its queue (Tank!, a
+    /// tap of 0.2 s over before its next call, traced).
+    fn lifted_unsaid(&mut self) {
+        let unsaid = std::mem::take(&mut self.events.small.unsaid) || self.events.entered_for_pen;
+        if unsaid
+            && !self.events.said_down
+            && self.events.drag.is_none()
+            && let Some((_, _, until)) = self.events.touch
+        {
+            self.already_lifted(until);
         }
     }
 

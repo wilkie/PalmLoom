@@ -3365,6 +3365,8 @@ setting one, what its mark or its inverting does; and choosing one of a group,
 the objects looked through for the one that was on. A round corner of four
 pixels costs 20,300, not the 15,800 taken from those beside it.
 
+**What a form takes to draw, object by object (2027-01-01).** Every object of 300 forms drawn by some 190 programs was paired with the same one on the device, by the call each kind of object begins with. Titles, labels, controls and bitmaps are now charged by their letters as well as their frames, most within a few hundred clocks; a field is drawn a line at a time as the ROM draws it: measured, its rest erased where it was shown, drawn within its clip, underlined. `FldSetText` of a field of one line lays nothing out (18,000 clocks less), and of one with no text before makes a handle for its lines, by `MemHandleNew`'s own steps. `FrmGotoForm` queues a third event where a form is open. A tap that is over before the program next asks, after a wait the pen ended with a `nilEvent`, was lost: it is given now (Tank!, whose shells are aimed by taps). The digitizer's reads before the pen is said to be down take their own time; a field tapped with the pen lifted already waits a tick; forms closed, and a form left with its menu made, and the keys to the Launcher and the Calculator take what they were traced to. Of the 270 programs swept, 13 part: `bm` agrees now, and MazeRace's second maze, drawn by the tick it is asked at, does not.
+
 ## Risks
 
 

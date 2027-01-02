@@ -367,6 +367,18 @@ impl Engine {
     /// `WinDrawChars`' clocks of text in a font, whole on the display, at a
     /// point of a window; none without a ROM's fonts.
     pub(super) fn whole_text_clocks(&mut self, font: u8, text: &[u8], at: (i32, i32), origin: (i32, i32)) -> Result<Option<f64>, Stop> {
+        self.text_clocks_within(font, text, at, origin, [0, 0, 159, 159])
+    }
+
+    /// The same of what a clip, in the window's coordinates, shows of it.
+    pub(super) fn text_clocks_within(
+        &mut self,
+        font: u8,
+        text: &[u8],
+        at: (i32, i32),
+        origin: (i32, i32),
+        clip: [i32; 4],
+    ) -> Result<Option<f64>, Stop> {
         let current = std::mem::replace(&mut self.font, font);
         let glyphs = self.font_glyphs().map(|glyphs| glyphs.map(|glyphs| text.iter().map(|&c| Char::of(&glyphs, c)).collect::<Vec<_>>()));
         let line = self.line_height();
@@ -374,7 +386,7 @@ impl Engine {
         let Some(chars) = glyphs? else { return Ok(None) };
         let header = self.header_of(font)?;
         let font = Font { line: line?, tall: i32::from(header[7]), row_bytes: i32::from(header[12]) * 2 };
-        let place = Place { clip: [0, 0, 159, 159], origin, row_bytes: 20, mode: PAINT };
+        let place = Place { clip, origin, row_bytes: 20, mode: PAINT };
         Ok(Some(f64::from(clocks(&chars, at, &font, &place) - INSTRUCTION)))
     }
 

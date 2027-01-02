@@ -245,6 +245,11 @@ impl Engine {
         self.free(bar, "a menu disposed of")
     }
 
+    /// Whether the active form's menu has been made.
+    pub(super) fn menu_made(&self) -> bool {
+        self.menus.bar != 0
+    }
+
     /// Whether the active menu is showing.
     pub(super) fn menu_showing(&self) -> Result<bool, Stop> {
         let bar = self.menus.bar;

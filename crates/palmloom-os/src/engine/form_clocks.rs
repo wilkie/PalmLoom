@@ -22,6 +22,11 @@ const FULL_SCREEN_FRAME: f64 = 16_500.0;
 /// A table.
 const TABLE: u8 = 3;
 
+/// A count as clocks are reckoned.
+fn count(of: usize) -> f64 {
+    f64::from(u32::try_from(of).unwrap_or(u32::MAX))
+}
+
 impl Engine {
     /// A form drawn, or a control: `FrmDrawForm`, `CtlDrawControl`,
     /// `CtlShowControl`, `CtlSetLabel`, `FrmHideObject`, `FrmShowObject`.
@@ -82,7 +87,7 @@ impl Engine {
                 let (wide, _) = Self::measured(self.byte(at + 8)?, &text)?;
                 14_500.0 + 107.0 * f64::from(wide)
             }
-            FIELD => 6_000.0,
+            FIELD => 2_500.0 + self.rectangle_clocks(self.rect_at(at + 2)?, 0, true)?,
             _ => 53_000.0,
         })
     }
@@ -193,13 +198,14 @@ impl Engine {
     }
 
     /// `FrmDrawForm`, past saving the screen behind it (`save_clocks`):
-    /// 3,880 for a form with nothing in it, and 10,400 more to save;
+    /// 4,890 for a form with nothing in it (166 traced, before its first
+    /// object and after its last), and 10,400 more to save;
     /// erased, where it saves and is not shown, as `WinEraseRectangle` of
     /// what the screen shows of it; its frame; and its objects.
     pub(super) fn form_clocks(&mut self, form: u32) -> Result<f64, Stop> {
         let attr = self.read16(form + ATTR)?;
         let (bounds, framed) = self.window_rectangles(form)?;
-        let mut clocks = 3_880.0;
+        let mut clocks = 4_890.0;
         if attr & SAVE_BEHIND != 0 && attr & VISIBLE == 0 {
             let [_, _, width, height] = Self::on_screen(framed);
             clocks += 5_436.0 + f64::from(height) * (175.65 + 1.0638 * f64::from(width));
@@ -247,18 +253,23 @@ impl Engine {
         let ([left, top, width, _], _) = self.window_rectangles(form)?;
         let origin = (left, top);
         Ok(match kind {
-            // A title: 30,700 (case:trapcost5; 26,000 to 30,000 traced), and a
-            // modal form's 16,000, and its help 40,000.
+            // A title: the bar about it, and a modal form's, and its help
+            // 40,000; its letters' widths taken, and a letter inverted a
+            // little less than drawn (237 of them, traced, most within 600).
             TITLE => {
                 let text = self.string(self.read32(at + 8)?)?;
                 if self.read16(form + WINDOW_FLAGS)? & MODAL == 0 {
-                    return Ok(30_700.0 + self.text_shown(TITLE_FONT, &text, (3, 2), origin)?);
+                    let (wide, _) = Self::measured(TITLE_FONT, &text)?;
+                    let letters = 153.3 * count(text.len()) - 59.5 * f64::from(wide);
+                    return Ok(30_410.0 + letters + self.text_shown(TITLE_FONT, &text, (3, 2), origin)?);
                 }
                 let (wide, _) = Self::measured(TITLE_FONT, &text)?;
                 let help = if self.read16(form + HELP)? == 0 { 0.0 } else { 40_000.0 };
-                16_000.0 + help + self.text_shown(TITLE_FONT, &text, ((width - wide + 1) / 2, 0), origin)?
+                let letters = 321.4 * count(text.len()) - 106.4 * f64::from(wide);
+                17_580.0 + help + letters + self.text_shown(TITLE_FONT, &text, ((width - wide + 1) / 2, 0), origin)?
             }
-            // A label: 370, and 2,000 a line of it.
+            // A label: 265, 2,000 a line of it, and 59.5 a letter, its length
+            // taken and its width (516 traced, most within 70).
             LABEL => {
                 if self.read16(at + 6)? & USABLE == 0 {
                     return Ok(0.0);
@@ -266,13 +277,14 @@ impl Engine {
                 let place = (i32::from(self.read16(at + 2)? as i16), i32::from(self.read16(at + 4)? as i16));
                 let font = self.byte(at + 8)?;
                 let text = self.string(self.read32(at + 10)?)?;
-                let mut clocks = 370.0;
+                let mut clocks = 265.0 + 59.5 * count(text.len());
                 for line in text.split(|&c| c == b'\r' || c == b'\n') {
                     clocks += 2_000.0 + self.text_shown(font, line, place, origin)?;
                 }
                 clocks
             }
-            FIELD => self.field_draw_cost(at)?,
+            // The form's own round of its objects, 450.
+            FIELD => 450.0 + self.field_draw_cost(at)?,
             CONTROL => self.control_clocks(form, at, None, false)?,
             // A list shown: 25,000, of one with no items; what its items
             // cost, not measured.
@@ -330,20 +342,20 @@ impl Engine {
         for (word, bytes) in head.iter_mut().zip(bitmap.chunks_exact(2)) {
             *word = u16::from_be_bytes([bytes[0], bytes[1]]);
         }
-        Ok(9_553.0 + self.found_cost(0xA05F, *b"Tbmp", id) + self.bitmap_clocks(&head, place, true)?)
+        Ok(10_460.0 + self.found_cost(0xA05F, *b"Tbmp", id) + self.bitmap_clocks(&head, place, true)?)
     }
 
-    /// A control drawn: its text and, a button with no frame, 10,900; with
-    /// a round one, 71,300; with a bold one, 140,000; a rectangle's, taken
-    /// as a push button's; a push button 30,500, and on, 46,300; a
-    /// checkbox 24,000; a popup trigger 30,200, and a selector trigger
-    /// taken as one, not measured. One not usable, unless `shown`, 1,160.
+    /// A control drawn: its text and, by its style and its frame, what is
+    /// about it, the frame's sides by the button's height, and its letters'
+    /// widths taken (825 of the forms of some 190 programs, traced: most
+    /// within 300). A bold frame's are three, and a rectangle's taken as a
+    /// push button's. One not usable, unless `shown`, 1,160.
     fn control_clocks(&mut self, form: u32, at: u32, label: Option<u32>, shown: bool) -> Result<f64, Stop> {
         let attr = self.control_attr(at)?;
         if attr & USABLE == 0 && !shown {
             return Ok(NOT_USABLE);
         }
-        let [left, top, width, _] = self.rect_at(at + 2)?;
+        let [left, top, width, height] = self.rect_at(at + 2)?;
         let font = self.byte(at + 17)?;
         let label = match label {
             Some(label) => label,
@@ -353,14 +365,19 @@ impl Engine {
         let (wide, _) = Self::measured(font, &text)?;
         let origin = if form == 0 { (0, 0) } else { self.window_rectangles(form).map(|([x, y, _, _], _)| (x, y))? };
         let words = self.text_shown(font, &text, (left + (width - wide + 1) / 2, top + 1), origin)?;
+        let letters = count(text.len());
         let around = match (self.byte(at + CONTROL_STYLE)?, attr >> 8 & 7) {
-            (BUTTON | REPEATING_BUTTON, 0) => 10_900.0,
-            (BUTTON | REPEATING_BUTTON, 1) => 71_300.0,
-            (BUTTON | REPEATING_BUTTON, 2) => 140_000.0,
-            (PUSH_BUTTON, _) if attr & ON != 0 => 46_300.0,
-            (BUTTON | REPEATING_BUTTON | PUSH_BUTTON, _) => 30_500.0,
-            (CHECKBOX, _) => 24_000.0,
-            _ => 30_200.0,
+            (BUTTON | REPEATING_BUTTON, 0) => 11_055.0 + 314.0 * letters,
+            (BUTTON | REPEATING_BUTTON, 1) => {
+                68_956.0 + 153.6 * letters + 18.2 * f64::from(wide) + 126.2 * f64::from(height)
+            }
+            (BUTTON | REPEATING_BUTTON, 2) => 135_500.0,
+            (PUSH_BUTTON, _) if attr & ON != 0 => 42_980.0 + 201.6 * letters + 86.5 * f64::from(width),
+            (BUTTON | REPEATING_BUTTON | PUSH_BUTTON, _) => 29_790.0 + 241.3 * letters,
+            (CHECKBOX, _) if attr & ON != 0 => 21_500.0 + 150.0 * letters,
+            (CHECKBOX, _) => 22_300.0 + 90.0 * letters,
+            (SELECTOR_TRIGGER, _) => 44_550.0,
+            _ => 31_000.0,
         };
         Ok(around + words)
     }

@@ -930,10 +930,16 @@ impl Engine {
     /// it saved them, else its frame's rectangle erased; and it not
     /// visible.
     pub(super) fn frm_erase_form(&mut self) -> Answer {
+        let form = self.form_arg()?;
+        self.spend_erased(form)?;
+        self.erase_form(form)
+    }
+
+    /// The clocks of a form erased where it has nothing saved behind it.
+    fn spend_erased(&mut self, form: u32) -> Answer {
         /// Its steps but the erasing, of the active form (case:corpus/renjukeys2,
         /// traced: 66,155 of a whole screen, 302 of them the call's).
         const AROUND: f64 = 5_380.0;
-        let form = self.form_arg()?;
         let shown = self.read16(form + ATTR)? & VISIBLE != 0;
         if shown && self.read32(form + BITS_BEHIND)? == 0 {
             let (_, framed) = self.window_rectangles(form)?;
@@ -941,7 +947,18 @@ impl Engine {
             let erased = super::frame_clocks::erase_clocks(f64::from(width), f64::from(height));
             self.cpu.cycles += (AROUND + erased) as u64;
         }
-        self.erase_form(form)
+        Ok(())
+    }
+
+    /// An open form closed by `FrmCloseAllForms`: erased and deleted, as
+    /// the calls for each cost, and 2,500 clocks around them (Piloworm's
+    /// two, traced).
+    fn close_form(&mut self, form: u32) -> Answer {
+        self.erase_status()?;
+        self.spend_erased(form)?;
+        self.cpu.cycles += 2_500 + self.deleted_clocks(form)? as u64;
+        self.erase_form(form)?;
+        self.delete_form(form)
     }
 
     /// A form not drawn, or erased already, is left as it is: the Date
@@ -1066,6 +1083,11 @@ impl Engine {
             return Ok(());
         }
         let form = self.form_arg()?;
+        // The menu of the form before disposed of: 6,700 clocks (55 calls,
+        // traced, the most within 700).
+        if self.menu_made() && self.forms.active != 0 && form != self.forms.active {
+            self.cpu.cycles += 6_700;
+        }
         self.make_form_active(form, true)?;
         Ok(())
     }
@@ -1410,6 +1432,8 @@ impl Engine {
     /// `void FrmCloseAllForms(void)`: each erased and deleted, no event
     /// queued [measured: case:forms#again].
     pub(super) fn frm_close_all_forms(&mut self) -> Answer {
+        // With none open, too (`PhoneLog`, Piloworm: traced).
+        self.cpu.cycles += 2_400;
         let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
         let forms = self.forms.open.iter().map(|&(form, _)| form).collect();
         self.close_next_form(resume, sp, forms)
@@ -1436,9 +1460,7 @@ impl Engine {
         };
         let handler = self.read32(form + HANDLER)?;
         if handler == 0 {
-            self.erase_status()?;
-            self.erase_form(form)?;
-            self.delete_form(form)?;
+            self.close_form(form)?;
             return self.close_next_form(resume, sp, forms);
         }
         let event = sp - EVENT_SIZE;
@@ -1460,9 +1482,7 @@ impl Engine {
     /// A form's handler has had its `frmCloseEvent`.
     fn closing_called_back(&mut self, (resume, sp): (u32, u32), form: u32, forms: Vec<u32>, handled: bool) -> Answer {
         if !handled && self.forms.open.iter().any(|&(at, _)| at == form) {
-            self.erase_status()?;
-            self.erase_form(form)?;
-            self.delete_form(form)?;
+            self.close_form(form)?;
         }
         self.close_next_form(resume, sp, forms)
     }
@@ -1690,6 +1710,9 @@ impl Engine {
                 // `FrmSetFocus`, `FrmEraseForm`, `FrmDeleteForm`].
                 self.leave_focus(form, NO_ID)?;
                 self.write16(form + FOCUS, NO_ID)?;
+                // Its focus, its erasing and its deleting, as each costs
+                // (`BM`'s and Pairs', traced).
+                self.cpu.cycles += 5_500 + self.deleted_clocks(form)? as u64;
                 self.erase_form(form)?;
                 self.delete_form(form)?;
                 Ok(true)

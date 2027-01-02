@@ -726,7 +726,6 @@ impl Engine {
     /// fifth: traced).
     fn spent(&mut self) {
         const KEYS_READ: u64 = 7_000;
-        const HELD: u64 = 51_380;
         self.interrupted();
         while self.cpu.cycles - self.cycles_counted >= CYCLES_PER_TICK {
             self.cycles_counted += CYCLES_PER_TICK;
@@ -737,7 +736,7 @@ impl Engine {
                 self.cycles_counted -= KEYS_READ;
             }
             if self.digitizer_read() {
-                self.cycles_counted -= HELD;
+                self.cycles_counted -= self.read_clocks();
             } else {
                 self.cycles_counted -= self.pen_noticed(false);
             }
