@@ -531,6 +531,21 @@ impl Engine {
             return Ok(());
         }
         let form = self.form_arg()?;
+        self.draw_form_timed(form)
+    }
+
+    /// A form the system draws itself, for a `frmUpdateEvent` no program
+    /// handles or a dialog of its own, in the time `FrmDrawForm` takes
+    /// (case:expensewho, traced).
+    fn draw_form_charged(&mut self, form: u32) -> Answer {
+        let clocks = self.form_clocks(form)? - self.clocks_after_called(form)?;
+        self.cpu.cycles += clocks as u64;
+        self.draw_form_timed(form)
+    }
+
+    /// A form drawn, all but what follows its last call of the program
+    /// charged already.
+    fn draw_form_timed(&mut self, form: u32) -> Answer {
         let after = self.clocks_after_focus(form)?;
         let called = self.clocks_after_called(form)?;
         self.draw_form_spending(form, called as u64)?;
@@ -1754,7 +1769,7 @@ impl Engine {
             }
             // Drawn again [read out: Palm III ROM 3.0 +$407FC].
             FRM_UPDATE => {
-                self.draw_form(form)?;
+                self.draw_form_charged(form)?;
                 Ok(true)
             }
             PEN_DOWN_EVENT => self.pen_down_on(form, event),
@@ -3248,7 +3263,7 @@ impl Engine {
         };
         self.dispose_menu()?;
         self.set_active_form(form)?;
-        self.draw_form(form)?;
+        self.draw_form_charged(form)?;
         let names = self.category_names(reference)?;
         let sorted = Self::sorted_editable(&names, uneditable);
         let texts: Vec<Vec<u8>> = sorted.iter().map(|(name, _)| name.clone()).collect();

@@ -457,7 +457,8 @@ impl Engine {
             // measured: case:tableelsewhere#over black].
             if invalid_only {
                 steps.push_back(Step::Erase([left, y, width, tall]));
-                self.cpu.cycles += self.erased_clocks(width, tall) as u64;
+                // As that row is come to (case:addrlookup, traced).
+                steps.push_back(Step::Spent(self.erased_clocks(width, tall) as u64));
             }
             for &(column, x, wide) in &columns {
                 // A number leaves the font bold, and every other item as it
@@ -711,6 +712,10 @@ impl Engine {
             at
         };
         let fixed = self.row_flag(table, row, ROW_STATIC)?;
+        // The field cleared and made ready (case:corpus/dateround, traced).
+        if !editable {
+            self.cpu.cycles += 4_950;
+        }
         self.ready_table_field(field, fixed, editable)?;
         if editable {
             self.release_field_text(field)?;
@@ -802,8 +807,9 @@ impl Engine {
             (text, length)
         };
         // Besides its drawing, the field given the text and let go of it
-        // (the Address Book's edit view, its rows traced).
-        self.cpu.cycles += 46_000;
+        // (the Address Book's edit view, its rows traced); of no text, as
+        // the Date Book's empty hours, little (35 traced).
+        self.cpu.cycles += if own == 0 && handle == 0 { 10_000 } else { 52_500 };
         self.draw_table_text(field, text, length)?;
         // The stack left clear of it.
         self.write(slots - FIELD_SIZE, &[0; FIELD_SIZE as usize])?;
@@ -838,14 +844,16 @@ impl Engine {
         // rows' labels and popups, traced).
         let chars = match self.byte(item)? {
             LABEL_ITEM => self.string(self.read32(item + ITEM_PTR)?)?.len() + 1,
-            POPUP_ITEM => 8,
             DATE_ITEM => 4,
             NUMERIC_ITEM => (value as u16).to_string().len(),
             _ => 1,
         };
         // A number made into its digits first (case:trapcost37).
         let made = if self.byte(item)? == NUMERIC_ITEM { 2_000 } else { 0 };
-        self.cpu.cycles += 10_000 + made + 5_700 * chars as u64;
+        // A popup's is its trigger's, below.
+        if self.byte(item)? != POPUP_ITEM {
+            self.cpu.cycles += 10_000 + made + 5_700 * chars as u64;
+        }
         match self.byte(item)? {
             CHECKBOX_ITEM => {
                 // A control as wide as its column, kept within it [read out:
@@ -908,6 +916,9 @@ impl Engine {
                 // Usable and enabled, and the style.
                 self.write(control + 14, &[0xC0, 0, super::forms::POPUP_TRIGGER])?;
                 self.set_label(control, label)?;
+                // Its name made to fit, and the colon, besides the trigger.
+                let clocks = 13_000.0 + self.control_clocks(self.forms.active, control, None, false)?;
+                self.cpu.cycles += clocks as u64;
                 self.draw_control(control)?;
                 let (colon, _) = Self::measured(STANDARD, b":")?;
                 self.draw_text(STANDARD, b":", (x + wide - colon, y), Ink::Paint)

@@ -43,10 +43,12 @@ impl Engine {
             0xA108 | 0xA114 => {
                 let attr = self.control_attr(at)?;
                 let label = self.arg32(4)?;
-                // Not shown, a category's name is made to fit all the same
-                // (eleven names of eight programs, traced).
+                // Not shown, its width is taken all the same, and a
+                // category's name made to fit before (eleven names of eight
+                // programs, and 22 labels of eleven, traced).
                 if attr & USABLE == 0 || attr & DRAWN == 0 {
-                    return Ok(if selector == 0xA108 { 5_633.0 + 420.0 * count(self.string(label)?.len()) } else { 800.0 });
+                    let chars = if label == 0 { 0.0 } else { count(self.string(label)?.len()) };
+                    return Ok(if selector == 0xA108 { 5_633.0 + 420.0 * chars } else { 2_250.0 + 210.0 * chars });
                 }
                 // What was there erased, 17,600; a category's name made to
                 // fit, 6,970 (57 of 18 programs', traced).
@@ -433,7 +435,7 @@ impl Engine {
     /// widths taken (825 of the forms of some 190 programs, traced: most
     /// within 300). A bold frame's are three, and a rectangle's taken as a
     /// push button's. One not usable, unless `shown`, 1,160.
-    fn control_clocks(&mut self, form: u32, at: u32, label: Option<u32>, shown: bool) -> Result<f64, Stop> {
+    pub(super) fn control_clocks(&mut self, form: u32, at: u32, label: Option<u32>, shown: bool) -> Result<f64, Stop> {
         let attr = self.control_attr(at)?;
         if attr & USABLE == 0 && !shown {
             return Ok(NOT_USABLE);

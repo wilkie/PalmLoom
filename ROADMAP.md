@@ -3478,6 +3478,13 @@ routines. `FrmShowObject` in a form not drawn draws nothing and costs 1,800,
 `ExgRegisterData` is 105,000 less for the ROM's own, and a category's label is
 made to fit though it is not shown.
 
+A form the system draws itself now takes the time `FrmDrawForm` does: for a
+`frmUpdateEvent` no program handles, and for the Edit Categories dialog. In
+tables, an invalid row's erasing is spent as that row is come to rather than
+all at the start, an item without text costs 10,000 where it cost as one with
+text, a popup item costs what its trigger does, and a field made ready 4,950.
+A label set on a control not shown has its width taken all the same.
+
 ## Risks
 
 
