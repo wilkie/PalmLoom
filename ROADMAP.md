@@ -3400,6 +3400,16 @@ saved behind a dialog and a rectangle erased have twice the words a row. The
 forms are now 1,400 to 24,500 too quick, and Lode Runner's under 12,000.
 Rectangles inverted in two bits a pixel have not been looked at.
 
+A form closed through its `frmCloseEvent`, as `FrmGotoForm` has it closed, was
+charged for its deleting and never for its erasing, 62,000 to 70,000 clocks of a
+whole screen. `corpus/plumbkeys` then parted, its tiles a tick late: it had
+agreed because calls that cost too much made up for it. Those were a frame about
+the whole window, charged for the sides that do not show, and the erasing of a
+single column. `AlmSetAlarm` taking away an alarm the program has not is 21,160
+and not 50,200; `DmSet` goes by its length (20,000 more for Tipu's 2,944 bytes).
+A hard button a play presses is held for as many frames as the host holds it.
+Most closings of a whole screen are now within 5,000, a few 13,000 out.
+
 ## Risks
 
 

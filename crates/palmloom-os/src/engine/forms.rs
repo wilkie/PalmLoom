@@ -957,6 +957,16 @@ impl Engine {
         Ok(())
     }
 
+    /// A form closed by its `frmCloseEvent`, its focus let go: its focus,
+    /// its erasing and its deleting, as each costs (`BM`'s, Pairs', Tipu's
+    /// and the Date Book's, traced).
+    pub(super) fn close_told(&mut self, form: u32) -> Answer {
+        self.spend_erased(form)?;
+        self.cpu.cycles += 5_500 + self.deleted_clocks(form)? as u64;
+        self.erase_form(form)?;
+        self.delete_form(form)
+    }
+
     /// An open form closed by `FrmCloseAllForms`: erased and deleted, as
     /// the calls for each cost, and 2,500 clocks around them (Piloworm's
     /// two, traced).
@@ -1717,11 +1727,7 @@ impl Engine {
                 // `FrmSetFocus`, `FrmEraseForm`, `FrmDeleteForm`].
                 self.leave_focus(form, NO_ID)?;
                 self.write16(form + FOCUS, NO_ID)?;
-                // Its focus, its erasing and its deleting, as each costs
-                // (`BM`'s and Pairs', traced).
-                self.cpu.cycles += 5_500 + self.deleted_clocks(form)? as u64;
-                self.erase_form(form)?;
-                self.delete_form(form)?;
+                self.close_told(form)?;
                 Ok(true)
             }
             // Drawn again [read out: Palm III ROM 3.0 +$407FC].

@@ -88,6 +88,11 @@ impl Engine {
             // 101, 15 traced).
             let (columns, rows, words, _) = self.line_shown((left, top), (left + across - 1, top + down - 1))?;
             let whole = columns * self.drawn_in()?.depth() == words * 16;
+            if erase && columns == 1 && rows > 1 {
+                // A column, as drawn, and its pattern (Plumb's twelve, six
+                // rows and seven off the screen, traced, within 60).
+                return Ok(off + 4_640.0 + 55.0 * f64::from(rows));
+            }
             if erase {
                 return Ok(off + erase_shown_clocks(words, rows, whole));
             }
@@ -128,6 +133,24 @@ impl Engine {
         Ok(if changed { 1_698_700.0 } else { 21_550.0 })
     }
 
+    /// What a simple frame costs less for its sides that do not show, each
+    /// a rectangle of its own that is not drawn: 4,640 one above or below,
+    /// 1,700 and 50.5 a row one beside (Plumb's two, about its board and
+    /// the display, and the sides of 280 frames traced).
+    fn sides_hidden(&self, rectangle: u32) -> Result<f64, Stop> {
+        let (left, top, width, height) = self.plain_rectangle(rectangle)?;
+        let (right, bottom) = (left + width, top + height);
+        let hidden = |from, to| self.line_shown(from, to).map(|(columns, rows, _, _)| columns == 0 || rows == 0);
+        let mut less = 0.0;
+        for y in [top - 1, bottom] {
+            less += if hidden((left - 1, y), (right, y))? { 4_640.0 } else { 0.0 };
+        }
+        for x in [left - 1, right] {
+            less += if hidden((x, top), (x, bottom - 1))? { 1_700.0 + 50.5 * f64::from(height) } else { 0.0 };
+        }
+        Ok(less)
+    }
+
     /// `WinDrawRectangleFrame` and `WinDrawGrayRectangleFrame`: a part by
     /// the frame, a part a row and, for those with corners, 10 a column.
     /// A frame but those measured is taken for a round one of its kind.
@@ -139,7 +162,10 @@ impl Engine {
             // Solitaire's, 19 by 28.
             (true, _) => 77_850.0 + 809.0 * height,
             // Off the screen, 311 less (Maze Race's, 184 traced).
-            (false, 0 | 1) => 17_700.0 + 96.0 * height - if self.drawing_offscreen()? { 311.0 } else { 0.0 },
+            (false, 0 | 1) => {
+                let off = if self.drawing_offscreen()? { 311.0 } else { 0.0 };
+                17_700.0 + 96.0 * height - off - self.sides_hidden(self.arg32(2)?)?
+            }
             (false, 0x0702) => 119_500.0 + 220.0 * height + 10.0 * width,
             (false, 0x0205) => popup_frame_clocks(width, height),
             (false, 0x0302) => 78_000.0 + 206.0 * height + 10.0 * width,

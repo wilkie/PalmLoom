@@ -58,6 +58,11 @@ impl Engine {
         Ok(())
     }
 
+    /// Whether `AlmSetAlarm` takes away an alarm the database has not.
+    pub(in super::super) fn no_alarm_taken_away(&self) -> Result<bool, Stop> {
+        Ok(self.arg32(10)? == 0 && !self.alarms.set.contains_key(&(self.arg32(2)?, self.arg16(0)?)))
+    }
+
     /// `UInt32 AlmGetAlarm(UInt16 cardNo, LocalID dbID, UInt32 *refP)`:
     /// the database's alarm's seconds, its reference given; with none,
     /// nought, the reference left as it was [measured: case:alarm].

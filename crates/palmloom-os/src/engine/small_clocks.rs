@@ -111,7 +111,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA1B4, 338.0), // LstGetSelectionText
     (0xA1B6, 2_290.0), // LstSetHeight
     (0xA1B7, 1_470.0), // LstSetSelection
-    (0xA1B8, 2_400.0), // LstSetListChoices
+    (0xA1B8, 2_690.0), // LstSetListChoices
     (0xA1B9, 1_970.0), // LstMakeItemVisible
     (0xA1BA, 220.0), // LstGetNumberOfItems
     (0xA1C1, 390.0), // MenuEraseStatus
@@ -232,7 +232,7 @@ impl Engine {
             0xA1C8 => self.point_clocks()?,
             // WinEraseRectangleFrame: WinDrawRectangleFrame, and more for
             // the corners of a round one.
-            0xA21D => self.frame_cost(false)? + if self.arg16(0)? >> 8 == 0 { 1_000.0 } else { 7_250.0 },
+            0xA21D => self.frame_cost(false)? + if self.arg16(0)? >> 8 == 0 { 1_460.0 } else { 7_250.0 },
             // DateToDays: the months before the date's added one by one.
             0xA263 => 1_000.0 + 395.0 * f64::from((self.arg16(0)? >> 5 & 15).saturating_sub(1)),
             // GrfSetState: with the upper shift, 126,000 to 190,000; what

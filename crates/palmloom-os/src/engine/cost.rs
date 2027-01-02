@@ -603,7 +603,9 @@ impl Engine {
                 Some(search) => 6_580.0 + search,
                 None => 16_300.0 + 128.0 * self.own_held(),
             },
-            0xA07E => 7_800.0,
+            // DmSet: 4,950 and its `MemSet`'s (2 to 2,944 bytes, traced, within
+            // some 110).
+            0xA07E => 4_950.0 + set_clocks(self.arg32(0)?.wrapping_add(self.arg32(4)?), self.arg32(8)?),
             0xA079 => 818.0,
             0xA0FC => 5_602.0,
             // FntGetFont (4,000 in 6 ticks, the loop but 1: case:trapcost32).
@@ -664,7 +666,10 @@ impl Engine {
             0xA215 => 355.0 + self.line_cost()?,
             0xA27C => self.feature_set_cost()?,
             // AlmSetAlarm: 57,100 and 63,700, by the interrupts' turn (traced,
-            // case:alarmpen and case:alarmheld).
+            // case:alarmpen and case:alarmheld); one taken away where the
+            // program has none, 21,160 (Tipu's and To Do PLUS's sixteen,
+            // traced, within 4).
+            0xA238 if self.no_alarm_taken_away()? => 21_160.0,
             0xA238 => 50_200.0,
             // EvtFlushPenQueue (traced, case:pollpen).
             0xA125 => 1_010.0,

@@ -97,6 +97,15 @@ fn into_tick(frame: u64) -> u64 {
     (((frame_end(frame) - FIRST_TICK) / TICK).fract() * CLOCKS) as u64
 }
 
+/// The first frame that passes a hold of so many seconds from one.
+fn let_go(down: u64, hold: f64) -> u64 {
+    let mut up = down + 1;
+    while frame_end(up) < frame_end(down) + hold {
+        up += 1;
+    }
+    up
+}
+
 /// When the device takes a tap of the host's, its pen down at the end of
 /// that frame and held so many seconds: the tick, and for how many.
 ///
@@ -108,10 +117,7 @@ fn into_tick(frame: u64) -> u64 {
 /// the third that finds the pen up its lifting (traced: 108 taps in eight
 /// programs' replays).
 fn pen_seen(down: u64, hold: f64) -> (u32, u32) {
-    let mut up = down + 1;
-    while frame_end(up) < frame_end(down) + hold {
-        up += 1;
-    }
+    let up = let_go(down, hold);
     let taken = tick_at(down) + 1 + 4 * 2;
     let reads = (tick_at(up) + 1).saturating_sub(taken).div_ceil(2);
     (taken, reads * 2 + 4)
@@ -171,7 +177,10 @@ fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Sto
         } else if let Some(text) = step["keys"].as_str() {
             engine.play(Step::Keys { text: text.as_bytes().to_vec(), at: tick, into: into_tick(frame) });
         } else if let Some(name) = step["button"].as_str() {
-            let held = (step["hold"].as_f64().unwrap_or(0.3) * 100.0).round() as u32;
+            // Let go at the first frame that passes the hold, by the host's
+            // own sum, as a probe's is (`frames_held`).
+            let up = let_go(frame, step["hold"].as_f64().unwrap_or(0.3));
+            let held = ((up - frame) as u32 * 5).div_ceil(3);
             if !engine.play(Step::Button { name: name.to_string(), at: tick + 1, early: 165_804 - into_tick(frame), held }) {
                 return Err(format!("a hard button the engine does not press: {name}"));
             }

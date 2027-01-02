@@ -511,10 +511,7 @@ impl Engine {
                 Step::Object { form, kind, at } => self.draw_object(form, kind, at)?,
                 Step::Draw(window) => self.draw = window,
                 Step::Clip(clip) => self.clip_to(clip)?,
-                Step::Closed(form) => {
-                    self.erase_form(form)?;
-                    self.delete_form(form)?;
-                }
+                Step::Closed(form) => self.close_told(form)?,
                 Step::Font(font) => self.font = font,
                 Step::Visible(form) => self.set_visible(form)?,
                 Step::Spent(clocks) => self.cpu.cycles += clocks,
