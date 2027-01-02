@@ -66,6 +66,15 @@ pub(super) fn popup_frame_clocks(width: f64, height: f64) -> f64 {
     76_500.0 + 151.0 * height + 10.0 * width
 }
 
+/// What a simple frame costs less for its sides off the screen, as
+/// `sides_hidden` of one in a window.
+pub(super) fn sides_off_screen([left, top, width, height]: [i32; 4]) -> f64 {
+    let off = |from: i32, to: i32| to < 0 || from >= 160;
+    let across = |y: i32| if off(y, y) || off(left - 1, left + width) { 4_640.0 } else { 0.0 };
+    let down = |x: i32| if off(x, x) || off(top, top + height - 1) { 1_700.0 + 50.5 * f64::from(height) } else { 0.0 };
+    across(top - 1) + across(top + height) + down(left - 1) + down(left + width)
+}
+
 impl Engine {
     /// `erase_clocks` on the display at its depth: in two bits a pixel as
     /// many words of its bits again.

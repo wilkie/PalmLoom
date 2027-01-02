@@ -3434,6 +3434,15 @@ showed: a round one was up to 21,000 clocks too quick, one off the display up to
 touches, one column by its rows, and its corners as a rectangle drawn. Of 78
 programs' calls, the square ones are within about 150 clocks, but for a few.
 
+A list in a form was charged for a frame off the screen, and, where the program
+draws its rows, for its arrows and its current row before the first of them
+was asked for: forms up to 39,600 clocks too dear are within 8,000. That showed
+To Do PLUS's insertion point three ticks early, by calls charged too little:
+`FldGrabFocus` sets Graffiti's shift (39,450 clocks, or 137,750 where it sets it
+up), which had been made up for in `FldReleaseFocus`; `CategoryGetName` and
+`SysCopyStringResource` look through the program's own resources first;
+`DmInsertionSort` locks and lets go of every record; and `TimAdjust` was free.
+
 ## Risks
 
 

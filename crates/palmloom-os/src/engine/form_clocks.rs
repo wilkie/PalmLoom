@@ -15,6 +15,9 @@ use super::{Engine, Stop};
 
 /// A list's arrow: its square erased and its letter drawn.
 const LIST_ARROW: f64 = 14_000.0;
+
+/// A row of a list, past drawing it.
+const LIST_ROW: f64 = 833.0;
 /// An object looked at and, not usable, not drawn.
 const NOT_USABLE: f64 = 1_160.0;
 /// What the frame of a dialog of 160 by 160 costs past what
@@ -260,6 +263,10 @@ impl Engine {
                 after += self.object_clocks(form, kind, at)?;
             } else if kind == LIST && self.read16(at + 10)? & USABLE != 0 {
                 called = self.read32(at + super::forms::LIST_DRAW_FUNCTION)? != 0;
+                if called {
+                    let ([left, top, ..], _) = self.window_rectangles(form)?;
+                    after += self.list_after_clocks(at, (left, top))?;
+                }
             } else if kind == TABLE {
                 called = self.table_calls(at)?;
             }
@@ -341,24 +348,46 @@ impl Engine {
         let font = self.byte(list + 22)?;
         let (line, shown) = self.list_rows(list)?;
         let (first, table) = (self.read16(list + 20)?, self.read32(list + 12)?);
-        let mut clocks = 10_200.0 + 17_700.0 + 96.0 * f64::from(height);
-        let current = self.read16(list + 18)?;
+        let framed = [origin.0 + left, origin.1 + top, width, height];
+        let frame = 17_700.0 + 96.0 * f64::from(height) - super::frame_clocks::sides_off_screen(framed);
+        let mut clocks = 10_200.0 + frame + self.list_after_clocks(list, origin)?;
+        // Its rows drawn by a function of the program's, what it is given
+        // for choices need not be texts (the ShortCuts panel's are words:
+        // case:prefshortcuts), and the function's calls cost their own.
+        if self.read32(list + super::forms::LIST_DRAW_FUNCTION)? != 0 {
+            return Ok(clocks + LIST_ROW);
+        }
+        for row in 0..shown {
+            let text = self.string(self.read32(table + u32::from(first.wrapping_add(row)) * 4)?)?;
+            clocks += LIST_ROW + self.text_shown(font, &text, (left + 2, top + i32::from(row) * line), origin)?;
+        }
+        Ok(clocks)
+    }
+
+    /// What of a list comes after its first row: its arrows, and the
+    /// current one's row inverted, off the screen for 4,100
+    /// (case:corpus/bmickeys2, traced); and the other rows of one the
+    /// program draws (case:corpus/biotablekeys, traced).
+    fn list_after_clocks(&mut self, list: u32, origin: (i32, i32)) -> Result<f64, Stop> {
+        if self.list_undrawn(list)? {
+            return Ok(0.0);
+        }
+        let [left, top, width, _] = self.rect_at(list + 2)?;
+        let (line, shown) = self.list_rows(list)?;
+        let first = self.read16(list + 20)?;
+        let (mut clocks, current) = (0.0, self.read16(list + 18)?);
         if current != u16::MAX && (first..first.saturating_add(shown)).contains(&current) {
-            clocks += 2_800.0 + super::frame_clocks::invert_clocks(origin.0 + left, f64::from(width), f64::from(line));
+            let y = origin.1 + top + i32::from(current - first) * line;
+            let [x, _, wide, high] = Self::on_screen([origin.0 + left, y, width, line]);
+            let inverted = super::frame_clocks::invert_clocks(x, f64::from(wide), f64::from(high));
+            clocks += 2_800.0 + if wide > 0 && high > 0 { inverted } else { 4_100.0 };
         }
         if self.read16(list + 10)? & super::forms::LIST_SCROLL_BAR == 0 {
             let arrows = u8::from(first != 0) + u8::from(first.wrapping_add(shown) != self.read16(list + 16)?);
             clocks += f64::from(arrows) * LIST_ARROW;
         }
-        // Its rows drawn by a function of the program's, what it is given
-        // for choices need not be texts (the ShortCuts panel's are words:
-        // case:prefshortcuts), and the function's calls cost their own.
         if self.read32(list + super::forms::LIST_DRAW_FUNCTION)? != 0 {
-            return Ok(clocks + 833.0 * f64::from(shown));
-        }
-        for row in 0..shown {
-            let text = self.string(self.read32(table + u32::from(first.wrapping_add(row)) * 4)?)?;
-            clocks += 833.0 + self.text_shown(font, &text, (left + 2, top + i32::from(row) * line), origin)?;
+            clocks += LIST_ROW * f64::from(shown.saturating_sub(1));
         }
         Ok(clocks)
     }

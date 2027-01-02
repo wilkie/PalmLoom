@@ -709,8 +709,13 @@ impl Engine {
         // And the shift, but for one that shifts itself, empty: a program's
         // `GrfSetState` before its form is drawn undone [read out: +$36848
         // to +$3686E; measured: case:corpus/gemhuntkeys].
-        let shifts = self.field_attr(field)? & AUTO_SHIFT != 0 && self.field_text(field)?.is_empty();
+        let shifts = self.shifts_empty(field)?;
         self.set_upper_shift(shifts)
+    }
+
+    /// Whether a field shifts itself and is empty.
+    pub(super) fn shifts_empty(&mut self, field: u32) -> Result<bool, Stop> {
+        Ok(self.field_attr(field)? & AUTO_SHIFT != 0 && self.field_text(field)?.is_empty())
     }
 
     /// After a space or a linefeed typed, in a field that shifts by itself,

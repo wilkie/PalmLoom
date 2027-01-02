@@ -2806,10 +2806,19 @@ impl Engine {
         }
         let mut sort = Sorting { compare, other, app_info, quick, changes: 0 };
         let count = records.len();
+        // Each record locked before the first is compared, and let go of
+        // after the last; fewer than two are left as they are (ten calls
+        // of four programs', traced).
+        if !quick {
+            self.cpu.cycles += if count > 1 { 9_370 + 3_995 * count as u64 } else { 420 };
+        }
         if quick && count > INSERTION_MOST {
             self.quick_sort(&mut sort, &mut records, 0, count - 1)?;
         } else {
             self.insertion_sort(&mut sort, &mut records, 0, count)?;
+        }
+        if !quick && count > 1 {
+            self.cpu.cycles += 3_425 + 4_230 * count as u64;
         }
         // The modification number up by one for each record moved, none
         // where none is [measured: case:sortmod; case:quicksort2].
@@ -2829,8 +2838,15 @@ impl Engine {
     /// The insertion sort of records `start` to before `end`, as
     /// `DmInsertionSort` and `DmQuickSort` say.
     fn insertion_sort(&mut self, sort: &mut Sorting, records: &mut [Record], start: usize, end: usize) -> Answer {
+        // From one comparison to the next, and a record moved (case:corpus/ct1-4b2menu,
+        // Money's and To Do PLUS's, traced).
+        const COMPARED: u64 = 3_043;
+        const MOVED: u64 = 6_400;
         let quick = sort.quick;
         for next in start + 1..end {
+            if !quick && next > start + 1 {
+                self.cpu.cycles += COMPARED;
+            }
             if self.compare_sorted(sort, &records[next - 1], &records[next])? <= 0 {
                 continue;
             }
@@ -2839,6 +2855,7 @@ impl Engine {
             let mut found = None;
             while low < high {
                 let middle = i32::midpoint(low, high);
+                self.cpu.cycles += if quick { 0 } else { COMPARED };
                 let order = self.compare_sorted(sort, &record, &records[middle as usize])?;
                 if quick && order == 0 {
                     found = Some(middle as usize);
@@ -2854,9 +2871,11 @@ impl Engine {
                 place
             } else {
                 let place = low as usize;
+                self.cpu.cycles += if quick { 0 } else { COMPARED };
                 let order = self.compare_sorted(sort, &record, &records[place])?;
                 if order < 0 || (quick && order == 0) { place } else { place + 1 }
             };
+            self.cpu.cycles += if quick { 0 } else { MOVED };
             records[place..=next].rotate_right(1);
             sort.changes += 1;
         }

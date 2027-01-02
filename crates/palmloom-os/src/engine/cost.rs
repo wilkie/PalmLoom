@@ -625,8 +625,12 @@ impl Engine {
             // TblMarkTableInvalid: each row marked (three of 11 rows, traced).
             0xA1E0 => 391.0 * f64::from(self.read16(self.arg32(0)? + 14)?),
             0xA200 => 234.0,
-            // CategoryGetName of all the categories, and of one.
-            0xA104 => if self.arg16(4)? == 0xFF { 44_000.0 } else { 23_300.0 },
+            // CategoryGetName of all the categories, a string of the
+            // system's looked for through the program's own resources first
+            // (27 of six programs', traced); and of one.
+            0xA104 => if self.arg16(4)? == 0xFF { 36_390.0 + 402.3 * self.own_held() } else { 23_300.0 },
+            // SysCopyStringResource: the string found, locked and copied.
+            0xA0BC => 9_820.0 + self.found_cost(0xA05F, *b"tSTR", self.arg16(4)?),
             0xA158 => self.text_handle_clocks()?,
             // FldGetTextHandle: the same in each of three programs (66
             // calls, traced).

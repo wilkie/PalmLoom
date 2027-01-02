@@ -1002,8 +1002,12 @@ impl Engine {
                 .map(|object| object.0.to_string())
                 .collect();
             let _ = write!(more, " objects {}", kinds.join(","));
+            for (_, at) in (0..count).filter_map(|index| self.object(first, index).ok()).filter(|object| object.0 == 2) {
+                let held = [2, 4, 6, 8, 10, 16, 18, 20].map(|from| self.read16(at + from).unwrap_or(0) as i16);
+                let _ = write!(more, " list {held:?}");
+            }
         }
-        if matches!(selector, 0xA055 | 0xA05C | 0xA05E) {
+        if matches!(selector, 0xA055 | 0xA05C | 0xA05E | 0xA2B4) {
             let held = self.records_held(first);
             let _ = write!(more, " records {held}");
         }

@@ -44,7 +44,6 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA0AC, 1_700.0), // SysCurAppDatabase
     (0xA0B6, 1_570.0), // SysBatteryInfoV20
     (0xA0BA, 3_670.0), // SysLibFind
-    (0xA0BC, 33_000.0), // SysCopyStringResource
     (0xA0C1, 17_230.0), // SysFormPointerArrayToStrings
     (0xA0CB, 1_800.0), // StrIToH
     (0xA0CF, 290.0), // StrToLower
@@ -55,6 +54,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA0E9, 1_000.0), // FplSub
     (0xA0EA, 2_830.0), // FplDiv
     (0xA0FD, 1_440.0), // TimDateTimeToSeconds
+    (0xA0FE, 7_600.0), // TimAdjust
     (0xA108, 7_400.0), // CategorySetTriggerLabel
     (0xA10E, 340.0), // CtlEraseControl
     (0xA111, 250.0), // CtlGetValue
@@ -214,18 +214,25 @@ impl Engine {
             // +$36746]; another's lines laid again, 22,900 to 29,300.
             0xA13D => if self.read16(self.arg32(0)? + 10)? & SINGLE_LINE == 0 { 26_000.0 } else { 270.0 },
             // FldGrabFocus: one that has it already, little; the insertion
-            // point placed where it shows. FldReleaseFocus: most of it
-            // GrfFieldChange's (a pair of them timed: case:trapcost37; its
-            // parts, case:corpus/wwalk308's trace).
+            // point placed where it shows. FldReleaseFocus: little but the
+            // insertion point's (a pair of them timed: case:trapcost37;
+            // seven calls of three programs', traced).
             0xA143 => {
                 let field = self.arg32(0)?;
+                // And Graffiti's shift set as the field asks, `GrfSetState`
+                // (29 of seven programs', traced).
+                let shift = match (self.takes_focus(field)?, self.shifts_empty(field)?) {
+                    (true, true) => 137_750.0,
+                    (true, false) => 39_450.0,
+                    (false, _) => 0.0,
+                };
                 match (self.has_focus(field)?, self.insertion_shown(field)?) {
                     (true, _) => 300.0,
-                    (false, true) => 5_000.0,
-                    (false, false) => 2_000.0,
+                    (false, true) => 5_000.0 + shift,
+                    (false, false) => 2_000.0 + shift,
                 }
             }
-            0xA144 => if self.has_focus(self.arg32(0)?)? { 40_000.0 } else { 300.0 },
+            0xA144 => if self.has_focus(self.arg32(0)?)? { 420.0 } else { 300.0 },
             0xA16D => self.fitted_clocks()?,
             0xA18C => self.label_clocks()?,
             0xA191 | 0xA19A => self.title_clocks()?,
