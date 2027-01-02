@@ -137,6 +137,8 @@ pub(super) enum Step {
     Clip([i32; 4]),
     /// A form said visible.
     Visible(u32),
+    /// Clocks spent: what a form draws after the rows a program draws.
+    Spent(u64),
     /// A table's item drawn.
     Item {
         table: u32,
@@ -255,6 +257,19 @@ impl Engine {
             return fault(format!("column {column} of a table of fewer"));
         }
         Ok(self.read32(table + COLUMN_ATTRS)? + u32::from(column) * COLUMN_SIZE)
+    }
+
+    /// Whether a table drawn calls the program: a column of it usable, with
+    /// a routine to draw or to load its items.
+    pub(super) fn table_calls(&self, table: u32) -> Result<bool, Stop> {
+        for column in 0..self.count(table, COLUMNS)? {
+            let at = self.column_at(table, column as u16)?;
+            let routines = self.read32(at + COLUMN_DRAW)? | self.read32(at + COLUMN_LOAD)?;
+            if self.read16(at + COLUMN_FLAGS)? & COLUMN_USABLE != 0 && routines != 0 {
+                return Ok(true);
+            }
+        }
+        Ok(false)
     }
 
     fn row_at(&self, table: u32, row: u16) -> Result<u32, Stop> {
@@ -464,7 +479,13 @@ impl Engine {
             steps.push_back(Step::Marked(table));
         }
         if bottom < top + height {
-            steps.push_back(Step::Erase([left, bottom, width, top + height - bottom]));
+            let below = top + height - bottom;
+            steps.push_back(Step::Erase([left, bottom, width, below]));
+            // Of one drawn whole; one drawn again has it in its own.
+            if !invalid_only {
+                let erased = super::frame_clocks::erase_clocks(f64::from(width), f64::from(below));
+                steps.push_back(Step::Spent(770 + erased as u64));
+            }
         }
         // The font as it was after, where a form draws the table
         // [measured: case:tables#open]; `TblDrawTable` leaves it as the
@@ -496,6 +517,7 @@ impl Engine {
                 }
                 Step::Font(font) => self.font = font,
                 Step::Visible(form) => self.set_visible(form)?,
+                Step::Spent(clocks) => self.cpu.cycles += clocks,
                 Step::Valid { table, row } => self.set_row_flag(table, row, ROW_INVALID, false)?,
                 Step::Loaded {
                     table,
@@ -602,6 +624,9 @@ impl Engine {
         bounds: [i32; 4],
         steps: VecDeque<Step>,
     ) -> Answer {
+        // Its item looked at and the routine called (`ScoreShe`'s, Money's
+        // and `JFile`'s rows, traced, each within 20).
+        self.cpu.cycles += 2_450;
         let (resume, sp) = (self.cpu.registers.pc, self.cpu.registers.sp());
         let rectangle = sp - 8;
         self.write_rectangle(rectangle, bounds)?;

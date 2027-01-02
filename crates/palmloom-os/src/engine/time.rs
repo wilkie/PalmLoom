@@ -843,6 +843,22 @@ pub(super) fn launch_lookups(held: bool, passed: f64, code: f64) -> u64 {
     clocks.round().clamp(0.0, 1e12) as u64
 }
 
+/// The bytes of a program's resources that begin at an odd place in it.
+pub(super) fn odd_bytes(prc: &[u8]) -> usize {
+    const LIST: usize = 78;
+    let count = prc.get(76..LIST).map_or(0, |count| usize::from(u16::from_be_bytes([count[0], count[1]])));
+    let place = |index: usize| {
+        let at = LIST + 10 * index + 6;
+        let bytes = prc.get(at..at + 4).filter(|_| index < count)?;
+        Some(u32::from_be_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]) as usize)
+    };
+    (0..count)
+        .filter_map(|index| Some((place(index)?, place(index + 1).unwrap_or(prc.len()))))
+        .filter(|(from, _)| from % 2 != 0)
+        .map(|(from, to)| to.saturating_sub(from))
+        .sum()
+}
+
 /// The tick a program is launched at on the reference: the system's ticks
 /// since it started, the host's time to install the program counted, a
 /// tick each 10,013 bytes, 16.4 clocks a byte, as `MemMove` copies them:
@@ -850,14 +866,19 @@ pub(super) fn launch_lookups(held: bool, passed: f64, code: f64) -> u64 {
 /// clocks into it: the smallest 43,580 in, where its first call, and those
 /// of the other two, are traced to within 0.002 of a tick. The release
 /// ROM's: the debug ROM's are eight later [measured: case:launchticks,
-/// case:launchticks2, case:launchticks3]. Those hold four resources; each
-/// more some 60,000 clocks, as the program is put on the device (thirteen
-/// programs of five to ten, traced: from 53,000 to 70,000 each).
-pub(super) fn launch_ticks(bytes: usize, resources: usize) -> (u32, u64) {
-    const RESOURCE: u64 = 60_000;
-    let more = u64::try_from(resources.saturating_sub(4)).unwrap_or(0) * RESOURCE;
+/// case:launchticks2, case:launchticks3]. A byte of a resource at an odd
+/// place in the program costs as much again, `MemMove` copying it a byte
+/// at a time (case:offover3, traced: `code` 1 after a menu of 95 bytes).
+/// Those hold four resources; more of them 7,000 clocks and 55,000 each to
+/// the tenth, 78,000 each past it, as the program is put on the device
+/// (fifteen programs of five to sixteen, traced: most within 10,000).
+pub(super) fn launch_ticks(bytes: usize, odd: usize, resources: usize) -> (u32, u64) {
+    let more = match u64::try_from(resources.saturating_sub(4)).unwrap_or(0) {
+        0 => 0,
+        more => 7_000 + 55_000 * more.min(6) + 78_000 * more.saturating_sub(6),
+    };
     // In thousandths of a clock.
-    let bytes = i64::try_from(bytes).unwrap_or(i64::MAX / 32_000);
+    let bytes = i64::try_from(bytes.saturating_add(odd)).unwrap_or(i64::MAX / 32_000);
     let past = u64::try_from(43_580_000 + 16_035 * (bytes - 1_598)).unwrap_or(0) / 1_000 + more;
     (
         968 + u32::try_from(past / CYCLES_PER_TICK).unwrap_or(0),

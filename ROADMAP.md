@@ -3371,6 +3371,26 @@ pixels costs 20,300, not the 15,800 taken from those beside it.
 
 **Preferences, handles and menus by the device's heap and pen (2027-01-02).** The copy of the storage heap now has the preferences' two lists in it, and the header of a program installed beside another once, not twice. Its search is the device's in all of 19 preferences kept for the first time, which are charged within some 3,000 clocks where they were up to 20,600 out; `DmNewHandle` is its search and 6,580 (77 calls, all but a few within ten of one another). A record's list is asked whether it must move after the record's own chunk is made, which may take the room behind it. A pull-down closed under the pen has its title turned back and the bar made active, and an item chosen its event queued: 8,100 and 3,200 clocks not counted before (200 of them; what is left is where in its loop the pen is found lifted). FreeCell, which deals by the tick, now parts in the sweep: it asks for the ticks 3,300 clocks from an edge, and agreed by two errors against one another.
 
+What a form costs to draw was wrong wherever it held a list, a table or a scroll
+bar. A list was charged 25,000 clocks and a table 49,200 whatever was in them,
+and a scroll bar nothing, where the one of `offover3`'s form takes the device
+106,000. A list now costs its frame, its rows' texts and the row chosen; a
+table's rows, and the strip erased below them, are charged as they are drawn;
+and where a program draws the rows itself, what comes after them in the form is
+charged after it has. Of nine forms with tables looked at again, seven are
+within 5,200 clocks of the device up to the program's first row, and the others
+8,400 and 15,600 out; many such had been some 50,000 out. An arrow of a list is a guess, and what the system's own table items cost
+is only roughly known. Forms in which gray text is drawn, Chess Genius's and
+Lode Runner's, are still 197,000 to 364,000 too quick.
+
+`offover3`, which had agreed, then parted by a tick, and had agreed by errors
+that cancelled. A probe is put on the device a byte at a time where its
+resources begin at an odd place, at twice the clocks, which ours did not know
+(53,000 of `offover3`'s launch), and each resource past the fourth costs 55,000,
+or 78,000 past the tenth (fifteen probes traced). And the recorder holds a button
+of 300 milliseconds for 18 of its frames or 19 as its own sum rounds: ours now
+makes the same sum, which tells all 2,124 presses in the logs.
+
 ## Risks
 
 

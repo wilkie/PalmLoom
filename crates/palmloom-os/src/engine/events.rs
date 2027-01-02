@@ -848,7 +848,7 @@ impl Engine {
                 continue;
             }
             if function == "button" {
-                self.events.later.extend(button_request(args, ms, self.events.ticks));
+                self.events.later.extend(button_request(args, ms, (self.events.ticks, self.cpu.cycles.saturating_sub(self.cycles_counted))));
                 continue;
             }
             if function != "pen" {
@@ -3732,11 +3732,36 @@ fn step_of(row: i32) -> i32 {
 /// N after D`, MS. The first, the Date Book's, and the scroll button's
 /// halves, `up` and `down`, are measured; the others are not, and are not
 /// pressed: in the reference's emulator each stops it in its debugger.
-fn button_request(args: &str, ms: u32, ticks: u32) -> Option<Later> {
+/// It is asked for at a tick and so many clocks into it.
+fn button_request(args: &str, ms: u32, (ticks, into): (u32, u64)) -> Option<Later> {
     let (button, after) = args.strip_prefix("press ")?.split_once(" after ")?;
     let after = after.parse::<u32>().ok()?;
     let character = button_character(button)?;
-    Some(Later::Button { character, at: ticks + after / 10, early: 0, held: ms / 10 })
+    let down = u64::from(ticks) * 1_000 + into * 1_000 / CYCLES_PER_TICK + u64::from(after) * 100 + behind(ticks);
+    let held = (frames_held((down * 3).div_ceil(5_000), ms) * 5).div_ceil(3);
+    Some(Later::Button { character, at: ticks + after / 10, early: 0, held })
+}
+
+/// The host's display's frames a button pressed at one is held for, to the
+/// first at which as many milliseconds are past by the host's own sum: of
+/// 300, which are 18 frames, 18 or 19 as its numbers round (each of 2,124
+/// presses the host told of, case:offover3's two one of each).
+fn frames_held(frame: u64, ms: u32) -> u32 {
+    /// A frame in attoseconds, as MAME counts time, and a second.
+    const FRAME: u128 = SECOND / 60;
+    const SECOND: u128 = 1_000_000_000_000_000_000;
+    const HALF: u128 = 1_000_000_000;
+    // Whole numbers a float holds, each part of them.
+    let number = |part: u128| f64::from(u32::try_from(part).unwrap_or(u32::MAX));
+    let seconds = |frame: u64| {
+        let past = u128::from(frame) * FRAME;
+        let within = past % SECOND;
+        number(past / SECOND) + (number(within / HALF) * 1e9 + number(within % HALF)) * 1e-18
+    };
+    let release = seconds(frame) + f64::from(ms) / 1_000.0;
+    // Past any the sum can round to.
+    let most = ms.saturating_mul(60) / 1_000 + 2;
+    (0..most).find(|&held| seconds(frame + u64::from(held)) >= release).unwrap_or(most)
 }
 
 /// The character of a hard button's key, by the host's name for it, where

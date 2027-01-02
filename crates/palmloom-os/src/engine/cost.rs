@@ -212,6 +212,7 @@ impl Engine {
             0xA2E3 => self.wrap_back_clocks()?,
             0xA21A => self.invert_cost()?,
             0xA2B6 => self.scroll_bar_cost()?,
+            0xA2B7 => self.bar_drawn_clocks(self.arg32(0)?)?,
             // WinDrawChars: read out (`text_clocks`).
             0xA220 => self.chars_cost(PAINT)?,
             0xA221 => self.chars_cost(ERASE)?,

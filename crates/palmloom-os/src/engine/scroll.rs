@@ -102,10 +102,8 @@ impl Engine {
     }
 
     /// `SclSetScrollBar`'s clocks: of a bar shown that it changes, drawn
-    /// again, 61,600, each stretch of gray above and below the car 11,900
-    /// and 477 a row, and the car 160 a row (case:trapcost28, its two bars;
-    /// case:todonotekey's four, traced, within 600); of one left as it is,
-    /// next to nothing. One it erases is charged nothing, not measured.
+    /// again; of one left as it is, next to nothing. One it erases is
+    /// charged nothing, not measured.
     pub(super) fn scroll_bar_cost(&self) -> Result<f64, Stop> {
         let bar = self.arg32(0)?;
         let [value, min, max] = [self.arg16(4)? as i16, self.arg16(6)? as i16, self.arg16(8)? as i16];
@@ -117,7 +115,27 @@ impl Engine {
         if same || max <= min || self.read16(bar + ATTR)? & VISIBLE == 0 {
             return Ok(0.0);
         }
-        let [value, min, max, page] = asked.map(|word| i32::from(word as i16));
+        self.bar_clocks(bar, asked)
+    }
+
+    /// A bar drawn as it is set, in its form or by `SclDrawScrollBar`; one
+    /// with nothing to scroll 500 (case:offover3, traced: its
+    /// form's bar 106,000, where ours charged none).
+    pub(super) fn bar_drawn_clocks(&self, bar: u32) -> Result<f64, Stop> {
+        let [value, min, max, page] = [VALUE, MIN, MAX, PAGE].map(|field| self.read16(bar + field));
+        let set = [value?, min?, max?, page?];
+        if set[2] as i16 <= set[1] as i16 {
+            return Ok(500.0);
+        }
+        self.bar_clocks(bar, set)
+    }
+
+    /// A bar's value, least, most and page drawn: 61,600, each stretch of
+    /// gray above and below the car 11,900 and 477 a row, and the car 160 a
+    /// row (case:trapcost28, its two bars; case:todonotekey's four, traced,
+    /// within 600).
+    fn bar_clocks(&self, bar: u32, set: [u16; 4]) -> Result<f64, Stop> {
+        let [value, min, max, page] = set.map(|word| i32::from(word as i16));
         let parts = BarParts::of(self.rect_at(bar)?, [value, min, max, page]);
         let gray = f64::from(parts.track - parts.car);
         let stretches = f64::from(u8::from(value > min) + u8::from(value < max));

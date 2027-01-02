@@ -8,11 +8,13 @@
 //! nearly the same whatever it is, most within 1,500.
 
 use super::forms::{
-    ATTR, BITMAP, BITS_BEHIND, BUTTON, CHECKBOX, CONTROL, CONTROL_STYLE, CONTROL_TEXT, DRAWN, FIELD, HELP, LABEL, LIST, MODAL, ON,
+    ATTR, BITMAP, BITS_BEHIND, BUTTON, CHECKBOX, CONTROL, CONTROL_STYLE, CONTROL_TEXT, DRAWN, FIELD, HELP, LABEL, LIST, MODAL, ON, SCROLL_BAR,
     CONTROL_GROUP, PUSH_BUTTON, REPEATING_BUTTON, SAVE_BEHIND, SELECTOR_TRIGGER, TITLE, TITLE_FONT, USABLE, VISIBLE, WINDOW_FLAGS,
 };
 use super::{Engine, Stop};
 
+/// A list's arrow: its square erased and its letter drawn.
+const LIST_ARROW: f64 = 14_000.0;
 /// An object looked at and, not usable, not drawn.
 const NOT_USABLE: f64 = 1_160.0;
 /// What the frame of a dialog of 160 by 160 costs past what
@@ -33,7 +35,7 @@ impl Engine {
     pub(super) fn shown_cost(&mut self, selector: u16) -> Result<f64, Stop> {
         let at = self.arg32(0)?;
         Ok(match selector {
-            0xA171 => self.form_clocks(at)?,
+            0xA171 => self.form_clocks(at)? - self.clocks_after_called(at)?,
             0xA110 => self.control_clocks(self.forms.active, at, None, true)?,
             0xA114 => {
                 let attr = self.control_attr(at)?;
@@ -248,6 +250,23 @@ impl Engine {
         Ok(after)
     }
 
+    /// What the objects after a list or a table whose rows the program draws cost:
+    /// spent once its function has been called (`bj11u`, traced).
+    pub(super) fn clocks_after_called(&mut self, form: u32) -> Result<f64, Stop> {
+        let (mut after, mut called) = (0.0, false);
+        for index in 0..self.object_count(form)? {
+            let (kind, at) = self.object(form, index)?;
+            if called {
+                after += self.object_clocks(form, kind, at)?;
+            } else if kind == LIST && self.read16(at + 10)? & USABLE != 0 {
+                called = self.read32(at + super::forms::LIST_DRAW_FUNCTION)? != 0;
+            } else if kind == TABLE {
+                called = self.table_calls(at)?;
+            }
+        }
+        Ok(after)
+    }
+
     /// An object of a form, drawn with it.
     fn object_clocks(&mut self, form: u32, kind: u8, at: u32) -> Result<f64, Stop> {
         let ([left, top, width, _], _) = self.window_rectangles(form)?;
@@ -286,40 +305,55 @@ impl Engine {
             // The form's own round of its objects, 450.
             FIELD => 450.0 + self.field_draw_cost(at)?,
             CONTROL => self.control_clocks(form, at, None, false)?,
-            // A list shown: 25,000, of one with no items; what its items
-            // cost, not measured.
-            LIST if self.read16(at + 10)? & USABLE != 0 => 25_000.0,
+            LIST if self.read16(at + 10)? & USABLE != 0 => 450.0 + self.list_clocks_at(at, origin)?,
             LIST => NOT_USABLE,
-            // A table with no text in it: 46,870 to 51,905, four traced;
-            // what its cells cost, not known.
-            TABLE => 49_200.0,
+            // A table's rows and what is erased below them are charged as
+            // they are drawn (`table_steps`); what its items drawn by the
+            // system cost, not known.
+            TABLE => 4_000.0,
             BITMAP => self.form_bitmap_clocks(at)?,
+            SCROLL_BAR => self.bar_drawn_clocks(at)?,
             _ => 0.0,
         })
     }
 
-    /// `LstDrawList`'s clocks: its frame, its clip set and put back, and
-    /// each item's text shown with 833 more (case:corpus/datedifkeys2,
-    /// traced: 32,122 of no items, 10,833 and 12,094 an item). Its arrows
-    /// and the current item's row inverted are not in it.
+    /// `LstDrawList`'s clocks, in the draw window.
     pub(super) fn list_clocks(&mut self, list: u32) -> Result<f64, Stop> {
-        const FRAMED: f64 = 32_122.0;
-        if self.read16(list + 10)? & USABLE == 0 || self.read32(list + 12)? == 0 {
+        if self.read16(list + 10)? & USABLE == 0 {
             return Ok(0.0);
         }
-        let [left, top, ..] = self.rect_at(list + 2)?;
-        let font = self.byte(list + 22)?;
         let ([x, y, ..], _) = self.window_rectangles(self.draw)?;
-        let origin = (x, y);
+        self.list_clocks_at(list, (x, y))
+    }
+
+    /// A list drawn, in a window so placed: its frame, by its height, its
+    /// clip set and put back, each item's text shown with 833 more, and the
+    /// current one's row inverted with 2,800 (case:corpus/datedifkeys2 and
+    /// To Do PLUS's forms, traced). Its arrows, each an erased square and a
+    /// letter.
+    fn list_clocks_at(&mut self, list: u32, origin: (i32, i32)) -> Result<f64, Stop> {
+        if self.list_undrawn(list)? {
+            return Ok(0.0);
+        }
+        let [left, top, width, height] = self.rect_at(list + 2)?;
+        let font = self.byte(list + 22)?;
         let (line, shown) = self.list_rows(list)?;
         let (first, table) = (self.read16(list + 20)?, self.read32(list + 12)?);
+        let mut clocks = 10_200.0 + 17_700.0 + 96.0 * f64::from(height);
+        let current = self.read16(list + 18)?;
+        if current != u16::MAX && (first..first.saturating_add(shown)).contains(&current) {
+            clocks += 2_800.0 + super::frame_clocks::invert_clocks(origin.0 + left, f64::from(width), f64::from(line));
+        }
+        if self.read16(list + 10)? & super::forms::LIST_SCROLL_BAR == 0 {
+            let arrows = u8::from(first != 0) + u8::from(first.wrapping_add(shown) != self.read16(list + 16)?);
+            clocks += f64::from(arrows) * LIST_ARROW;
+        }
         // Its rows drawn by a function of the program's, what it is given
         // for choices need not be texts (the ShortCuts panel's are words:
         // case:prefshortcuts), and the function's calls cost their own.
         if self.read32(list + super::forms::LIST_DRAW_FUNCTION)? != 0 {
-            return Ok(FRAMED + 833.0 * f64::from(shown));
+            return Ok(clocks + 833.0 * f64::from(shown));
         }
-        let mut clocks = FRAMED;
         for row in 0..shown {
             let text = self.string(self.read32(table + u32::from(first.wrapping_add(row)) * 4)?)?;
             clocks += 833.0 + self.text_shown(font, &text, (left + 2, top + i32::from(row) * line), origin)?;

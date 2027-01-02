@@ -477,7 +477,7 @@ impl Engine {
             graffiti_auto: false,
             trace: std::env::var_os("PALMLOOM_TRAPS").is_some(),
         };
-        (engine.events.ticks, engine.cpu.cycles) = time::launch_ticks(prc.len(), engine.resources.len());
+        (engine.events.ticks, engine.cpu.cycles) = time::launch_ticks(prc.len(), time::odd_bytes(prc), engine.resources.len());
         engine.events.clock = time::BOOT_SECONDS;
         engine.low_memory()?;
         engine.resources_hold(engine.resources.len());

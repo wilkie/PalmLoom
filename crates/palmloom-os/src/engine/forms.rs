@@ -89,7 +89,7 @@ pub(super) const DRAWN: u16 = 0x2000;
 const LIST_DRAWN: u16 = 0x2000;
 /// A list with a scroll bar, which shows no arrows [read out: Palm III ROM
 /// 3.0 +$40E76; measured: case:listover#scroll bar].
-const LIST_SCROLL_BAR: u16 = 0x0800;
+pub(super) const LIST_SCROLL_BAR: u16 = 0x0800;
 /// `ListType`'s `drawItemsCallback`, the program's own drawing of its
 /// items [documented: `List.h`].
 pub(super) const LIST_DRAW_FUNCTION: u32 = 28;
@@ -523,7 +523,8 @@ impl Engine {
         }
         let form = self.form_arg()?;
         let after = self.clocks_after_focus(form)?;
-        self.draw_form(form)?;
+        let called = self.clocks_after_called(form)?;
+        self.draw_form_spending(form, called as u64)?;
         if let Some(clocks) = after {
             self.insertion_earlier(clocks as u64);
         }
@@ -531,6 +532,11 @@ impl Engine {
     }
 
     pub(super) fn draw_form(&mut self, form: u32) -> Answer {
+        self.draw_form_spending(form, 0)
+    }
+
+    /// A form drawn, and so many clocks spent after all of it.
+    fn draw_form_spending(&mut self, form: u32, clocks: u64) -> Answer {
         let attr = self.read16(form + ATTR)?;
         let (_, framed) = self.window_rectangles(form)?;
         if attr & SAVE_BEHIND != 0 && self.read32(form + BITS_BEHIND)? == 0 {
@@ -577,6 +583,7 @@ impl Engine {
         }
         steps.push_back(Step::Draw(form));
         steps.push_back(Step::Visible(form));
+        steps.push_back(Step::Spent(clocks));
         self.run_steps(steps)
     }
 
@@ -884,7 +891,7 @@ impl Engine {
     /// [measured: case:listzero#drawn, `LookAtMe`'s of no records]; and of
     /// items with neither texts nor a function [read out: Palm III ROM 3.0
     /// +$416EC; measured: case:listover#no texts].
-    fn list_undrawn(&self, at: u32) -> Result<bool, Stop> {
+    pub(super) fn list_undrawn(&self, at: u32) -> Result<bool, Stop> {
         if self.read16(at + 16)? == 0 {
             return Ok(self.rect_at(at + 2)?[3] <= 0);
         }

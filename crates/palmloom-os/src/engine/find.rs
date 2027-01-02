@@ -101,7 +101,7 @@ const FOCUSED_CLOCKS: u64 = 47_000;
 /// The results' form made and drawn, beyond what ours charges: 10.4 ticks
 /// from then until the first heading, 16.6 with another search first (the
 /// two).
-const RESULTS_CLOCKS: u64 = 179_000;
+const RESULTS_CLOCKS: u64 = 139_400;
 /// And `FindDrawHeader`: 0.343 ticks of Memos, 0.478 of Addresses, 0.543
 /// of To Do Items and 0.598 of Mail Messages (traced), so by its title's
 /// characters; the first tenth of a tick or so before it draws.
