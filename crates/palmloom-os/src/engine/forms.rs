@@ -113,7 +113,7 @@ pub(super) const REPEATING_BUTTON: u8 = 5;
 
 // The fonts and frames controls are drawn with.
 pub(super) const TITLE_FONT: u8 = 1;
-const CHECK_FONT: u8 = 4;
+pub(super) const CHECK_FONT: u8 = 4;
 pub(super) const SYMBOL_FONT: u8 = 3;
 pub(super) const HELP_SYMBOL: u8 = 10;
 pub(super) const HELP_CORNER: u16 = 4;
@@ -853,7 +853,7 @@ impl Engine {
         let [left, top, width, height] = self.rect_at(list + 2)?;
         // Erased, one pixel wider all round (case:corpus/datedifkeys2,
         // traced).
-        let erased = super::frame_clocks::erase_clocks(f64::from(width + 2), f64::from(height + 2));
+        let erased = self.erased_clocks(width + 2, height + 2);
         self.cpu.cycles += (2_200.0 + erased) as u64;
         self.rectangle_in_draw([left - 1, top - 1, width + 2, height + 2], 0, Mode::Erase)
     }
@@ -951,7 +951,7 @@ impl Engine {
         if shown && self.read32(form + BITS_BEHIND)? == 0 {
             let (_, framed) = self.window_rectangles(form)?;
             let [_, _, width, height] = self.cut_to_display(framed)?;
-            let erased = super::frame_clocks::erase_clocks(f64::from(width), f64::from(height));
+            let erased = self.erased_clocks(width, height);
             self.cpu.cycles += (AROUND + erased) as u64;
         }
         Ok(())

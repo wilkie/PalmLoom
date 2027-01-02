@@ -13,7 +13,7 @@
 //! the time their calls took, within some 6 clocks of each
 //! [measured: case:trapcost25].
 
-use super::copy_clocks::{glyph_copy, multiply};
+use super::copy_clocks::{glyph_copy, glyph_doubled, multiply};
 use super::font::{Glyphs, Reach};
 use super::{Engine, Stop};
 
@@ -44,6 +44,11 @@ const AROUND: u32 = 1_588;
 /// From `FntGetFontPtr` to `ScrDrawChars`' return, past its characters
 /// and its multiplies.
 const DRAWN: u32 = 2_418;
+
+/// What a bitmap of two bits a pixel takes more of a text, its colors
+/// found and the table of its glyphs' bytes (Chess Genius's and Lode
+/// Runner's 104 texts, traced: each but one within 2 clocks).
+const COLORED: u32 = 1_000;
 
 /// A character as the text's routines find it.
 struct Char {
@@ -94,6 +99,8 @@ struct Place {
     row_bytes: i32,
     /// The mode the glyphs are copied in.
     mode: u8,
+    /// The bits a pixel of the window's.
+    depth: i32,
 }
 
 /// The font's: its line's height, its glyphs' and their bytes a row.
@@ -189,16 +196,24 @@ fn clocks(text: &[Char], (x, y): (i32, i32), font: &Font, place: &Place) -> u32 
         k -= 56;
     }
     let rows = font.line - above - below;
-    k + drawn(chars, (from + place.origin.0, last - from + 1), hidden, (rows, place.mode))
+    if place.depth == 2 {
+        k += COLORED;
+    }
+    k + drawn(chars, (from + place.origin.0, last - from + 1), hidden, (rows, place))
 }
 
 /// `ScrDrawChars`' two loops: while columns are hidden (+$39D62), and
 /// after (+$39E02). `room` is the columns there are for the text.
-fn drawn(chars: &[Char], (mut at, mut room): (i32, i32), mut hidden: i32, (rows, mode): (i32, u8)) -> u32 {
+fn drawn(chars: &[Char], (mut at, mut room): (i32, i32), mut hidden: i32, (rows, place): (i32, &Place)) -> u32 {
     let mut chars = chars.iter();
     let mut k = 0;
     let mut drawing = |c: &Char, skipped: i32, columns: i32, room: &mut i32| {
-        let clocks = 160 + glyph_copy(c.start + skipped, at, columns, rows, mode);
+        let clocks = 160
+            + if place.depth == 2 {
+                glyph_doubled(c.start + skipped, at, columns, rows, place.mode)
+            } else {
+                glyph_copy(c.start + skipped, at, columns, rows, place.mode)
+            };
         at += columns;
         *room -= columns;
         clocks
@@ -370,6 +385,33 @@ impl Engine {
         self.text_clocks_within(font, text, at, origin, [0, 0, 159, 159])
     }
 
+    /// The same of a form's title, which is inverted: as drawn in a window
+    /// of one bit a pixel, to which the title's own clocks are fitted, and
+    /// what it costs more inverted in one of two.
+    pub(super) fn title_text_clocks(&mut self, font: u8, text: &[u8], at: (i32, i32), origin: (i32, i32)) -> Result<Option<f64>, Stop> {
+        let clip = [0, 0, 159, 159];
+        let place = |mode: u8, depth: i32| Place { clip, origin, row_bytes: 20 * depth, mode, depth };
+        let Some(drawn) = self.text_clocks_at(font, text, at, &place(PAINT, 1))? else { return Ok(None) };
+        if self.drawn_in()?.depth() != 2 {
+            return Ok(Some(drawn));
+        }
+        let deep = self.text_clocks_at(font, text, at, &place(INVERT, 2))?;
+        let plain = self.text_clocks_at(font, text, at, &place(INVERT, 1))?;
+        Ok(deep.zip(plain).map(|(deep, plain)| drawn + deep - plain))
+    }
+
+    /// What a text drawn costs more in a window of two bits a pixel than in
+    /// one of one; nothing in any other.
+    pub(super) fn text_deeper(&mut self, font: u8, text: &[u8], at: (i32, i32), origin: (i32, i32)) -> Result<f64, Stop> {
+        if self.drawn_in()?.depth() != 2 {
+            return Ok(0.0);
+        }
+        let place = |depth: i32| Place { clip: [0, 0, 159, 159], origin, row_bytes: 20 * depth, mode: PAINT, depth };
+        let deep = self.text_clocks_at(font, text, at, &place(2))?;
+        let plain = self.text_clocks_at(font, text, at, &place(1))?;
+        Ok(deep.zip(plain).map_or(0.0, |(deep, plain)| deep - plain))
+    }
+
     /// The same of what a clip, in the window's coordinates, shows of it.
     pub(super) fn text_clocks_within(
         &mut self,
@@ -379,6 +421,14 @@ impl Engine {
         origin: (i32, i32),
         clip: [i32; 4],
     ) -> Result<Option<f64>, Stop> {
+        let depth = self.drawn_in()?.depth();
+        if depth > 2 {
+            return Ok(None);
+        }
+        self.text_clocks_at(font, text, at, &Place { clip, origin, row_bytes: 20 * depth, mode: PAINT, depth })
+    }
+
+    fn text_clocks_at(&mut self, font: u8, text: &[u8], at: (i32, i32), place: &Place) -> Result<Option<f64>, Stop> {
         let current = std::mem::replace(&mut self.font, font);
         let glyphs = self.font_glyphs().map(|glyphs| glyphs.map(|glyphs| text.iter().map(|&c| Char::of(&glyphs, c)).collect::<Vec<_>>()));
         let line = self.line_height();
@@ -386,8 +436,7 @@ impl Engine {
         let Some(chars) = glyphs? else { return Ok(None) };
         let header = self.header_of(font)?;
         let font = Font { line: line?, tall: i32::from(header[7]), row_bytes: i32::from(header[12]) * 2 };
-        let place = Place { clip, origin, row_bytes: 20, mode: PAINT };
-        Ok(Some(f64::from(clocks(&chars, at, &font, &place) - INSTRUCTION)))
+        Ok(Some(f64::from(clocks(&chars, at, &font, place) - INSTRUCTION)))
     }
 
     /// `WinDrawChars`' clocks, and by its mode `WinEraseChars`',
@@ -399,7 +448,7 @@ impl Engine {
     /// bits, as the ROM's do, not measured.
     pub(super) fn text_clocks(&self, mode: u8) -> Result<Option<f64>, Stop> {
         let window = self.drawn_in()?;
-        if window.depth() != 1 || self.underlined() {
+        if window.depth() > 2 || self.underlined() {
             return Ok(None);
         }
         let Some(glyphs) = self.font_glyphs()? else {
@@ -420,6 +469,7 @@ impl Engine {
             origin: window.origin(),
             row_bytes: window.row_bytes(),
             mode,
+            depth: window.depth(),
         };
         let at = (self.coord(6)?, self.coord(8)?);
         Ok(Some(f64::from(clocks(&text, at, &font, &place) - INSTRUCTION)))
@@ -445,7 +495,7 @@ mod tests {
     fn calls_as_traced() {
         let font = Font { line: 11, tall: 11, row_bytes: 146 };
         let draw = |glyphs: &[(i32, i32)], at, clip| {
-            let place = Place { clip, origin: (0, 0), row_bytes: 20, mode: 0 };
+            let place = Place { clip, origin: (0, 0), row_bytes: 20, mode: 0, depth: 1 };
             clocks(&chars(glyphs), at, &font, &place)
         };
         let whole = [0, 0, 159, 159];

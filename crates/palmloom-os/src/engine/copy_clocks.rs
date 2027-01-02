@@ -508,6 +508,52 @@ pub(super) fn glyph_copy(from_x: i32, to_x: i32, width: i32, height: i32, mode: 
     ready(&copy, row) + shifted(height as u32, row, right as u32, over, mode)
 }
 
+/// A glyph painted in a bitmap of two bits a pixel, black on white, each
+/// byte of the font's bits looked up in a table of two [read out: +$3A246,
+/// `ready`'s own way of it; +$3B512, +$3C6B4 and +$3B58A]; in another mode
+/// each row put in two bits a pixel first, by a call of its own [read out:
+/// +$3C58C], and then as one bit a pixel is.
+pub(super) fn glyph_doubled(from_x: i32, to_x: i32, width: i32, height: i32, mode: u8) -> u32 {
+    let (to_x, width) = (2 * to_x, 2 * width);
+    let row = words(to_x, width);
+    let copy = Copy {
+        from_x,
+        from_y: 0,
+        to_x,
+        to_y: 0,
+        width,
+        height,
+        from_rows: 0,
+        to_rows: 0,
+        way: Way::Before,
+        mode,
+    };
+    let begun = ready(&copy, row) + 18 + if row.first_bits < width { 0 } else { 4 };
+    let mut right = 16 + (to_x & 15) - 2 * (from_x & 7);
+    let mut word = (from_x & 15) >> 3;
+    // The table's look-up chosen.
+    let mut chosen = 588;
+    if right >= 16 {
+        (right, word) = (right - 16, word - 1);
+        chosen += 20;
+    } else {
+        chosen += 10;
+    }
+    chosen += if word > 0 { 28 } else { 10 };
+    let right = right as u32;
+    let two = shift(16 - right) + shift(right);
+    if let Some((first, middle, last, out, nth)) = modes(mode, true).filter(|_| mode != 0) {
+        let bytes = (row.middle + 3 + 2 * word.max(0)) as u32;
+        let widened = 124 + 174 + 52 * bytes;
+        let each = first + two + 16 + rest(row, middle - 4 + two, last + two) + 108 + widened;
+        return begun + 352 + 116 + chosen + 34 + 12 + widened + 36 + (nth - 1) * 22 + 24
+            + height as u32 * each + 2 + out + 104;
+    }
+    let strides = if row.middle < 0 { 58 } else { 70 };
+    let each = 152 + two + rest(row, 74 + two - 4, 102 + two) + 62;
+    begun + 352 + 116 + chosen + 36 + 54 + 64 + strides + height as u32 * each + 2 + 10 + 76 + 12 + 16
+}
+
 #[cfg(test)]
 mod tests {
     use super::{screen_copy, Copy, Way, SCREEN_COPY};

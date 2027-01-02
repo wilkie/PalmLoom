@@ -1656,8 +1656,8 @@ impl Engine {
         let (left, right) = within(from.0, to.0, clip.left.max(0), clip.right.min(window.width) - 1);
         let (top, bottom) = within(from.1, to.1, clip.top.max(0), clip.bottom.min(window.height) - 1);
         let (columns, rows) = ((right - left + 1).max(0), (bottom - top + 1).max(0));
-        let at = window.origin.0;
-        let words = (at + right).div_euclid(16) - (at + left).div_euclid(16) + 1;
+        let (at, depth) = (window.origin.0, window.depth);
+        let words = ((at + right + 1) * depth - 1).div_euclid(16) - ((at + left) * depth).div_euclid(16) + 1;
         let whole = columns > (from.0 - to.0).abs() && rows > (from.1 - to.1).abs();
         Ok((columns, rows, words, !whole))
     }
@@ -1932,6 +1932,7 @@ impl Engine {
             row_bytes: saved.row_bytes,
             display_rows: from.row_bytes,
             screen,
+            depth: from.depth,
             compressed: 0,
             differing: 0,
             gave_up: true,
@@ -1957,7 +1958,7 @@ impl Engine {
     /// device in clocks, read out (`save_clocks`).
     fn restore_cost(&self, saved: &Window, compressed: Option<(i32, i32)>, at: (i32, i32), screen: i32) -> Result<f64, Stop> {
         let rows = (saved.row_bytes, self.window(self.display)?.row_bytes, screen);
-        Ok(save_clocks::restore_clocks(at, (saved.width, saved.height), rows, compressed))
+        Ok(save_clocks::restore_clocks(at, (saved.width, saved.height), saved.depth, rows, compressed))
     }
 
     /// A window's frame drawn about it, on the display, under its clip

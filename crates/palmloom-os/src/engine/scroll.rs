@@ -119,12 +119,17 @@ impl Engine {
     }
 
     /// A bar drawn as it is set, in its form or by `SclDrawScrollBar`; one
-    /// with nothing to scroll 500 (case:offover3, traced: its
+    /// with nothing to scroll 500, and erased where it was
+    /// drawn before (case:offover3, traced: its
     /// form's bar 106,000, where ours charged none).
     pub(super) fn bar_drawn_clocks(&self, bar: u32) -> Result<f64, Stop> {
         let [value, min, max, page] = [VALUE, MIN, MAX, PAGE].map(|field| self.read16(bar + field));
         let set = [value?, min?, max?, page?];
         if set[2] as i16 <= set[1] as i16 {
+            if self.read16(bar + ATTR)? & VISIBLE != 0 {
+                let [_, _, width, height] = self.rect_at(bar)?;
+                return Ok(1_000.0 + self.erased_clocks(width, height));
+            }
             return Ok(500.0);
         }
         self.bar_clocks(bar, set)

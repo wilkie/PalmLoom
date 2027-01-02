@@ -210,7 +210,7 @@ impl Engine {
         let mut clocks = 4_890.0;
         if attr & SAVE_BEHIND != 0 && attr & VISIBLE == 0 {
             let [_, _, width, height] = Self::on_screen(framed);
-            clocks += 5_436.0 + f64::from(height) * (175.65 + 1.0638 * f64::from(width));
+            clocks += self.erased_clocks(width, height);
             if self.read32(form + BITS_BEHIND)? == 0 {
                 clocks += 10_400.0;
             }
@@ -280,12 +280,14 @@ impl Engine {
                 if self.read16(form + WINDOW_FLAGS)? & MODAL == 0 {
                     let (wide, _) = Self::measured(TITLE_FONT, &text)?;
                     let letters = 153.3 * count(text.len()) - 59.5 * f64::from(wide);
-                    return Ok(30_410.0 + letters + self.text_shown(TITLE_FONT, &text, (3, 2), origin)?);
+                    let drawn = self.title_text_clocks(TITLE_FONT, &text, (3, 2), origin)?;
+                    return Ok(30_410.0 + letters + drawn.unwrap_or_else(|| text_guessed(&text)));
                 }
                 let (wide, _) = Self::measured(TITLE_FONT, &text)?;
                 let help = if self.read16(form + HELP)? == 0 { 0.0 } else { 40_000.0 };
                 let letters = 321.4 * count(text.len()) - 106.4 * f64::from(wide);
-                17_580.0 + help + letters + self.text_shown(TITLE_FONT, &text, ((width - wide + 1) / 2, 0), origin)?
+                let drawn = self.title_text_clocks(TITLE_FONT, &text, ((width - wide + 1) / 2, 0), origin)?;
+                17_580.0 + help + letters + drawn.unwrap_or_else(|| text_guessed(&text))
             }
             // A label: 265, 2,000 a line of it, and 59.5 a letter, its length
             // taken and its width (516 traced, most within 70).
@@ -372,10 +374,10 @@ impl Engine {
         let Some(bitmap) = self.any_resource(*b"Tbmp", id) else {
             return Ok(0.0);
         };
-        let mut head = [0; 9];
-        for (word, bytes) in head.iter_mut().zip(bitmap.chunks_exact(2)) {
-            *word = u16::from_be_bytes([bytes[0], bytes[1]]);
-        }
+        let head = super::cost::bitmap_drawn(self.drawn_in()?.depth(), |at| {
+            let bytes = bitmap.get(at as usize..at as usize + 2)?;
+            Some(u16::from_be_bytes([bytes[0], bytes[1]]))
+        });
         Ok(10_460.0 + self.found_cost(0xA05F, *b"Tbmp", id) + self.bitmap_clocks(&head, place, true)?)
     }
 
@@ -408,8 +410,12 @@ impl Engine {
             (BUTTON | REPEATING_BUTTON, 2) => 135_500.0,
             (PUSH_BUTTON, _) if attr & ON != 0 => 42_980.0 + 201.6 * letters + 86.5 * f64::from(width),
             (BUTTON | REPEATING_BUTTON | PUSH_BUTTON, _) => 29_790.0 + 241.3 * letters,
-            (CHECKBOX, _) if attr & ON != 0 => 21_500.0 + 150.0 * letters,
-            (CHECKBOX, _) => 22_300.0 + 90.0 * letters,
+            // Its box a letter of a font's, as deep as the display.
+            (CHECKBOX, _) => {
+                let mark = u8::from(attr & ON != 0);
+                let deeper = self.text_deeper(super::forms::CHECK_FONT, &[mark], (left, top), origin)?;
+                deeper + if mark != 0 { 21_500.0 + 150.0 * letters } else { 22_300.0 + 90.0 * letters }
+            }
             (SELECTOR_TRIGGER, _) => 44_550.0,
             _ => 31_000.0,
         };
@@ -420,6 +426,11 @@ impl Engine {
     /// fonts, 5,443 a character.
     pub(super) fn text_shown(&mut self, font: u8, text: &[u8], at: (i32, i32), origin: (i32, i32)) -> Result<f64, Stop> {
         let read = self.whole_text_clocks(font, text, at, origin)?;
-        Ok(read.unwrap_or(3_600.0 + 5_443.0 * f64::from(u32::try_from(text.len()).unwrap_or(u32::MAX))))
+        Ok(read.unwrap_or_else(|| text_guessed(text)))
     }
+}
+
+/// A text's clocks without a ROM's fonts.
+fn text_guessed(text: &[u8]) -> f64 {
+    3_600.0 + 5_443.0 * f64::from(u32::try_from(text.len()).unwrap_or(u32::MAX))
 }

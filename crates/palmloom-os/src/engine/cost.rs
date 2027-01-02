@@ -53,6 +53,39 @@ pub(super) fn searched(passed: usize, read: bool) -> f64 {
     392.0 * f64::from(u32::try_from(passed).unwrap_or(u32::MAX)) + if read { 12_560.0 } else { 0.0 }
 }
 
+/// A bitmap's bits a pixel, by its first words: one of a version 0.
+fn bitmap_depth(head: &[u16; 9]) -> i32 {
+    if head[4].trailing_zeros() >= 8 { 1 } else { i32::from(head[4] >> 8) }
+}
+
+/// The first words of the bitmap drawn of a family, in a window of a depth,
+/// a word of it read by its place: the one of that depth, else the deepest
+/// of less, as `WinDrawBitmap` takes it (Lode Runner's in two bits a pixel
+/// beside one, traced: 216,902, where one widened is 167,000).
+pub(super) fn bitmap_drawn(depth: i32, word: impl Fn(u32) -> Option<u16>) -> [u16; 9] {
+    /// No family has as many.
+    const MOST: usize = 8;
+    let head = |at: u32| {
+        let mut words = [0; 9];
+        for (index, read) in (0..).zip(&mut words) {
+            *read = word(at + index * 2).unwrap_or(0);
+        }
+        words
+    };
+    let (mut at, mut drawn) = (0, head(0));
+    for _ in 0..MOST {
+        let next = head(at);
+        if bitmap_depth(&next) <= depth {
+            drawn = next;
+        }
+        if next[4].trailing_zeros() >= 8 || next[5] == 0 || bitmap_depth(&next) >= depth {
+            break;
+        }
+        at += u32::from(next[5]) * 4;
+    }
+    drawn
+}
+
 impl Engine {
     /// Charges `FrmHandleEvent` of a pen come down for the objects it looks
     /// at: each asked its kind, those the pen can be on whether they are
@@ -794,10 +827,7 @@ impl Engine {
     /// a cost of a part and a part a row fits none of; not a rule found.
     fn bitmap_cost(&self) -> Result<f64, super::Stop> {
         let bitmap = self.arg32(0)?;
-        let mut words = [0; 9];
-        for (index, word) in (0..).zip(&mut words) {
-            *word = self.read16(bitmap + index * 2).unwrap_or(0);
-        }
+        let words = bitmap_drawn(self.drawn_in()?.depth(), |at| self.read16(bitmap + at).ok());
         self.bitmap_clocks(&words, (self.arg16(4)? as i16, self.arg16(6)? as i16), bitmap > self.drawn_in()?.bits_at())
     }
 
@@ -815,7 +845,10 @@ impl Engine {
             let right = if across <= 0 { 35.0 } else { 0.0 };
             return Ok(if self.drawing_offscreen()? { 7_162.0 } else { 7_125.0 - right });
         }
-        if self.drawn_in()?.depth() == 2 {
+        // One of the window's own depth is copied as it is; of less, each of
+        // its pixels widened.
+        let depth = self.drawn_in()?.depth();
+        if depth == 2 && bitmap_depth(head) != 2 {
             return self.gray_bitmap_clocks(head, (x, y), (across, down));
         }
         // Only its rows on the display cost (10 by 16 and 16 by 21 partly
@@ -824,8 +857,8 @@ impl Engine {
         let height = f64::from(down);
         let offscreen = self.drawing_offscreen()?;
         // The words of the window's bits a row spans, from its own corner.
-        let first = self.drawn_in()?.origin().0 + i32::from(x);
-        let last = first + i32::from(width as i16).max(1) - 1;
+        let first = (self.drawn_in()?.origin().0 + i32::from(x)) * depth;
+        let last = first + i32::from(width as i16).max(1) * depth - 1;
         let words = last.div_euclid(16) - first.div_euclid(16) + 1;
         if flags & 0x8000 != 0 {
             // Compressed by rows: 11,875 (off the screen 241 less of a word
@@ -862,10 +895,10 @@ impl Engine {
         // traced).
         let window = self.drawn_in()?;
         let (left, top) = window.origin();
-        let from = ((clip.left - i32::from(x)).max(0), (clip.top - i32::from(y)).max(0));
-        let to = (left + i32::from(x) + from.0, top + i32::from(y) + from.1);
+        let from = ((clip.left - i32::from(x)).max(0) * depth, (clip.top - i32::from(y)).max(0));
+        let to = ((left + i32::from(x)) * depth + from.0, top + i32::from(y) + from.1);
         let rows = (i32::from(row_bytes), window.row_bytes());
-        let copy = super::copy_clocks::paint_copy(from, to, (across, down), rows, above);
+        let copy = super::copy_clocks::paint_copy(from, to, (across * depth, down), rows, above);
         Ok(7_494.0 + f64::from(copy))
     }
 

@@ -61,6 +61,14 @@ pub(super) fn popup_frame_clocks(width: f64, height: f64) -> f64 {
 }
 
 impl Engine {
+    /// `erase_clocks` on the display at its depth: in two bits a pixel as
+    /// many words of its bits again.
+    pub(super) fn erased_clocks(&self, width: i32, height: i32) -> f64 {
+        let (width, height) = (f64::from(width), f64::from(height));
+        let deeper = if self.depth == 2 { 22.0 * width / 16.0 * height } else { 0.0 };
+        erase_clocks(width, height) + deeper
+    }
+
     /// `WinDrawRectangle` and `WinEraseRectangle`. Square-cornered, drawn:
     /// 5,100, and a row by the words it touches, as erased (130 of five
     /// programs, traced, within 110); erased: 5,436, and a row
@@ -79,7 +87,7 @@ impl Engine {
             // As its clip leaves it (Blocks' board, 160 square from column
             // 101, 15 traced).
             let (columns, rows, words, _) = self.line_shown((left, top), (left + across - 1, top + down - 1))?;
-            let whole = columns == words * 16;
+            let whole = columns * self.drawn_in()?.depth() == words * 16;
             if erase {
                 return Ok(off + erase_shown_clocks(words, rows, whole));
             }

@@ -3380,8 +3380,7 @@ and where a program draws the rows itself, what comes after them in the form is
 charged after it has. Of nine forms with tables looked at again, seven are
 within 5,200 clocks of the device up to the program's first row, and the others
 8,400 and 15,600 out; many such had been some 50,000 out. An arrow of a list is a guess, and what the system's own table items cost
-is only roughly known. Forms in which gray text is drawn, Chess Genius's and
-Lode Runner's, are still 197,000 to 364,000 too quick.
+is only roughly known.
 
 `offover3`, which had agreed, then parted by a tick, and had agreed by errors
 that cancelled. A probe is put on the device a byte at a time where its
@@ -3390,6 +3389,16 @@ resources begin at an odd place, at twice the clocks, which ours did not know
 or 78,000 past the tenth (fifteen probes traced). And the recorder holds a button
 of 300 milliseconds for 18 of its frames or 19 as its own sum rounds: ours now
 makes the same sum, which tells all 2,124 presses in the logs.
+
+Drawing in two bits a pixel was timed as if in one. Chess Genius's and Lode
+Runner's forms were drawn 61,000 to 364,000 clocks too soon. Each letter goes
+through a path of its own there, read out of the ROM and counted: of 104 texts
+the two programs draw, 103 are within 2 clocks of the device. Titles, inverted,
+go a slower way still, each row widened by a call. Of a bitmap that comes in both
+depths, the one of two bits is drawn, where ours reckoned the other. The screen
+saved behind a dialog and a rectangle erased have twice the words a row. The
+forms are now 1,400 to 24,500 too quick, and Lode Runner's under 12,000.
+Rectangles inverted in two bits a pixel have not been looked at.
 
 ## Risks
 

@@ -451,7 +451,7 @@ impl Engine {
             // measured: case:tableelsewhere#over black].
             if invalid_only {
                 steps.push_back(Step::Erase([left, y, width, tall]));
-                self.cpu.cycles += super::frame_clocks::erase_clocks(f64::from(width), f64::from(tall)) as u64;
+                self.cpu.cycles += self.erased_clocks(width, tall) as u64;
             }
             for &(column, x, wide) in &columns {
                 // A number leaves the font bold, and every other item as it
@@ -483,7 +483,7 @@ impl Engine {
             steps.push_back(Step::Erase([left, bottom, width, below]));
             // Of one drawn whole; one drawn again has it in its own.
             if !invalid_only {
-                let erased = super::frame_clocks::erase_clocks(f64::from(width), f64::from(below));
+                let erased = self.erased_clocks(width, below);
                 steps.push_back(Step::Spent(770 + erased as u64));
             }
         }

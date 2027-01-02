@@ -94,7 +94,8 @@ fn count(value: i32) -> u32 {
     u32::try_from(value.max(0)).unwrap_or(0)
 }
 
-/// What a save is, for its clocks.
+/// What a save is, for its clocks: in pixels, its columns' words counted by
+/// their bits (Lode Runner's four dialogs over a gray screen, traced).
 pub(super) struct Save {
     /// Where it is from on the display, and its window's size.
     pub(super) left: i32,
@@ -106,6 +107,8 @@ pub(super) struct Save {
     pub(super) row_bytes: i32,
     pub(super) display_rows: i32,
     pub(super) screen: i32,
+    /// The bits a pixel of both.
+    pub(super) depth: i32,
     /// The lines compressed, and the bytes of them past the first that
     /// differ from the line before.
     pub(super) compressed: i32,
@@ -129,8 +132,9 @@ fn on_display(at: i32, size: i32, screen: i32) -> (i32, i32) {
 pub(super) fn save_clocks(save: &Save) -> f64 {
     let (x, width) = on_display(save.left, save.width, save.screen);
     let (y, lines) = on_display(save.top, save.height, save.screen);
+    let (x, width) = (x * save.depth, width * save.depth);
     let rows = (save.display_rows, save.row_bytes);
-    let into = (x - save.left, y - save.top);
+    let into = (x - save.left * save.depth, y - save.top);
     if save.left < 0 || save.top < 0 {
         let rest = match (save.left < 0, save.top < 0) {
             (true, true) => 31_156,
@@ -166,10 +170,11 @@ pub(super) fn save_clocks(save: &Save) -> f64 {
 /// lines and their differing bytes as the save found them,
 /// or as they are. Left of the display or above it, its rest 17,118 and
 /// 17,120, both 17,230, and the copy as any.
-pub(super) fn restore_clocks(at: (i32, i32), size: (i32, i32), (row_bytes, display_rows, screen): (i32, i32, i32), compressed: Option<(i32, i32)>) -> f64 {
+pub(super) fn restore_clocks(at: (i32, i32), size: (i32, i32), depth: i32, (row_bytes, display_rows, screen): (i32, i32, i32), compressed: Option<(i32, i32)>) -> f64 {
     let (x, width) = on_display(at.0, size.0, screen);
     let (y, lines) = on_display(at.1, size.1, screen);
-    let from = (x - at.0, y - at.1);
+    let (x, width) = (x * depth, width * depth);
+    let from = (x - at.0 * depth, y - at.1);
     let rows = (row_bytes, display_rows);
     let Some((compressed, differing)) = compressed else {
         let rest = match (at.0 < 0, at.1 < 0) {
