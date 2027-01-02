@@ -871,7 +871,7 @@ impl Engine {
         // The choice read and its program looked for, through the running
         // one's resources too, before `SysUIAppSwitch` (18 of six
         // programs', traced, within a twentieth of a tick).
-        self.cpu.cycles += 781_000 + 360 * self.resources.len() as u64;
+        self.cpu.cycles += 773_900 + 360 * self.resources.len() as u64;
         let own = match choice {
             20 => b"date",
             21 => b"addr",

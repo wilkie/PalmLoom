@@ -696,7 +696,10 @@ impl Engine {
     ///
     /// The system's interrupt takes some 60,000 clocks more of the tick it
     /// converts the battery at, where it sums a block of memory too (from
-    /// 56,000 to 63,000; at ticks 1,110 to 3,110: case:trapcost12,
+    /// 56,000 to 63,000), and 54,300 where the pen is looked at in that
+    /// tick, the digitizer read once for both (a control's wait for the
+    /// pen, the same calls in a tick with it and one without:
+    /// case:corpus/alcalckeys2, traced; at ticks 1,110 to 3,110: case:trapcost12,
     /// case:trapcost13, case:trapcost24, traced, the tick placed by
     /// case:launchticks), a program woken by that tick waiting for it as
     /// well (BM at ticks 1,110 and, as the pen is lifted, 1,648: traced).
@@ -769,7 +772,14 @@ impl Engine {
     /// The clocks the system's own check takes of this tick.
     fn checked(&self) -> u64 {
         const TAKEN: u64 = 60_000;
-        if self.battery_reads().last() == Some(&self.events.ticks) { TAKEN } else { 0 }
+        const WITH_PEN: u64 = 54_300;
+        if self.battery_reads().last() != Some(&self.events.ticks) {
+            0
+        } else if self.digitizer_read() || self.pen_noticed(false) > 0 {
+            WITH_PEN
+        } else {
+            TAKEN
+        }
     }
 
     /// A routine called at its address, the table's or one

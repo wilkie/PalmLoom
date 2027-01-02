@@ -380,7 +380,7 @@ case = "corpus/bigclipkeys"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "p8" }
 kind = "gap"
-reason = "The insertion point is half a blink on from the reference's. A tap on the scroll bar at tick 3,305 takes 0.15 of a tick less than there, so the next turn is counted from that tick and not the one after, and a tap 100 ticks on finds it due where the reference's is due a tick later (traced). What a scroll bar's tap costs is measured of this one only."
+reason = "The insertion point is half a blink on from the reference's. A tap on its field at tick 3,305 takes 0.15 of a tick less than there, so the next turn is counted from that tick and not the one after, and a tap 100 ticks on finds it due where the reference's is due a tick later (traced)."
 
 [[gap]]
 case = "corpus/mazeracekeys"

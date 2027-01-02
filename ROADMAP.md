@@ -3319,6 +3319,17 @@ wait called late ends is no longer turned in that wait. Blocks, Pocket Racer and
 a maze race now keep the device's pace closely enough to agree throughout their
 recordings; PAC's game and two of the road's pictures, gaps till now, agree.
 
+What the pen does in a control, a field and the silkscreen was then set beside
+205 programs' traces. A control let go of takes what its turning back takes, by
+its style, its frame and its size, from 15,000 clocks to 45,000, where all took
+20,000; a field or a control looks at the pen by what has the focus; the
+silkscreen's button gives the program back 10,700 clocks past the tick it is let
+go of at, not 20,000. `FrmInitForm` is charged by its resource's place, its size,
+its objects by kind and each list's items, 173 of 197 forms within 600 clocks.
+The battery's check shares the digitizer's read with the pen's: 54,300 clocks of
+a tick the pen is looked at in, 60,000 of any other. PAC's loop, 1,260 ticks of
+it and its game, keeps within a hundredth of a tick of the device's.
+
 ## Risks
 
 

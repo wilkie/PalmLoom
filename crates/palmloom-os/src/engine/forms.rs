@@ -142,8 +142,6 @@ pub(super) const PEN_DOWN_EVENT: u16 = 1;
 pub(super) const KEY_DOWN_EVENT: u16 = 4;
 const CTL_ENTER: u16 = 7;
 pub(super) const CTL_EXIT: u16 = 8;
-/// What a control let go of takes, in clocks.
-const LET_GO: u64 = 20_000;
 pub(super) const CTL_SELECT: u16 = 9;
 /// The bit of a form's attributes `FrmGetUserModifiedState` asks.
 const USER_MODIFIED: u8 = 0x10;
@@ -1856,15 +1854,10 @@ impl Engine {
         let Some((index, kind, at)) = under else {
             return self.pen_down_on_title(form, point);
         };
+        self.charge_tapped(form, index, kind)?;
         let editing = self.leave_focus(form, index)?;
         if matches!(kind, FIELD | TABLE) {
             self.write16(form + FOCUS, index)?;
-        }
-        // The control's own look at the pen and its event queued, 8,050, and
-        // the focus taken from a field first, 1,350 (29 taps of fifteen
-        // programs, traced, within 100).
-        if kind == CONTROL {
-            self.cpu.cycles += 8_050 + if editing.is_some() { 1_350 } else { 0 };
         }
         let taken = match kind {
             CONTROL => self.control_pen_down(at, event)?,
@@ -1900,6 +1893,24 @@ impl Engine {
             self.release_table_focus(table, vec![Step::Answer(u32::from(taken))])?;
         }
         Ok(taken)
+    }
+
+    /// What a control or a field takes to look at the pen and queue its
+    /// event, by what has the form's focus before: a control 8,050, 1,350
+    /// more with something in it; a field 5,640, 6,260 with the focus
+    /// itself, 9,700 with another's to take (29 taps of controls and 60 of
+    /// fields, of 35 programs, traced, most within 100).
+    fn charge_tapped(&mut self, form: u32, index: u16, kind: u8) -> Answer {
+        let focus = self.read16(form + FOCUS)?;
+        self.cpu.cycles += match (kind, focus) {
+            (CONTROL, NO_ID) => 8_050,
+            (CONTROL, _) => 9_400,
+            (FIELD, NO_ID) => 5_640,
+            (FIELD, _) if focus == index => 6_260,
+            (FIELD, _) => 9_700,
+            _ => 0,
+        };
+        Ok(())
     }
 
     /// What has the active form's focus lets go of it for another object,
@@ -2073,6 +2084,27 @@ impl Engine {
         Ok(Self::frames_rectangle(self.control_frame(control)?, self.rect_at(control + 2)?))
     }
 
+    /// What a control takes from the pen found lifted to its event queued,
+    /// its sound asked for: 14,700, and its turning back, which a push
+    /// button and a check box have none of; square, as `WinInvertRectangle`
+    /// inverts it, and a button's with a frame by its height and the words
+    /// of 16 pixels it touches (487 taps of 90 programs, traced, half
+    /// within 1,000: where in its loop the lifting falls is not followed).
+    fn let_go_clocks(&self, control: u32, style: u8, [left, _, width, height]: [i32; 4]) -> Result<u64, Stop> {
+        const LET_GO: f64 = 14_700.0;
+        if style == PUSH_BUTTON || style == CHECKBOX {
+            return Ok(LET_GO as u64);
+        }
+        let rows = f64::from(height);
+        let framed = self.control_attr(control)? & FRAME_BITS != 0;
+        Ok(if style == BUTTON && framed {
+            let words = (left + width - 1).div_euclid(16) - left.div_euclid(16) + 1;
+            40_870.0 + rows * (72.6 + 28.2 * f64::from(words))
+        } else {
+            LET_GO + 300.0 + super::frame_clocks::invert_clocks(left, f64::from(width), rows)
+        } as u64)
+    }
+
     /// The pen put down on a control: a `ctlEnterEvent` made of its event,
     /// where the control takes any.
     fn control_pen_down(&mut self, control: u32, event: u32) -> Result<bool, Stop> {
@@ -2178,10 +2210,7 @@ impl Engine {
             self.woken_at(self.events.ticks + 1);
         };
         self.track_pen();
-        // Shown let go of, its sound asked for and its event queued: 0.12
-        // of a tick from the pen found lifted (case:corpus/roadkeys2 and
-        // case:corpus/deuceskeys2, 38 traced).
-        self.cpu.cycles += LET_GO;
+        self.cpu.cycles += self.let_go_clocks(control, style, framed)?;
         if !on {
             self.enqueue_lifted(event, CTL_EXIT, &data, point)?;
             return Ok(false);

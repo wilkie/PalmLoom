@@ -87,6 +87,44 @@ impl Engine {
         })
     }
 
+    /// `FrmInitForm`'s: the resource looked for, copied, and its offsets
+    /// made addresses, an object at a time, and a list's items, the length
+    /// of each taken [read out: Palm III ROM 3.0 +$44B9A, +$48D20; 197
+    /// forms of 120 programs, traced, 173 of them within 600].
+    pub(super) fn form_init_clocks(&self, id: u16) -> f64 {
+        const LIST: u8 = 2;
+        const ENTRIES: usize = 68;
+        let count = |form: &[u8], at: usize| {
+            form.get(at..).and_then(|two| two.first_chunk()).map_or(0, |two| usize::from(u16::from_be_bytes(*two)))
+        };
+        let looked = self.found_cost(0xA05F, *b"tFRM", id);
+        let Some(form) = self.resource(*b"tFRM", id) else {
+            return looked;
+        };
+        let number = |of: usize| f64::from(u32::try_from(of).unwrap_or(u32::MAX));
+        let mut clocks = looked + 25_100.0 + 15.0 * number(form.len());
+        for index in 0..count(form, super::forms::OBJECT_COUNT as usize) {
+            let entry = ENTRIES + 6 * index;
+            let Some(&kind) = form.get(entry) else {
+                break;
+            };
+            clocks += match kind {
+                1 | 8 | 9 => 540.0,
+                LIST => 890.0,
+                3 => 1_085.0,
+                _ => 330.0,
+            };
+            if kind == LIST {
+                let list = count(form, entry + 4);
+                let items = count(form, list + 16);
+                let text = form.get(list + 32 + 4 * items..).unwrap_or_default();
+                let chars: usize = text.split(|&byte| byte == 0).take(items).map(<[u8]>::len).sum();
+                clocks += 588.0 * number(items) + 21.6 * number(chars);
+            }
+        }
+        clocks
+    }
+
     /// `FrmDrawForm`, past saving the screen behind it (`save_clocks`):
     /// 3,880 for a form with nothing in it, and 10,400 more to save;
     /// erased, where it saves and is not shown, as `WinEraseRectangle` of

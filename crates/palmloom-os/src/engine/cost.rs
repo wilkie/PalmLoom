@@ -190,7 +190,8 @@ impl Engine {
             // TimSetSeconds: as it goes (`tell_time_set`).
             0xA0F6 => 0.0,
             0xA306 => self.flp_em_cost()?,
-            0xA0C2 => 669.0,
+            // SysRandom (10,000 calls of PAC, traced).
+            0xA0C2 => 668.0,
             // EvtEnqueueKey, and EvtFlushKeyQueue (case:trapcost45).
             0xA12D => 2_000.0,
             0xA12C => 1_000.0,
@@ -234,7 +235,7 @@ impl Engine {
             // Of another depth than one bit a pixel, not measured.
             0xA20A => self.scroll_clocks()?.unwrap_or(0.0),
             0xA213 => self.line_cost()?,
-            0xA226 => self.bitmap_cost()? - self.bitmap_aligned(),
+            0xA226 => self.bitmap_cost()? - self.bitmap_aligned() - 3.3,
             // MemHandleLock with MemHandleUnlock 9,553: halved between the
             // two, how the pair is split not measured.
             0xA021 => 4_648.0,
@@ -331,7 +332,11 @@ impl Engine {
             // a call: 32 more of EvtGetEvent, 69 of SysHandleEvent and 46
             // of FrmHandleEvent than trapcost15 said to a tick (traced).
             0xA11D if self.arg32(4)? == 0 && self.no_change_waiting() => {
-                7_362.0 + if self.insertion_enabled() { 690.0 } else { 0.0 }
+                // The pen held, its queue is looked through, 222
+                // (case:pollpen, traced, each of 1,322).
+                7_362.0
+                    + if self.insertion_enabled() { 690.0 } else { 0.0 }
+                    + if self.pen_down_now() { 222.0 } else { 0.0 }
             }
             0xA0A9 if self.nil_event(0)? => self.nil_handled_cost(),
             0xA1BF if self.nil_event(4)? => 475.0 + self.menu_looked_at(108.0)?,
@@ -483,14 +488,7 @@ impl Engine {
             // copying it and making its window, and 1,020 an object of it
             // (63 programs, traced, half of them within 2,400: what else it
             // turns on is not found).
-            0xA16F => {
-                let id = self.arg16(0)?;
-                let objects = self
-                    .resource(*b"tFRM", id)
-                    .and_then(|form| form.get(super::forms::OBJECT_COUNT as usize..)?.first_chunk::<2>())
-                    .map_or(0, |count| u16::from_be_bytes(*count));
-                37_800.0 + 1_020.0 * f64::from(objects)
-            }
+            0xA16F => self.form_init_clocks(self.arg16(0)?),
             // MemHandleNew, and some 130 for each made before it.
             0xA01E => {
                 self.live.handles += 1;
@@ -967,14 +965,13 @@ impl Engine {
     }
 
     /// What `SysHandleEvent` of a nil event costs: 487 a call; from tick
-    /// 1,583 until the pen first goes down, 3,076, within 41 of what 2,000 calls' 38 ticks
-    /// say and what PAC's 6,000 turns of its loop from tick 1,583 to 2,004
-    /// take (200 calls at ticks 1,568 and 1,588 of a probe's, 0 ticks and
+    /// 1,583 until the pen first goes down, 3,072, as 5,800 turns of PAC's
+    /// loop from tick 1,583 to 2,060 have it, and 2,000 calls' 38 ticks (200 calls at ticks 1,568 and 1,588 of a probe's, 0 ticks and
     /// 3; PAC's loop dearer from its call at 1,583 to its tap: traced).
     /// Why, and whether it comes again after the pen, is not measured.
     fn nil_handled_cost(&self) -> f64 {
         if self.events.ticks >= 1_583 && self.pen_never_down() {
-            3_076.0
+            3_072.0
         } else {
             487.0
         }

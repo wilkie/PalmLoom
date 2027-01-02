@@ -3195,11 +3195,11 @@ impl Engine {
     }
 
     /// The pen followed by `SysHandleEvent` till it is lifted, looked for
-    /// at each tick: back to the program 0.12 of a tick past the edge it is
-    /// found lifted at (case:corpus/renjukeys2 and four more, traced;
-    /// case:alarmmenu).
+    /// at each tick: back to the program 10,700 clocks past the edge it is
+    /// found lifted at (461 taps of 129 programs, traced, half within
+    /// 1,000; case:alarmmenu).
     pub(super) fn pen_followed_out(&mut self) {
-        const BACK: u64 = 20_000;
+        const BACK: u64 = 10_700;
         let free = self.pen_free_at();
         if free > self.events.ticks {
             self.woken_past(free, BACK);
