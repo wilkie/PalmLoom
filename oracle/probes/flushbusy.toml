@@ -1,0 +1,3 @@
+about = "EvtFlushPenQueue with the pen down, the program busy till after it is lifted"
+configurations = ["iii-30"]
+timeout = 300

@@ -175,9 +175,13 @@ pub(super) const NO_ID: u16 = 0xFFFF;
 
 /// A form's field given the focus again past its insertion point's drawing:
 /// its font set, its text before the point measured and Graffiti's state
-/// set, 104,000 in all from `FldGrabFocus` to the menu's being set
-/// (case:twiceplay4, traced; case:corpus/exerlogkeys2, a blink by it).
-const FOCUSED_CLOCKS: u64 = 56_000;
+/// set (case:twiceplay4, case:corpus/addassisreset, traced;
+/// case:corpus/exerlogkeys2, a blink by it).
+const FOCUSED_CLOCKS: u64 = 44_000;
+
+/// And its Graffiti indicator drawn, where it has one (seven returns of four
+/// cases, traced: a letter of a font's, and its font set).
+const INDICATED_CLOCKS: u64 = 11_000;
 
 /// The caller's own A2, A3 and D3, put back as a form's handler returns.
 type Kept = [u32; 3];
@@ -1171,9 +1175,16 @@ impl Engine {
         {
             self.focus_field(Some(field), None)?;
             self.shift_if_empty(field)?;
-            self.cpu.cycles += FOCUSED_CLOCKS;
+            // One that takes none is let be at once [read out: +$367D8;
+            // measured: case:corpus/checkkeys, traced].
+            if self.takes_focus(field)? {
+                self.cpu.cycles += FOCUSED_CLOCKS;
+            }
         }
         if another {
+            if form != 0 && self.read16(form + ATTR)? & VISIBLE != 0 && self.graffiti_state_at()?.is_some() {
+                self.cpu.cycles += INDICATED_CLOCKS;
+            }
             self.indicator_again()?;
         }
         Ok(())
@@ -1376,14 +1387,15 @@ impl Engine {
 
     /// What letting go of a form costs by what it holds, as the active one
     /// is returned from: 353 clocks each of its objects, 700 more a field
-    /// and 18,000 its text freed, and 6,400 its menu let go of [read out:
-    /// +$3CC12; 17 programs', traced].
+    /// or 11,650 its text freed, 4,900 where its lines start freed, and
+    /// 6,400 its menu let go of [read out: +$3CC12; 17 programs', traced].
     fn closed_clocks(&self, form: u32) -> Result<u64, Stop> {
         let mut clocks = if self.menu_current() { 6_400 } else { 0 };
         for index in 0..self.object_count(form)? {
             clocks += 353;
             if let (FIELD, at) = self.object(form, index)? {
-                clocks += if self.read32(at + super::fields::HANDLE)? == 0 { 700 } else { 18_700 };
+                clocks += if self.read32(at + super::fields::HANDLE)? == 0 { 700 } else { 11_650 };
+                clocks += if self.read32(at + super::fields::LINES)? == 0 { 0 } else { 4_900 };
             }
         }
         Ok(clocks)

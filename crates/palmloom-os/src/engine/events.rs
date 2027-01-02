@@ -2320,6 +2320,7 @@ impl Engine {
             return;
         };
         events.seen_again = again;
+        events.small.unsaid = true;
         if let Some(drag) = &mut events.drag {
             drag.from = again;
             drag.told = drag.at(again);
@@ -3063,12 +3064,16 @@ impl Engine {
 
     /// The pen that ended a wait given a `nilEvent`, or a window's event
     /// before its own, lifted since: both are still in its queue (Tank!, a
-    /// tap of 0.2 s over before its next call, traced).
+    /// tap of 0.2 s over before its next call, traced). So is one the queue
+    /// was flushed in, a stroke too, from where it was found again
+    /// [measured: case:flushbusy].
     fn lifted_unsaid(&mut self) {
+        let began = self.events.presses.last().map_or(0, |press| press.0);
+        let flushed = self.events.seen_again > began;
         let unsaid = std::mem::take(&mut self.events.small.unsaid) || self.events.entered_for_pen;
         if unsaid
             && !self.events.said_down
-            && self.events.drag.is_none()
+            && (self.events.drag.is_none() || flushed)
             && let Some((_, _, until)) = self.events.touch
         {
             self.already_lifted(until);

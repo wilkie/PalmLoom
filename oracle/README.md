@@ -1267,6 +1267,7 @@ in the documentation; all of it is what an engine has to do to agree.
 | `trapcost50`, `trapcost51` | application preferences kept and not, and the search for databases gone on with, timed, alone and with a program installed beside |
 | `twicebridge`, `twicematch` | Bridge and Match-12 run, tapped, left and run again on what they saved, with other formats and the clock at the end of 28 February 2004: both deal by the ticks |
 | `timetold` | A program told that the clock is set: the command, its block, the launch's flags and the time it sees, by `TimSetSeconds` and by `SysBroadcastActionCode` |
+| `flushbusy` | EvtFlushPenQueue with the pen down and the program busy till after it is lifted: flushed early, late, as it is lifted and twice, taps and a stroke; whether the pen is said to go down and be lifted after |
 | `closekept` | `FrmCloseAllForms` and `FrmGotoForm` where a form's handler answers that it has handled `frmCloseEvent` |
 | `lasterr2` | What `DmGetLastErr` answers after each data manager call, an error left before it |
 | `filezoo`, `filezoo2`, `filezoo3` | 150 calls each in a pseudo-random order on up to three file streams: opened in every mode, written, read, sought, truncated, used up as read, closed and deleted; where each then is, and its database's blocks |

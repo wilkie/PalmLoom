@@ -3419,6 +3419,15 @@ showed in `corpus/pocketrakeys`, where the reference reads the clock a
 three-hundredth of a tick before its edge: the keys looked at after a hard
 button are 6,662 clocks a tick and 5,555 at the fifth, not 7,000.
 
+A tap that was still down as a program flushed the pen's queue, and was lifted
+before the program asked for an event, was lost: the device finds the pen again
+at its next sample and says its going down and its lifting after all, a stroke's
+too. Tank, run again with a tap on Applications left over, went on where the
+device's ends (`flushbusy`). Returning from a form was up to 55,000 clocks out: a
+field that takes no focus is let be at once, and was charged for taking it; the
+text and lines of its fields are freed as in a form closed; and the indicator
+drawn again was charged to nobody. Of 46 returns, two are more than 4,000 out.
+
 ## Risks
 
 

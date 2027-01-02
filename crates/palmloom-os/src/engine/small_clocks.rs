@@ -101,7 +101,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA198, 260.0), // FrmVisible
     (0xA19C, 7_280.0), // FrmPopupForm
     (0xA19D, 4_200.0), // FrmUpdateForm
-    (0xA19E, 15_600.0), // FrmReturnToForm, past the bits put back and `closed_clocks`
+    (0xA19E, 18_200.0), // FrmReturnToForm, past the bits put back and `closed_clocks`
     (0xA19F, 262.0), // FrmSetEventHandler
     (0xA1A2, 4_050.0), // FrmSaveAllForms
     (0xA1A4, 642.0), // FrmSetGadgetData
