@@ -244,10 +244,12 @@ impl Engine {
             // case:corpus/pilowormkeys, traced]; and where the program is
             // late to it, till a tap made since is lifted, as the pen is
             // asked for as it is now [read out: Palm III ROM 3.0 +$16A2C;
-            // measured: case:latesilk, case:corpus/sigmakeys, traced].
+            // measured: case:latesilk, case:corpus/sigmakeys, traced]. One
+            // lifted already is looked for once, to the tick's end (Pac's
+            // menu, traced).
             PEN_DOWN => {
-                if on_silkscreen && self.take_stroke().is_none() {
-                    self.pen_followed_out();
+                if on_silkscreen && self.take_stroke().is_none() && !self.pen_followed_out() {
+                    self.looked_late()?;
                 }
                 on_silkscreen
             }

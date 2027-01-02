@@ -358,18 +358,10 @@ impl Engine {
             0xA05E => 4_540.0,
             0xA05F | 0xA060 => self.resource_cost(selector)?,
             0xA061 => 222.0,
-            // DmCreateDatabase and DmDeleteDatabase: a part, and a part for
-            // each database the program has made and not deleted, fitted
-            // to 30 made and deleted in turn (62 ticks), 30 made in a run
-            // (41) and those found and deleted (43): how either grows with
-            // the databases there are is not found, this fits the three,
-            // with `DmFindDatabase`'s own of each found before it is
-            // deleted, the first of those made (case:trapcost21).
-            // And 200 a resource of the program's, the storage heap looked
-            // through past them; within 8,000, by whether the directory of
-            // databases has room to grow where it is (35 programs, traced).
-            0xA041 => 119_400.0 + 6_900.0 * self.made_databases() + 200.0 * self.own_held(),
-            0xA042 => 75_000.0 + 560.0 * self.made_databases(),
+            0xA041 => self.create_clocks()?,
+            // DmDeleteDatabase, 110 for each there is (case:randomcreate,
+            // traced, 61 deleted).
+            0xA042 => 79_300.0 + 110.0 * self.made_databases(),
             // MemHeapCompact, nothing to move: the dynamic heap 24,200 and 110
             // a handle, each chunk stepped over [read out: Palm III ROM 3.0
             // +$C03E]; the storage heap 11,500 and 600 a record made, the
@@ -450,6 +442,42 @@ impl Engine {
         })
     }
 
+    /// `DmCreateDatabase`: its header's chunk found in the device's storage
+    /// heap, 5,600 for each database made before, whose name is compared
+    /// with its own, 85 a letter they begin alike by, and the directory of them
+    /// an entry longer, where it is or moved (87 calls of 60 programs,
+    /// traced, half within 440 and all within 1,330). Of a probe, 200 a
+    /// resource of its own (case:trapcost21).
+    fn create_clocks(&self) -> Result<f64, super::Stop> {
+        const HEADER: u32 = 80;
+        let made = self.made_databases();
+        let Some(search) = self.storage_search(HEADER) else {
+            return Ok(118_000.0 + 6_900.0 * made + 200.0 * self.own_held());
+        };
+        let name = self.string(self.arg32(2)?)?;
+        let moved = self.directory_moves(made as u32).map_or(0.0, |found| 2_630.0 + 1.62 * found);
+        Ok(106_870.0 + search + 5_600.0 * made + 85.0 * self.letters_shared(&name) + moved)
+    }
+
+    /// `DmNewRecord`: its chunk found in the device's storage heap, and the
+    /// database's list an entry longer, where it is or moved: 160 calls of
+    /// 50 programs, traced, most within 150. Of a probe, whose storage
+    /// heap is not followed, 137.1 a record there is.
+    fn new_record_clocks(&mut self) -> Result<f64, super::Stop> {
+        let (database, size) = (self.arg32(0)?, self.arg32(8)?);
+        let held = self.records_held(database);
+        let Some(search) = self.storage_search(size) else {
+            let held = u32::try_from(held).unwrap_or(u32::MAX);
+            return Ok(35_314.0 + 137.1 * f64::from(held));
+        };
+        Ok(search
+            + match self.list_moves(database, 8) {
+                Some((found, bytes)) => 27_530.0 + 1.41 * found + 50.0 * f64::from(bytes.saturating_sub(80)),
+                None if held == 0 => 23_190.0,
+                None => 24_830.0,
+            })
+    }
+
     /// Calls of a few hundred clocks many programs make, and `FldSetText`,
     /// each traced: `StrCat` 690, 22 a character passed and 30 one copied
     /// (High 5, Blackjack and `BPM2Delay`, within 30); `StrCompare` 750 (7
@@ -512,11 +540,7 @@ impl Engine {
                 let made = self.made_databases();
                 if found { 169_700.0 + 4_900.0 * made } else { 150_600.0 + 4_680.0 * made }
             }
-            // DmNewRecord: and 137.1 a record there is.
-            0xA055 => {
-                let held = u32::try_from(self.records_held(self.arg32(0)?)).unwrap_or(u32::MAX);
-                35_314.0 + 137.1 * f64::from(held)
-            }
+            0xA055 => self.new_record_clocks()?,
             // DmDatabaseInfo, DmSetDatabaseInfo, DmNewHandle, DmSet and
             // MemLocalIDToLockedPtr, as DietLog sets up its databases.
             // One of the ROM's has its header where it is; its name asked

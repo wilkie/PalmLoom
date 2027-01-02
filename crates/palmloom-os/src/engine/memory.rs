@@ -12,10 +12,13 @@
 //! compacted]. The chunks are kept here, in Rust; their headers are
 //! written to the guest's memory too, for the dynamic heap.
 
+mod ledger;
+
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::fatal::{ERRORS, ERRORS_AT_START};
 use super::{Answer, Engine, Stop, fatal, fault};
+pub(super) use ledger::Ledger;
 
 /// Where the dynamic heap is, as `MemHeapPtr` answers [measured:
 /// case:heapplace#heap 0, after the trap table], and its size as
@@ -175,7 +178,7 @@ impl Chunk {
 }
 
 /// A heap's chunks, by the address of their contents.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub(super) struct Heap {
     id: u16,
     base: u32,
@@ -537,6 +540,7 @@ impl Engine {
             owner: OWNER,
         };
         self.heaps[heap].put(at, chunk);
+        self.in_ledger(heap, |ledger| ledger.made(at, size));
         self.write_headers(heap).ok()?;
         // The storage heap's as it is made [measured: case:refused].
         if heap == STORAGE_HEAP {
@@ -556,6 +560,7 @@ impl Engine {
             self.keep_storage_end();
         }
         if self.heaps[index].resize_here(at, size) {
+            self.in_ledger(index, |ledger| ledger.resized(at, at, size));
             self.write_headers(index)?;
             return Ok(0);
         }
@@ -579,6 +584,7 @@ impl Engine {
         let bytes = self.chunk_bytes(at, Chunk::room(chunk.size), asked)?;
         self.heaps[index].leave(at);
         self.heaps[index].put(to, Chunk { size, spare, ..chunk });
+        self.in_ledger(index, |ledger| ledger.resized(at, to, size));
         self.write(to, &bytes)?;
         self.write32(handle, to)?;
         self.write_headers(index)?;
@@ -624,6 +630,10 @@ impl Engine {
     /// where that one is locked, the biggest after it that is not and fits,
     /// the first of them [read out: Palm III ROM 3.0 +$C03E, +$C1AA].
     fn compact(&mut self, heap: usize) -> Answer {
+        // Not followed there.
+        if heap == STORAGE_HEAP {
+            self.ledger = None;
+        }
         self.free_empty_tables(heap);
         let mut from = self.heaps[heap].first();
         while let Some((hole, _)) = self.heaps[heap].holes().into_iter().find(|&(hole, _)| hole >= from) {
@@ -798,6 +808,7 @@ impl Engine {
         let chunk = self.chunk_at(at, asked)?;
         let index = self.heap_of(at).expect("a chunk found is in a heap");
         self.heaps[index].release(at);
+        self.in_ledger(index, |ledger| ledger.freed(at));
         if let Some(handle) = chunk.handle {
             self.write32(handle, 0)?;
         }
@@ -902,6 +913,7 @@ impl Engine {
             owner: OWNER,
         };
         heap.put(at, chunk);
+        self.in_ledger(STORAGE_HEAP, |ledger| ledger.made(at, size));
         Some(at)
     }
 
@@ -912,12 +924,15 @@ impl Engine {
         if heap.chunks.get(&at)?.size == size {
             return Some(at);
         }
-        heap.resize_held(at, size)
+        let to = heap.resize_held(at, size)?;
+        self.in_ledger(STORAGE_HEAP, |ledger| ledger.resized(at, to, size));
+        Some(to)
     }
 
     /// A chunk of the storage heap's held without a handle freed.
     pub(super) fn free_storage_held(&mut self, at: u32) {
         self.heaps[STORAGE_HEAP].release(at);
+        self.in_ledger(STORAGE_HEAP, |ledger| ledger.freed(at));
     }
 
     /// The storage heap's directory made as big as the databases made
@@ -930,6 +945,7 @@ impl Engine {
             return fault("the storage heap's directory grown: no room, not measured");
         };
         self.heaps[STORAGE_HEAP].directory = Some(to);
+        self.in_ledger(STORAGE_HEAP, |ledger| ledger.directory_of(made));
         Ok(())
     }
 
@@ -1163,7 +1179,12 @@ impl Engine {
     /// handles' pointers held before the first free, and what is passed to
     /// find its room.
     pub(super) fn handle_new_steps(&self, size: u32) -> (u32, u32, u32, bool) {
-        let heap = &self.heaps[DYNAMIC];
+        self.handle_steps_in(DYNAMIC, size)
+    }
+
+    /// The same in a heap.
+    pub(super) fn handle_steps_in(&self, heap: usize, size: u32) -> (u32, u32, u32, bool) {
+        let heap = &self.heaps[heap];
         let held = (0..heap.count).take_while(|index| self.read32(heap.handles() + index * 4) != Ok(0)).count();
         let (chunks, small, parted) = heap.passed(size);
         let count = |of: usize| u32::try_from(of).unwrap_or(u32::MAX);
@@ -1264,6 +1285,7 @@ impl Engine {
         let (at, _) = self.handle(handle, "freeing")?;
         let index = self.heap_of(at).expect("a chunk found is in a heap");
         self.heaps[index].release(at);
+        self.in_ledger(index, |ledger| ledger.freed(at));
         self.write32(handle, 0)?;
         self.write_headers(index)
     }

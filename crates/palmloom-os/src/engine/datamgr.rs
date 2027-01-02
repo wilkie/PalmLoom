@@ -311,6 +311,14 @@ impl Engine {
         f64::from(u32::try_from(made).unwrap_or(u32::MAX))
     }
 
+    /// The letters a name begins with as each database made does, in all.
+    pub(super) fn letters_shared(&self, name: &[u8]) -> f64 {
+        let made = self.dm.databases.iter().filter(|database| database.program_made);
+        let shared: usize =
+            made.map(|database| database.name.iter().zip(name).take_while(|(one, other)| one == other).count()).sum();
+        f64::from(u32::try_from(shared).unwrap_or(u32::MAX))
+    }
+
     /// The first record's ID of a database made now: a number of
     /// `SysRandom`'s, the ticks and the seconds, one against the other,
     /// its low twelve bits over twelve of noughts, and one more; drawn
@@ -504,8 +512,8 @@ impl Engine {
         // The last error, nought where found [read out: +$EA84; measured:
         // case:lasterr2].
         self.dm.last_error = if found.is_none() { ERR_CANT_FIND } else { 0 };
-        // Its cost: of a database the program made, 144,900 clocks and
-        // 10,700 for each it made before; of a name none has, 303,000 and
+        // Its cost: of a database the program made, 146,350 clocks and
+        // 10,600 for each it made before; of a name none has, 303,000 and
         // 10,600 for each it has made (none, ten and twenty made,
         // case:trapcost21, as DietLog finds its own at launch). Of a
         // program of the ROM, whose databases are looked through after
@@ -515,7 +523,7 @@ impl Engine {
         // another found, not measured, and nothing charged.
         let clocks = match (found, self.made_before(&name)) {
             (None, _) => 303_000.0 + 10_600.0 * self.made_databases(),
-            (Some(_), Some(before)) => 144_900.0 + 10_700.0 * before,
+            (Some(_), Some(before)) => 146_350.0 + 10_600.0 * before,
             (Some(id), None) => self.rom_databases_before(id).map_or(0.0, |before| {
                 147_600.0 + 9_940.0 * self.made_databases() + 5_570.0 * before
             }),
@@ -1009,6 +1017,14 @@ impl Engine {
     /// database's.
     pub(super) fn records_held(&mut self, reference: u32) -> usize {
         self.opened(reference).map_or(0, |(database, _)| database.records.len())
+    }
+
+    /// A database's list made longer by an entry of so many bytes, where
+    /// its chunk has to move on the device: its room's search's clocks,
+    /// and the bytes to copy.
+    pub(super) fn list_moves(&mut self, reference: u32, by: u32) -> Option<(f64, u32)> {
+        let (header, size) = self.opened(reference).ok().and_then(|(database, _)| Some((database.header?, 80 + entry_bytes(database) + by)))?;
+        self.storage_move(header, size)
     }
 
     /// The records and resources in the databases a program has made.
@@ -1739,11 +1755,13 @@ impl Engine {
         let offset = |data: &[u8]| data.as_ptr() as usize - image.as_ptr() as usize;
         let mut records = Vec::new();
         let mut resources = Vec::new();
+        self.beside_begun();
         match &parsed.entries {
             palmloom_pdb::Entries::Records(found) => {
                 for record in found {
                     starts.push(offset(record.data));
                     let handle = self.installed_chunk(record.data)?;
+                    self.beside_entered(8);
                     records.push(Record {
                         attributes: record.attributes & !BUSY,
                         unique: record.unique_id,
@@ -1755,6 +1773,7 @@ impl Engine {
                 for resource in found {
                     starts.push(offset(resource.data));
                     let handle = self.installed_chunk(resource.data)?;
+                    self.beside_entered(10);
                     resources.push(Resource {
                         kind: u32::from_be_bytes(resource.kind.0),
                         id: resource.id,

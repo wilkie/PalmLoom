@@ -34,7 +34,7 @@ pub(super) struct Prefs {
 /// `SysRandom`'s seed as the reset leaves it on the retail ROM: the one
 /// its first nine numbers in the probe can come of. The debug ROM's
 /// differs [measured: case:sysrandom, "as the reset leaves it"].
-const RANDOM_AT_RESET: u32 = 0x6E64_08E2;
+const RANDOM_AT_RESET: u32 = 0xEE64_08E2;
 
 /// `KeyRates`' rates as the reset leaves them: 50, 12 and 200 ticks, keys
 /// not queued ahead [measured: case:keyrates].

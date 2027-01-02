@@ -275,6 +275,8 @@ pub struct Engine {
     /// Whether the program was installed and launched, not a probe
     /// injected: the program before it follows it.
     installed: bool,
+    /// The device's storage heap under it, for its searches' clocks.
+    ledger: Option<memory::Ledger>,
     /// The ROM's databases, from a person's ROM.
     rom_databases: Vec<rom::RomDatabase>,
     /// The libraries loaded, by reference number.
@@ -423,7 +425,7 @@ impl Engine {
             resource_locks: std::collections::BTreeMap::new(),
             saved: std::collections::BTreeMap::new(),
             expansion: (0, 0),
-            running: None, switching: None, left: None, installed: false,
+            running: None, switching: None, left: None, installed: false, ledger: None,
             display: 0,
             screen: 0,
             font: 0,

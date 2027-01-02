@@ -124,6 +124,9 @@ impl Engine {
             self.stamp(id, 1, 15, lately);
         }
         self.leave_storage_runs();
+        if self.installed {
+            self.start_ledger();
+        }
         self.reset_baselines();
     }
 

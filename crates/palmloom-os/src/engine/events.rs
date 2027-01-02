@@ -1426,13 +1426,16 @@ impl Engine {
     /// the interrupt that sees it eight before, which takes little, then
     /// each read (`PenGetRawPen` while Find searches, two traced).
     /// The last three before it is said to be lifted find it up, and take
-    /// next to nothing (BM's taps: traced).
+    /// next to nothing (BM's taps: traced). One lifted before the program
+    /// came to it is read no more, though it is told of it then (Pac's
+    /// taps, traced).
     pub(super) fn digitizer_read(&self) -> bool {
         const LIFTING: u32 = 4;
         let now = self.events.ticks;
         let read = |down: u32| now.wrapping_sub(down).is_multiple_of(MOVE_TICKS);
         let pressed = self.events.touch.is_some_and(|(_, _, until)| now < until.saturating_sub(LIFTING));
-        pressed && self.events.presses.last().is_some_and(|&(down, _, _)| read(down))
+        pressed
+            && self.events.presses.last().is_some_and(|&(down, up, _)| now < up.saturating_sub(LIFTING) && read(down))
             || self.events.later.iter().any(|later| {
                 let (at, held) = match later {
                     Later::Tap { at, ticks, .. } => (*at, *ticks),
@@ -3313,13 +3316,15 @@ impl Engine {
     /// The pen followed by `SysHandleEvent` till it is lifted, looked for
     /// at each tick: back to the program 10,700 clocks past the edge it is
     /// found lifted at (461 taps of 129 programs, traced, half within
-    /// 1,000; case:alarmmenu).
-    pub(super) fn pen_followed_out(&mut self) {
+    /// 1,000; case:alarmmenu). Whether it was down yet to follow.
+    pub(super) fn pen_followed_out(&mut self) -> bool {
         const BACK: u64 = 10_700;
         let free = self.pen_free_at();
-        if free > self.events.ticks {
+        let down = free > self.events.ticks;
+        if down {
             self.woken_past(free, BACK);
         }
+        down
     }
 
     /// Where the pen went down, on the display.
