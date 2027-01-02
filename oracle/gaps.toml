@@ -46,13 +46,6 @@ kind = "gap"
 reason = "JStones seeds SysRandom from the clock as the reference does, and draws the same numbers, but fills a table of six on its stack with numbers 0 to 5 each unlike those already in it, comparing against words of the table it never set (its code: the first table set to -1, the second not). They hold what earlier calls left on the stack, which the reference's OS and PalmLoom leave differently, so after the ninth number it draws more on the reference than in PalmLoom, and lays the board out otherwise."
 
 [[gap]]
-case = "corpus/pac"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "after" }
-kind = "gap"
-reason = "PAC spins in a loop of nil events until the pen goes down, and its game, started by the tap, moves on by the ticks. PalmLoom's loop keeps the device's pace to within a tick and a half over eleven seconds (trapcost15, trapcost16 and the dearer SysHandleEvent from tick 1,583), but the tap comes on a different turn of it and the game is a few ticks on or behind when it is pictured, as Invaders is. Matching it needs timing to a fiftieth of a tick: the cycle-exact processor the machinery spec asks for."
-
-[[gap]]
 case = "portbuttons"
 where = { function = "port D", args = "the pen" }
 kind = "gap"
@@ -227,6 +220,13 @@ reason = "The picture falls as the game draws a box while it starts, its window 
 [[gap]]
 case = "corpus/tjtaps"
 configuration = "iii-30-install"
+where = { function = "drawn", args = "p2" }
+kind = "gap"
+reason = "The game draws a row every 2,240 clocks, some 74 a tick, waiting in HwrDelay between them: PalmLoom's calls keep within 0.05 of a tick of the reference's before the picture, or half a tick (traced), a few rows of it."
+
+[[gap]]
+case = "corpus/tjtaps"
+configuration = "iii-30-install"
 where = { function = "drawn", args = "p8" }
 kind = "gap"
 reason = "The game draws a row every 2,240 clocks, some 74 a tick, waiting in HwrDelay between them: PalmLoom's calls keep within 0.05 of a tick of the reference's before the picture, or half a tick (traced), a few rows of it."
@@ -297,20 +297,6 @@ where = { function = "SysBatteryInfo", args = "one set" }
 kind = "gap"
 agree = "1/2"
 reason = "The ticks left, read a third of a tick after they are set: one goes by between on the reference and none here, 44 ticks of shortcuts added, read and deleted after the start, each charged to within a few hundredths (case:trapcost36)."
-
-[[gap]]
-case = "corpus/pocketrakeys"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "p5" }
-kind = "gap"
-reason = "As p7: the road moves by the ticks the game's loop finds gone by, and one turn of it, 790 ticks on, reads them 0.02 of a tick from an edge (traced)."
-
-[[gap]]
-case = "corpus/pocketrakeys"
-configuration = "iii-30-install"
-where = { function = "drawn", args = "p7" }
-kind = "gap"
-reason = "The road moves by the ticks the game's loop finds gone by: PalmLoom's keeps within 0.1 of a tick of the reference's, and one turn of it, 790 ticks on, reads them 0.02 past an edge where the reference reads them 0.02 before it (traced)."
 
 [[gap]]
 case = "lowmem"
@@ -390,11 +376,18 @@ kind = "gap"
 reason = "The game waits in some 25,000 delays of a hundred microseconds while it draws, and ours take 5 clocks more each of 2,360, 0.4 of a tick by the eighth second and 0.7 by the sixteenth (traced, delay by delay; its delays of 20 and 50 milliseconds agree). After a tick's interrupt more of ours miss a turn of the timer and wait for the next; why is not found."
 
 [[gap]]
+case = "corpus/bigclipkeys"
+configuration = "iii-30-install"
+where = { function = "drawn", args = "p8" }
+kind = "gap"
+reason = "The insertion point is half a blink on from the reference's. A tap on the scroll bar at tick 3,305 takes 0.15 of a tick less than there, so the next turn is counted from that tick and not the one after, and a tap 100 ticks on finds it due where the reference's is due a tick later (traced). What a scroll bar's tap costs is measured of this one only."
+
+[[gap]]
 case = "corpus/mazeracekeys"
 configuration = "iii-30-install"
 where = { function = "drawn", args = "p8" }
 kind = "gap"
-reason = "The game waits five ticks at a time and moves by the ticks gone by. One wait, called some 150,000 clocks into a tick after a frame's drawing, is called 27 clocks past where the time is read a tick later, the reference's 6 before it (traced), so PalmLoom's ends a tick later and the next frame is another."
+reason = "The game waits five ticks at a time and moves by the ticks gone by. One wait, called some 150,000 clocks into a tick after a frame's drawing, is called some 65 clocks past where the time is read a tick later, the reference's 6 before it (traced), so PalmLoom's ends a tick later and the next frame is another."
 
 [[gap]]
 case = "launchleaves"

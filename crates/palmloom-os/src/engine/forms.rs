@@ -1860,6 +1860,12 @@ impl Engine {
         if matches!(kind, FIELD | TABLE) {
             self.write16(form + FOCUS, index)?;
         }
+        // The control's own look at the pen and its event queued, 8,050, and
+        // the focus taken from a field first, 1,350 (29 taps of fifteen
+        // programs, traced, within 100).
+        if kind == CONTROL {
+            self.cpu.cycles += 8_050 + if editing.is_some() { 1_350 } else { 0 };
+        }
         let taken = match kind {
             CONTROL => self.control_pen_down(at, event)?,
             LIST => self.list_pen_down(at, event)?,

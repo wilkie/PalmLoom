@@ -109,22 +109,60 @@ impl Engine {
     /// the one loaded: an event that is not for it then goes past each
     /// test, the instructions' clocks counted [read out: Palm III ROM 3.0
     /// +$43788 to +$43962; measured: case:corpus/blockskeys, its 38,000
-    /// turns of its loop some 125 more of it, traced].
-    fn menu_loaded(&mut self) -> Result<bool, super::Stop> {
-        Ok(self.arg32(0)? != 0 || self.menu_current())
+    /// turns of its loop some 125 more of it, traced]. Not loaded yet, the
+    /// event is looked at for the menu button's key: 36 (11 programs,
+    /// traced).
+    fn menu_looked_at(&mut self, loaded: f64) -> Result<f64, super::Stop> {
+        Ok(if self.arg32(0)? != 0 || self.menu_current() {
+            loaded
+        } else if self.menu_to_load()? {
+            36.0
+        } else {
+            0.0
+        })
+    }
+
+    /// What the click costs that `SysHandleEvent` makes for a key of the
+    /// system's, though none is heard: the scroll buttons' 5,626, the menu
+    /// button's 788 more [read out: Palm III ROM 3.0 +$6BAE to +$6C06;
+    /// 31 programs, traced].
+    fn key_clicked(&self, event: u32) -> Result<f64, super::Stop> {
+        use super::events::{COMMAND, MENU_KEY};
+        const SILENT: [u16; 6] = [0x0101, 0x010D, 0x010E, 0x0114, 0x0116, 0x0208];
+        let key = self.read16(event + 8)?;
+        let clicks = self.read16(event + 12)? & COMMAND != 0 && !SILENT.contains(&key);
+        Ok(match key {
+            _ if !clicks => 0.0,
+            MENU_KEY => 6_414.0,
+            _ => 5_626.0,
+        })
+    }
+
+    /// What `EvtGetEvent` costs giving what waits: a window's change,
+    /// 1,786 entered and 1,724 left; an event queued, copied, 3,420. The
+    /// insertion point shown, 327 more, its turn looked for [read out: Palm
+    /// III ROM 3.0 +$331F4 to +$332E4, +$40AFE; 37 programs, traced].
+    fn given_cost(&self) -> f64 {
+        let given = match self.change_waiting() {
+            Some(true) => 1_786.0,
+            Some(false) => 1_724.0,
+            None => 3_420.0,
+        };
+        given + if self.insertion_enabled() { 327.0 } else { 0.0 }
     }
 
     /// What the system's handlers cost of an event that is not nil
     /// [measured: case:trapcost44]; what a pen down costs to look for
     /// among the form's objects is charged as it is (`charge_passed`).
     fn handled_clocks(&mut self, selector: u16) -> Result<f64, super::Stop> {
-        use super::events::{KEY_DOWN, PEN_DOWN};
+        use super::events::{KEY_DOWN, PEN_DOWN, PEN_UP};
         let event = self.arg32(if matches!(selector, 0xA0A9 | 0xA1A0) { 0 } else { 4 })?;
         Ok(match (selector, self.read16(event)?) {
-            (0xA0A9, PEN_DOWN) => 855.0,
-            (0xA0A9, KEY_DOWN) => 555.0,
-            (0xA0A9, _) => 470.0,
-            (0xA1BF, _) => 475.0 + if self.menu_loaded()? { 48.0 } else { 0.0 },
+            (0xA0A9, PEN_DOWN) => 861.0,
+            (0xA0A9, KEY_DOWN) => 555.0 + self.key_clicked(event)?,
+            (0xA0A9, PEN_UP) => 458.0,
+            (0xA0A9, _) => 454.0,
+            (0xA1BF, _) => 475.0 + self.menu_looked_at(48.0)?,
             (0xA17A, PEN_DOWN) => 0.0,
             (0xA17A, KEY_DOWN) => 480.0,
             (0xA17A, super::forms::CTL_SELECT) => 565.0,
@@ -199,7 +237,8 @@ impl Engine {
             0xA226 => self.bitmap_cost()? - self.bitmap_aligned(),
             // MemHandleLock with MemHandleUnlock 9,553: halved between the
             // two, how the pair is split not measured.
-            0xA021 | 0xA022 => 4_776.0,
+            0xA021 => 4_648.0,
+            0xA022 => 4_882.0,
             // MemPtrNew: 8,400, and 70.5 for each chunk and free run of the
             // heap past the 44 a program starts with, all passed to find
             // its place (the 442 of the game reddog, traced, the heap's
@@ -208,28 +247,29 @@ impl Engine {
             // ticks to make, 6, 12 and 25 to free, and 60 in 3).
             0xA013 => 8_400.0 + self.heap_walk(),
             0xA012 => 5_150.0,
-            // WinCreateOffscreenWindow: 23,400 and 600 for each made before
-            // it and not deleted, whatever its size; WinDeleteWindow
-            // 13,900 (16 square, 100 in a run, 32 ticks to make and 8 to
-            // delete; made and deleted in turn, 16 and 160 square, 45
-            // ticks for 200). Fifty of 64 square in a run take 14 ticks,
+            // WinCreateOffscreenWindow: 25,350 and 550 for each made before
+            // it and not deleted, the heap walked twice, whatever its size;
+            // WinDeleteWindow 11,900 and 50 for each (seven made by Blocks
+            // and eleven deleted by four programs, traced; 16 square, 100 in
+            // a run, 32 ticks to make and 8 to delete; made and deleted in
+            // turn, 16 and 160 square, 45 ticks for 200). Fifty of 64 square in a run take 14 ticks,
             // which this does not fit (a gap).
             0xA1F7 => {
                 self.live.windows += 1;
-                23_400.0 + 600.0 * f64::from(self.live.windows - 1)
+                25_350.0 + 550.0 * f64::from(self.live.windows - 1)
             }
             // One `WinSaveBits` made, 11,990 (the median of 710 in traces
             // of the reference, case:trapcost18, case:savebeyond).
             0xA1F8 => {
                 self.live.windows = self.live.windows.saturating_sub(1);
-                if self.saved.contains_key(&self.arg32(0)?) { 11_990.0 } else { 13_900.0 }
+                if self.saved.contains_key(&self.arg32(0)?) { 11_990.0 } else { 11_900.0 + 50.0 * f64::from(self.live.windows) }
             }
             // WinSetDrawWindow and WinGetDrawWindow (5,000 each, 11 and 8
             // ticks), and MemPtrUnlock (with MemHandleLock, 2,000 in 116
             // ticks): the probe's loop around each its own.
-            0xA1FD => 312.0,
-            0xA1FE => 214.0,
-            0xA035 => 4_650.0,
+            0xA1FD => 290.0,
+            0xA1FE => 234.0,
+            0xA035 => 4_836.0,
             // SysAppStartup: 7.47 a byte of the program's globals, made
             // and cleared, past what the launch's own clocks hold
             // (time::installed_launch_ticks): 30,000 bytes more take 1.36
@@ -275,10 +315,9 @@ impl Engine {
             0xA04A => 14_300.0,
             0xA11E => self.pen_cost(),
             // EvtAddEventToQueue with EvtGetEvent taking the event back
-            // 6,423: halved, how it is split not measured, and the
-            // EvtGetEvent of other events charged nothing.
-            0xA11B => 3_211.0,
-            0xA11D if self.event_waiting() => 3_211.0,
+            // 6,423: less the EvtGetEvent's, `given_cost`.
+            0xA11B => 3_003.0,
+            0xA11D if self.change_waiting().is_some() || self.event_waiting() || self.pen_queued() => self.given_cost(),
             // A game's loop of nil events, each 2,000 times (trapcost15):
             // EvtGetEvent with no wait and nothing to give 7,412 a call,
             // a pen or key event it gives then charged the same, not
@@ -291,9 +330,11 @@ impl Engine {
             // PAC's 32,000 turns of their loops have them, within 13 clocks
             // a call: 32 more of EvtGetEvent, 69 of SysHandleEvent and 46
             // of FrmHandleEvent than trapcost15 said to a tick (traced).
-            0xA11D if self.arg32(4)? == 0 && self.no_change_waiting() => 7_362.0,
+            0xA11D if self.arg32(4)? == 0 && self.no_change_waiting() => {
+                7_362.0 + if self.insertion_enabled() { 690.0 } else { 0.0 }
+            }
             0xA0A9 if self.nil_event(0)? => self.nil_handled_cost(),
-            0xA1BF if self.nil_event(4)? => 475.0 + if self.menu_loaded()? { 108.0 } else { 0.0 },
+            0xA1BF if self.nil_event(4)? => 475.0 + self.menu_looked_at(108.0)?,
             0xA17A if self.nil_event(4)? => 706.0,
             0xA1A0 if self.nil_event(0)? => 465.0,
             0xA0A9 | 0xA1BF | 0xA17A | 0xA1A0 => self.handled_clocks(selector)?,
@@ -306,13 +347,13 @@ impl Engine {
             0xA04F => 264.0,
             0xA05B => 2_022.0,
             // DmWrite: 5,591 and 16.01 a byte (16 and 160).
-            0xA076 => 5_591.0 + 16.01 * f64::from(self.arg32(12)?),
+            0xA076 => 5_559.0 + 16.01 * f64::from(self.arg32(12)?),
             // DmGetRecord with DmReleaseRecord 10,211, shared between them as
             // Power Converter Pro's 563 of each are (traced).
-            0xA05C => 5_670.0,
+            0xA05C => 5_738.0,
             0xA05E => 4_540.0,
             0xA05F | 0xA060 => self.resource_cost(selector)?,
-            0xA061 => 300.0,
+            0xA061 => 222.0,
             // DmCreateDatabase and DmDeleteDatabase: a part, and a part for
             // each database the program has made and not deleted, fitted
             // to 30 made and deleted in turn (62 ticks), 30 made in a run
@@ -344,8 +385,8 @@ impl Engine {
     /// (case:trapcost10); of the system's with `DmReleaseResource` 30,140
     /// from a probe of 6 resources (case:trapcost5): a resource the
     /// program's own database does not hold is looked for through all of it
-    /// first, 390 a resource it holds; one it holds, 404 for each passed
-    /// (173 calls of 12 programs, traced). `DmGet1Resource` of one it does
+    /// first, 390 a resource it holds; one it holds, 412 for each passed
+    /// (3,200 calls of 40 programs, traced). `DmGet1Resource` of one it does
     /// not hold, 391 a resource: of 4 and of 204 resources, 0.049 and 0.531
     /// ticks (traced, launchinstall and launchinstall2).
     fn resource_cost(&self, selector: u16) -> Result<f64, super::Stop> {
@@ -358,7 +399,7 @@ impl Engine {
         match (selector, held) {
             (0xA060, true) => 7_750.0 + 391.0 * self.own_position(kind, id),
             (0xA060, false) => 5_770.0 + 391.0 * self.own_position(kind, id),
-            (_, true) => 7_800.0 + 403.6 * self.own_position(kind, id),
+            (_, true) => 7_772.0 + 411.8 * self.own_position(kind, id),
             (_, false) => {
                 // Then through the system's: to its place there, the
                 // probe's 46th, or past all of its 125 and not found
@@ -366,7 +407,7 @@ impl Engine {
                 let after = self.system_resource_index(kind, id).map_or(30_460.0, |at| {
                     403.6 * (f64::from(u32::try_from(at).unwrap_or(u32::MAX)) - 46.0)
                 });
-                29_810.0 + after + self.own_search(6)
+                29_890.0 + after + self.own_search(6)
             }
         }
     }
@@ -417,10 +458,10 @@ impl Engine {
                 690.0 + 22.0 * self.string_length(to)? + 30.0 * self.string_length(from)?
             }
             0xA0C8 => 750.0,
-            0xA1C4 => 350.0,
+            0xA1C4 => 310.0,
             // TblSetRowUsable (79 calls, traced).
-            0xA1D3 => 630.0,
-            0xA1DF => 580.0,
+            0xA1D3 => 656.0,
+            0xA1DF => 616.0,
             _ => self.field_set_cost()?,
         })
     }
@@ -493,7 +534,7 @@ impl Engine {
             0xA059 => 16_300.0 + 128.0 * self.own_held(),
             0xA07E => 7_800.0,
             0xA079 => 818.0,
-            0xA0FC => 5_550.0,
+            0xA0FC => 5_602.0,
             // FntGetFont (4,000 in 6 ticks, the loop but 1: case:trapcost32).
             0xA163 => 206.0,
             0xA164 => 481.0,
@@ -505,14 +546,16 @@ impl Engine {
             }
             0xA199 => 1_430.0,
             0xA19B => 7_560.0,
-            0xA1C9 => 1_078.0,
+            0xA1C9 => 1_092.0,
+            // TblMarkTableInvalid: each row marked (three of 11 rows, traced).
+            0xA1E0 => 391.0 * f64::from(self.read16(self.arg32(0)? + 14)?),
             0xA200 => 98.0,
             // CategoryGetName of all the categories, and of one.
             0xA104 => if self.arg16(4)? == 0xFF { 44_000.0 } else { 23_300.0 },
             0xA158 => self.text_handle_clocks()?,
             // FldGetTextHandle: the same in each of three programs (66
             // calls, traced).
-            0xA153 => 270.0,
+            0xA153 => 250.0,
             // FldSetTextPtr: 600, and 28 a character (81 calls in Tank!,
             // of one to seven, traced).
             0xA159 => match self.arg32(4)? {
@@ -658,7 +701,9 @@ impl Engine {
     fn digits_cost(&self) -> Result<f64, super::Stop> {
         let number = self.arg32(4)? as i32;
         let digits = number.unsigned_abs().checked_ilog10().unwrap_or(0);
-        Ok(1_060.0 + 795.0 * f64::from(digits))
+        // Of one digit or two, and of more (8,300 of 50 programs, traced).
+        let first = if digits < 2 { 1_152.0 } else { 1_070.0 };
+        Ok(first + 795.0 * f64::from(digits))
     }
 
     /// `WinDrawLine`, traced whole (case:trapcost47): down, 3,817 and 52 a
@@ -737,9 +782,9 @@ impl Engine {
         let last = first + i32::from(width as i16).max(1) - 1;
         let words = last.div_euclid(16) - first.div_euclid(16) + 1;
         if flags & 0x8000 != 0 {
-            // Compressed by rows: 11,875 (off the screen 288 less of a word
-            // across, and 120 less again where it spans two of the window's:
-            // Pocket Racer's, traced), 340 less at row 0; and a row 968,
+            // Compressed by rows: 11,875 (off the screen 241 less of a word
+            // across, 297 where it spans two of the window's: Pocket
+            // Racer's, 540 traced), 340 less at row 0; and a row 968,
             // 115.9 a byte and 11.8 a byte (14.3 in a row of one word) that
             // differs from the row above,
             // which is what the packed bytes hold past a flag byte for each
@@ -758,8 +803,8 @@ impl Engine {
             };
             let byte = if row_bytes <= 2 { 14.3 } else { 11.8 };
             let part = match (row_bytes <= 2 && offscreen, words) {
-                (true, 1) => 11_590.0,
-                (true, _) => 11_470.0,
+                (true, 1) => 11_634.0,
+                (true, _) => 11_578.0,
                 _ => 11_875.0,
             };
             let part = if y == 0 { part - 340.0 } else { part };
@@ -921,7 +966,7 @@ impl Engine {
         Ok(f64::from(length))
     }
 
-    /// What `SysHandleEvent` of a nil event costs: 479 a call; from tick
+    /// What `SysHandleEvent` of a nil event costs: 487 a call; from tick
     /// 1,583 until the pen first goes down, 3,076, within 41 of what 2,000 calls' 38 ticks
     /// say and what PAC's 6,000 turns of its loop from tick 1,583 to 2,004
     /// take (200 calls at ticks 1,568 and 1,588 of a probe's, 0 ticks and
@@ -931,7 +976,7 @@ impl Engine {
         if self.events.ticks >= 1_583 && self.pen_never_down() {
             3_076.0
         } else {
-            479.0
+            487.0
         }
     }
 

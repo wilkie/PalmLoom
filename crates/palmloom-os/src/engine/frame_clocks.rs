@@ -35,6 +35,19 @@ pub(super) fn erase_clocks(width: f64, height: f64) -> f64 {
     5_436.0 + height * (175.65 + 1.0638 * width)
 }
 
+/// The same by the words of 16 pixels each of its rows touches: 130 a row
+/// and 22 a word, 4 fewer where every word is whole, or 115 within one (16 to
+/// 160 wide, each within 3 a row: eleven of eight programs, traced; 20 by
+/// 20 to 160 by 20, case:trapcost2).
+fn erase_shown_clocks(words: i32, rows: i32, whole: bool) -> f64 {
+    let row = if words <= 1 {
+        115.0
+    } else {
+        130.0 + 22.0 * f64::from(words) - if whole { 4.0 } else { 0.0 }
+    };
+    5_436.0 + f64::from(rows) * row
+}
+
 /// `WinInvertRectangle`'s of one at a column.
 pub(super) fn invert_clocks(left: i32, width: f64, height: f64) -> f64 {
     5_100.0 + height * (99.6 + 17.76 * ((f64::from(left.rem_euclid(8)) + width) / 8.0).ceil())
@@ -47,31 +60,37 @@ pub(super) fn popup_frame_clocks(width: f64, height: f64) -> f64 {
 
 impl Engine {
     /// `WinDrawRectangle` and `WinEraseRectangle`. Square-cornered, drawn:
-    /// 4,700, and a row 148.4 and 1.235 a column (case:trapcost11), 400
-    /// more where a side falls within a byte; erased: 5,436, and a row
-    /// 175.65 and 1.0638 a column (case:trapcost2). Round-cornered, a row
+    /// 5,100, and a row by the words it touches, as erased (130 of five
+    /// programs, traced, within 110); erased: 5,436, and a row
+    /// by the words it touches (`erase_shown_clocks`). Round-cornered, a row
     /// 146 and 1.3 a column, and the corners'; erased, 520 more and 325
     /// for each pixel of the radius.
     pub(super) fn rectangle_cost(&self, erase: bool) -> Result<f64, Stop> {
         let (rectangle, corner) = (self.arg32(0)?, self.arg16(4)?);
         let (width, height) = self.extent(rectangle)?;
-        if erase && corner == 0 {
-            // 168 more off the screen (Pocket Racer's, traced).
-            // A narrow one there, 68 less a row (7 by 7 and 16 by 16, 800
-            // traced of two games).
-            let off = match (self.drawing_offscreen()?, width <= 16.0) {
-                (true, true) => 168.0 - 68.0 * height,
-                (true, false) => 168.0,
-                _ => 0.0,
-            };
-            return Ok(off + erase_clocks(width, height));
+        if corner == 0 {
+            let off = if erase && self.drawing_offscreen()? { 168.0 } else { 0.0 };
+            let (left, top, across, down) = self.plain_rectangle(rectangle)?;
+            // As its clip leaves it (Blocks' board, 160 square from column
+            // 101, 15 traced).
+            let (columns, rows, words, _) = self.line_shown((left, top), (left + across - 1, top + down - 1))?;
+            let whole = columns == words * 16;
+            if erase {
+                return Ok(off + erase_shown_clocks(words, rows, whole));
+            }
+            // At the top, 340 less, as a bitmap there (case:trapcost11). Of a
+            // column, down: seven rows or eight, four traced.
+            let at_top = if top == 0 { 340.0 } else { 0.0 };
+            let whole = if whole { 4.0 } else { 0.0 };
+            return Ok(-at_top + match (columns, words) {
+                (1, _) if rows > 1 => 4_455.0 + 55.0 * f64::from(rows),
+                (_, ..=1) => 5_158.0 + 116.7 * f64::from(rows),
+                _ => 5_100.0 + f64::from(rows) * (130.0 - whole + 22.0 * f64::from(words)),
+            });
         }
         let left = self.read16(rectangle)?;
         let within = !left.is_multiple_of(8) || !left.wrapping_add(self.read16(rectangle + 4)?).is_multiple_of(8);
         let sides = 4_700.0 + if within { 400.0 } else { 0.0 };
-        if corner == 0 {
-            return Ok(sides + height * (148.4 + 1.235 * width));
-        }
         let erased = if erase { 520.0 + 325.0 * f64::from(corner) } else { 0.0 };
         Ok(sides + height * (146.0 + 1.3 * width) + corner_clocks(corner) + erased)
     }

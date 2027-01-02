@@ -1307,14 +1307,24 @@ impl Engine {
         // `FldDrawField` costs, its text wrapped again: 37,000 clocks and
         // 290 a character of it (case:trapcost23, a character put in 10
         // lines of 10 and of 30, anywhere in them); in a field with no text's
-        // block, 30,000 more, one made and its lines too (24,000 to 37,000:
-        // `case:corpus/timezonekeys`, its trace). Typed, `typed_cost`.
+        // block, 24,500 more, one made and its lines too (nine fields of
+        // four programs, traced, seven within 4,000:
+        // `case:corpus/timezonekeys`, `case:corpus/sbattlekeys`). Not shown,
+        // and a block made, 47,400 (47,400 to 50,700, six of two programs,
+        // traced; with one there, not measured). Typed, `typed_cost`.
+        if !typed && blockless && !self.shown(field)? {
+            self.spend(47_400.0);
+        }
         if typed && self.shown(field)? {
             let cost = self.typed_cost(field, was_line, was_top)?;
             self.spend(cost);
         }
         if !typed && self.shown(field)? {
-            let again = self.field_draw_cost(field)? + 37_000.0 + 290.0 * count(whole.len()) + if blockless { 30_000.0 } else { 0.0 };
+            // Of one line, less: 28,000 (six fields of two programs, traced,
+            // within 4,500).
+            let single = self.field_attr(field)? & SINGLE_LINE != 0 && !blockless;
+            let wrapped = if single { 28_000.0 } else { 37_000.0 };
+            let again = self.field_draw_cost(field)? + wrapped + 290.0 * count(whole.len()) + if blockless { 24_500.0 } else { 0.0 };
             self.spend(again);
             let scrolled = self.scroll_cost(field, was_top)?;
             self.spend(scrolled);

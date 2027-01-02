@@ -19,7 +19,7 @@ const QUEUE: usize = 10;
 const KEY_QUEUE: u32 = 64;
 const PEN_QUEUE: u32 = 256;
 pub(super) const PEN_DOWN: u16 = 1;
-const PEN_UP: u16 = 2;
+pub(super) const PEN_UP: u16 = 2;
 const PEN_MOVE: u16 = 3;
 /// The ticks from one of a drag's `penMoveEvent`s to the next [measured:
 /// case:pendrag, a scout of its times: every second tick].
@@ -38,7 +38,7 @@ const DIGITIZER_CLOCKS: u64 = 47_900;
 
 /// The clocks past a tick's interrupt that `EvtGetEvent`, waiting, goes on
 /// at as the pen is lifted (23 taps of fifteen programs, traced).
-const LIFTED_PAST: u64 = 12_200;
+const LIFTED_PAST: u64 = 12_360;
 /// The ticks the host holds a drag at its first point before it moves,
 /// and at its last before it lifts it (`oracle/host/record.lua`).
 const DWELL: u32 = 10;
@@ -304,6 +304,8 @@ pub(super) const HARD_KEYS: u16 = 0x0204;
 pub(super) const PAGE_UP: u16 = 0x000B;
 pub(super) const PAGE_DOWN: u16 = 0x000C;
 pub(super) const COMMAND: u16 = 0x0008;
+/// The menu button's key.
+pub(super) const MENU_KEY: u16 = 0x0105;
 const AUTO_REPEAT: u16 = 0x0080;
 /// `poweredOnKeyMask`: the key's button turned the device on.
 pub(super) const POWERED_ON: u16 = 0x0100;
@@ -1360,21 +1362,24 @@ impl Engine {
     /// asked whether it is touched, not where [measured:
     /// case:corpus/tjtaps, its delays of 20 milliseconds, traced, within
     /// a thousand].
-    pub(super) fn pen_noticed(&self) -> u64 {
+    ///
+    /// Of a program `woken` by that tick, less: what its waking waits for
+    /// (63 of 20 programs, each within 80, traced).
+    pub(super) fn pen_noticed(&self, woken: bool) -> u64 {
         const NOTICED: u32 = 8;
         let now = self.events.ticks;
         let taken = self.events.presses.last().map(|&(down, up, _)| (down, up));
         for (down, up) in self.pen_waiting().chain(taken) {
             if down.checked_sub(NOTICED) == Some(now) {
-                return 9_900;
+                return if woken { 5_010 } else { 9_900 };
             }
             if now < down || !(now - down).is_multiple_of(MOVE_TICKS) {
                 continue;
             }
             match i64::from(up) - i64::from(now) {
-                3 | 4 => return 7_900,
-                1 | 2 => return 7_100,
-                -1 | 0 => return 9_000,
+                3 | 4 => return if woken { 6_090 } else { 7_900 },
+                1 | 2 => return if woken { 5_210 } else { 7_100 },
+                -1 | 0 => return if woken { 0 } else { 9_000 },
                 _ => {}
             }
         }
@@ -1523,11 +1528,24 @@ impl Engine {
     pub(super) fn evt_get_event_asked(&mut self) -> Answer {
         const AT_ONCE: u64 = 7_362;
         const VIRTUAL: u64 = 500;
+        const INSERTION: u64 = 690;
         let (at, timeout, before) = (self.arg32(0)?, self.arg32(4)?, self.events.ticks);
+        // Put in the events' queue as it entered a window (`given_cost`).
+        let queued = self.pen_queued();
         self.evt_get_event()?;
         let kind = self.read16(at)?;
-        if timeout != 0 && self.events.ticks == before && matches!(kind, PEN_DOWN | PEN_UP) {
+        if timeout != 0 && !queued && self.events.ticks == before && matches!(kind, PEN_DOWN | PEN_UP) {
             self.cpu.cycles += AT_ONCE;
+        }
+        // The pen's lifting 1,132 more, its stroke taken from the queue (20
+        // programs', traced).
+        if self.events.ticks == before && kind == PEN_UP {
+            const STROKE: u64 = 1_132;
+            self.cpu.cycles += STROKE;
+        }
+        // With the insertion point on, the ticks asked for twice.
+        if timeout != 0 && self.events.ticks == before && matches!(kind, KEY_DOWN | PEN_UP) && self.insertion_enabled() {
+            self.cpu.cycles += INSERTION;
         }
         // The pen lifted as it waits: 0.03 of a tick past what the end of
         // its time takes, the stroke taken from its queue (93 of 20
@@ -1536,10 +1554,20 @@ impl Engine {
             const LIFTED: u64 = 5_000;
             self.cpu.cycles += LIFTED;
         }
-        // A key's takes 1,762 less, 5,991 with the program's own (16 of
-        // three programs', traced).
+        // A key that ends the wait, and the pen put down in another window:
+        // 1,250 and 3,900 past what the end of its time takes (45 and 116
+        // of 25 programs, traced).
+        if self.events.ticks != before {
+            self.cpu.cycles += match kind {
+                KEY_DOWN => 1_250,
+                WIN_ENTER | WIN_EXIT if self.events.entered_for_pen => 3_900,
+                _ => 0,
+            };
+        }
+        // A key's takes 1,730 less (16 of three programs', and 23 more
+        // programs', traced).
         if self.events.ticks == before && kind == KEY_DOWN {
-            const KEY_LESS: u64 = 1_762;
+            const KEY_LESS: u64 = 1_730;
             if timeout == 0 {
                 self.cpu.cycles = self.cpu.cycles.saturating_sub(KEY_LESS);
             } else {
@@ -2062,14 +2090,17 @@ impl Engine {
         }
         // The pictures due while it waits are of the screen as it waits,
         // not as the next turn of its loop draws it (Neko's cat, a frame
-        // each 48 ticks, pictured between two: traced).
-        self.pictures_until(Some(until.saturating_sub(1)))?;
+        // each 48 ticks, pictured between two: traced). The insertion
+        // point, due a tick before a wait called late ends, is not turned
+        // in it, but as this is next called (case:corpus/bigclipkeys,
+        // traced).
+        self.pictures_taken(Some(until.saturating_sub(1)))?;
         // `EvtGetEvent`'s time out, the program going on 6,810 clocks past
         // the tick's interrupt, wherever its wait of 1 to 12 ticks began
         // [measured: case:waitwake, TimGetTicks called 511 times before
         // the next tick turns], some 80 less in 1,477 waits of fifteen
         // programs, traced; the pen's lifting put in its queue, later.
-        self.woken_past(until, if lifting { LIFTED_PAST } else { 6_810 });
+        self.woken_past(until, if lifting { LIFTED_PAST + 360 } else { 6_810 });
         let key = self.timer_key_due();
         Ok(self.alarms_due()? || key || lifting)
     }
@@ -2107,7 +2138,7 @@ impl Engine {
     fn woken_past(&mut self, tick: u32, past: u64) {
         if tick != self.events.ticks {
             self.events.ticks = tick;
-            let read = if self.digitizer_read() { DIGITIZER_CLOCKS } else { 0 };
+            let read = if self.digitizer_read() { DIGITIZER_CLOCKS } else { self.pen_noticed(true) };
             self.woken_after(tick, past + read);
         }
     }
@@ -3448,7 +3479,7 @@ impl Engine {
     /// fieldselect's loop, a tick each call: traced).
     pub(super) fn pen_cost(&self) -> f64 {
         if self.pen_down_now() || !self.events.queue.is_empty() || !self.events.keys.is_empty() {
-            return 2_900.0;
+            return 2_834.0;
         }
         let into = u32::try_from(self.cpu.cycles - self.cycles_counted).unwrap_or(u32::MAX);
         TICK - f64::from(into).min(TICK - 1.0) + 7_000.0
@@ -3457,6 +3488,17 @@ impl Engine {
     /// Whether no tap has put the pen down yet.
     pub(super) fn pen_never_down(&self) -> bool {
         self.events.presses.is_empty()
+    }
+
+    /// Whether the window's change `EvtGetEvent` would give is one
+    /// entered; none with none.
+    pub(super) fn change_waiting(&self) -> Option<bool> {
+        self.events.changes.front().map(|change| change.0 == WIN_ENTER)
+    }
+
+    /// Whether the pen's going down, its window entered, is the next event.
+    pub(super) fn pen_queued(&self) -> bool {
+        self.events.entered_for_pen && !self.events.said_down && self.events.changes.is_empty()
     }
 
     /// Whether no window's change is waiting for `EvtGetEvent` to give.

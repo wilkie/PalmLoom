@@ -13,13 +13,14 @@ use super::{Engine, Stop};
 /// The calls' clocks, by selector.
 const CLOCKS: &[(u16, f64)] = &[
     (0xA007, 300.0), // MemNumHeaps
-    (0xA00D, 760.0), // MemHeapFlags
+    (0xA00D, 754.0), // MemHeapFlags
     (0xA014, 820.0), // MemPtrRecoverHandle
     (0xA018, 1_340.0), // MemPtrHeapID
-    (0xA01F, 3_600.0), // MemHandleLockCount
+    (0xA01C, 5_646.0), // MemPtrResize
+    (0xA01F, 3_624.0), // MemHandleLockCount
     (0xA020, 310.0), // MemHandleToLocalID
     (0xA023, 480.0), // MemLocalIDToGlobal
-    (0xA02D, 3_640.0), // MemHandleSize
+    (0xA02D, 3_652.0), // MemHandleSize
     (0xA030, 4_530.0), // MemHandleDataStorage
     (0xA037, 4_100.0), // MemSetDebugMode
     (0xA03A, 220.0), // MemNumCards
@@ -39,7 +40,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA07B, 410.0), // DmFindRecordByID
     (0xA07C, 340.0), // DmGetAppInfoID
     (0xA085, 310.0), // ErrSetJump
-    (0xA088, 760.0), // ErrExceptionList
+    (0xA088, 768.0), // ErrExceptionList
     (0xA0AC, 1_700.0), // SysCurAppDatabase
     (0xA0B6, 1_570.0), // SysBatteryInfoV20
     (0xA0BA, 3_670.0), // SysLibFind
@@ -58,35 +59,40 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA10E, 340.0), // CtlEraseControl
     (0xA111, 250.0), // CtlGetValue
     (0xA113, 260.0), // CtlGetLabel
+    (0xA116, 4_556.0), // CtlHitControl
     (0xA117, 290.0), // CtlSetEnabled
     (0xA118, 320.0), // CtlSetUsable
-    (0xA119, 260.0), // CtlEnabled
+    (0xA119, 268.0), // CtlEnabled
     (0xA134, 5_940.0), // FldCut
     (0xA138, 640.0), // FldGetBounds
-    (0xA139, 240.0), // FldGetTextPtr
+    (0xA139, 250.0), // FldGetTextPtr
     (0xA13C, 6_900.0), // FldPaste
+    (0xA142, 2_272.0), // FldSetSelection
     (0xA146, 2_150.0), // FldSetInsPtPosition
     (0xA149, 2_430.0), // FldGetTextHeight
-    (0xA14B, 240.0), // FldGetTextLength
-    (0xA14F, 260.0), // FldGetAttributes
+    (0xA14A, 246.0), // FldGetTextAllocatedSize
+    (0xA14B, 246.0), // FldGetTextLength
+    (0xA14F, 266.0), // FldGetAttributes
     (0xA150, 260.0), // FldSetAttributes
+    (0xA155, 250.0), // FldDirty
     (0xA15A, 260.0), // FldGetMaxChars
     (0xA15C, 360.0), // FldSetUsable
     (0xA160, 280.0), // FldSetDirty
     (0xA167, 230.0), // FntCharHeight
-    (0xA168, 260.0), // FntLineHeight
+    (0xA168, 274.0), // FntLineHeight
     (0xA169, 300.0), // FntAverageCharWidth
     (0xA16A, 460.0), // FntCharWidth
     (0xA175, 310.0), // FrmGetActiveFormID
-    (0xA178, 210.0), // FrmGetFocus
-    (0xA17B, 3_400.0), // FrmGetFormBounds
-    (0xA17C, 280.0), // FrmGetWindowHandle
+    (0xA178, 246.0), // FrmGetFocus
+    (0xA17B, 3_418.0), // FrmGetFormBounds
+    (0xA17C, 234.0), // FrmGetWindowHandle
     (0xA17D, 250.0), // FrmGetFormId
     (0xA17E, 780.0), // FrmGetFormPtr
     (0xA17F, 320.0), // FrmGetNumberOfObjects
     (0xA181, 980.0), // FrmGetObjectId
-    (0xA182, 540.0), // FrmGetObjectType
+    (0xA182, 560.0), // FrmGetObjectType
     (0xA186, 1_140.0), // FrmGetObjectPosition
+    (0xA187, 1_114.0), // FrmSetObjectPosition
     (0xA188, 1_190.0), // FrmGetControlValue
     (0xA189, 1_400.0), // FrmSetControlValue
     (0xA190, 1_110.0), // FrmGetTitle
@@ -96,12 +102,13 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA19C, 7_280.0), // FrmPopupForm
     (0xA19D, 4_200.0), // FrmUpdateForm
     (0xA19E, 15_600.0), // FrmReturnToForm, past the bits put back and `closed_clocks`
-    (0xA19F, 270.0), // FrmSetEventHandler
+    (0xA19F, 262.0), // FrmSetEventHandler
     (0xA1A2, 4_050.0), // FrmSaveAllForms
+    (0xA1A4, 642.0), // FrmSetGadgetData
     (0xA1AB, 300.0), // InsPtEnable
     (0xA1B0, 230.0), // LstSetDrawFunction
     (0xA1B3, 240.0), // LstGetSelection
-    (0xA1B4, 300.0), // LstGetSelectionText
+    (0xA1B4, 338.0), // LstGetSelectionText
     (0xA1B6, 2_290.0), // LstSetHeight
     (0xA1B7, 1_470.0), // LstSetSelection
     (0xA1B8, 2_400.0), // LstSetListChoices
@@ -110,49 +117,54 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA1C1, 390.0), // MenuEraseStatus
     (0xA1C2, 260.0), // MenuGetActiveMenu
     (0xA1C5, 300.0), // RctCopyRectangle
-    (0xA1C6, 330.0), // RctInsetRectangle
+    (0xA1C6, 310.0), // RctInsetRectangle
     (0xA1C7, 270.0), // RctOffsetRectangle
-    (0xA1CD, 3_530.0), // TblGetItemBounds
-    (0xA1CF, 380.0), // TblGetItemInt
+    (0xA1CD, 3_550.0), // TblGetItemBounds
+    (0xA1CF, 478.0), // TblGetItemInt
     (0xA1D0, 490.0), // TblSetItemInt
     (0xA1D1, 880.0), // TblSetItemStyle
     (0xA1D2, 340.0), // TblUnhighlightSelection
-    (0xA1D4, 230.0), // TblGetNumberOfRows
+    (0xA1D4, 246.0), // TblGetNumberOfRows
     (0xA1D5, 620.0), // TblSetCustomDrawProcedure
     (0xA1D6, 640.0), // TblSetRowSelectable
     (0xA1D8, 620.0), // TblSetLoadDataProcedure
     (0xA1D9, 650.0), // TblSetSaveDataProcedure
     (0xA1DA, 600.0), // TblGetBounds
-    (0xA1DB, 640.0), // TblSetRowHeight
-    (0xA1DC, 570.0), // TblGetColumnWidth
-    (0xA1DD, 580.0), // TblGetRowID
-    (0xA1DE, 580.0), // TblSetRowID
+    (0xA1DB, 616.0), // TblSetRowHeight
+    (0xA1DC, 608.0), // TblGetColumnWidth
+    (0xA1DD, 610.0), // TblGetRowID
+    (0xA1DE, 616.0), // TblSetRowID
     (0xA1E1, 440.0), // TblGetSelection
+    (0xA1E2, 7_078.0), // TblInsertRow
     (0xA1E5, 6_700.0), // TblRedrawTable, past its rows (case:trapcost37)
-    (0xA1E6, 580.0), // TblRowUsable
+    (0xA1E6, 618.0), // TblRowUsable
     (0xA1E7, 450.0), // TblReleaseFocus
     (0xA1E8, 390.0), // TblEditing
-    (0xA1EA, 640.0), // TblSetColumnUsable
+    (0xA1E9, 276.0), // TblGetCurrentField
+    (0xA1EA, 654.0), // TblSetColumnUsable
+    (0xA1EB, 610.0), // TblGetRowHeight
     (0xA1EC, 630.0), // TblSetColumnWidth
-    (0xA1F0, 4_230.0), // TblGetLastUsableRow
-    (0xA1F3, 560.0), // TblGetRowData
-    (0xA1F4, 600.0), // TblSetRowData
-    (0xA1F5, 590.0), // TblSetColumnSpacing
+    (0xA1F0, 4_294.0), // TblGetLastUsableRow
+    (0xA1F3, 614.0), // TblGetRowData
+    (0xA1F4, 624.0), // TblSetRowData
+    (0xA1F5, 614.0), // TblSetColumnSpacing
     (0xA1FC, 680.0), // WinSetActiveWindow
-    (0xA1FF, 270.0), // WinGetActiveWindow
+    (0xA1FF, 234.0), // WinGetActiveWindow
     (0xA202, 370.0), // WinEnableWindow
     (0xA20B, 270.0), // WinGetDisplayExtent
     (0xA20C, 400.0), // WinGetWindowExtent
     (0xA20D, 400.0), // WinDisplayToWindowPt
-    (0xA20F, 380.0), // WinGetClip
+    (0xA20E, 314.0), // WinWindowToDisplayPt
+    (0xA20F, 358.0), // WinGetClip
     (0xA223, 930.0), // WinGetPattern
     (0xA225, 310.0), // WinSetUnderlineMode
     (0xA231, 460.0), // SndSetDefaultVolume
     (0xA232, 420.0), // SndGetDefaultVolume
     (0xA234, 5_310.0), // SndPlaySystemSound
-    (0xA25F, 900.0), // DayOfWeek
+    (0xA25F, 786.0), // DayOfWeek
+    (0xA260, 294.0), // DaysInMonth
     (0xA264, 3_800.0), // DateAdjust, within a month
-    (0xA265, 5_980.0), // DateSecondsToDate
+    (0xA265, 6_126.0), // DateSecondsToDate
     (0xA268, 1_210.0), // TimeToAscii
     (0xA28E, 38_700.0), // GrfGetMacroName (case:trapcost36)
     (0xA2A4, 500.0), // KeyRates
@@ -163,6 +175,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA2E9, 280.0), // SysTicksPerSecond
     (0xA2F0, 1_000.0), // FrmSetMenu
     (0xA2F2, 1_160.0), // DmFindSortPosition, but its comparisons
+    (0xA303, 1_420.0), // FrmSetObjectBounds
     (0xA304, 450.0), // WinSetColors
     (0xA324, 1_570.0), // SysBatteryInfo, as SysBatteryInfoV20
 ];

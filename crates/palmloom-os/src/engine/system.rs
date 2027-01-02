@@ -7,7 +7,7 @@
 //! program asked to stop. Everything else is the program's, the menu key
 //! too, which `MenuHandleEvent` takes.
 
-use super::events::Waiting;
+use super::events::{PEN_UP, Waiting};
 use super::forms::{CAPS_LOCK, EXTENDED_SHIFT, NO_SHIFT, PUNCTUATION_SHIFT, UPPER_SHIFT};
 use super::font::Ink;
 use super::window::Mode;
@@ -17,7 +17,6 @@ use super::{Answer, CYCLES_PER_TICK, Engine, Stop, fatal, fault};
 const COMMAND_KEY: u16 = 0x0106;
 
 const PEN_DOWN: u16 = 1;
-const PEN_UP: u16 = 2;
 const KEY_DOWN: u16 = 4;
 pub(super) const APP_STOP: u16 = 22;
 /// `launchChr`, and the modifier a command key has.
@@ -264,6 +263,9 @@ impl Engine {
                         .all(|(x, y)| (*left..left + width).contains(x) && (*top..top + height).contains(y))
                 });
                 if let Some(&(_, key)) = button {
+                    // 5,000 to find it and queue its key (two programs,
+                    // 20 taps, traced).
+                    self.cpu.cycles += 5_000;
                     self.enqueue_key(key);
                 }
                 true

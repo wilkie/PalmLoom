@@ -725,7 +725,7 @@ impl Engine {
             if self.digitizer_read() {
                 self.cycles_counted -= if self.dragged() { DRAGGED } else { HELD };
             } else {
-                self.cycles_counted -= self.pen_noticed();
+                self.cycles_counted -= self.pen_noticed(false);
             }
         }
     }

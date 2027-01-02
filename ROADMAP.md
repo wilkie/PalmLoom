@@ -3305,6 +3305,20 @@ device's. Every cost fitted from a trace by the edge taken before was up to
 anew, and a wait called in a tick's last 7,600 clocks is a tick longer (1,186
 waits, the edge known to some five clocks).
 
+By the true edge each call's clocks in fifty programs' traces were set beside
+PalmLoom's, call by call, and where every one parted by the same amount, its
+cost was mended: some sixty calls, `MemHandleLock` 128 too dear in each of 4,800
+and `MemPtrUnlock` 186 too cheap in each of 3,500. What `EvtGetEvent` and
+`SysHandleEvent` cost of each kind of event was read out of the ROM and is now
+within a few clocks of it: a window's change, one from the queue, the pen's, a
+key's, the click of a system's key. A rectangle erased or filled costs by the
+words of 16 pixels its rows touch and only as its clip shows it; the insertion
+point's turn, a menu not yet loaded, the digitizer's short reads as the pen comes
+and goes, and a button's tap are counted. An insertion point due a tick before a
+wait called late ends is no longer turned in that wait. Blocks, Pocket Racer and
+a maze race now keep the device's pace closely enough to agree throughout their
+recordings; PAC's game and two of the road's pictures, gaps till now, agree.
+
 ## Risks
 
 

@@ -317,6 +317,15 @@ impl Engine {
         self.menus.set = None;
     }
 
+    /// Whether the active form has a menu, or one is set in its place, not
+    /// loaded yet.
+    pub(super) fn menu_to_load(&self) -> Result<bool, Stop> {
+        Ok(match self.menus.set {
+            Some(id) => id != 0,
+            None => self.forms.active != 0 && self.read16(self.forms.active + FORM_MENU)? != 0,
+        })
+    }
+
     /// Whether a menu is the current one.
     pub(super) fn menu_current(&self) -> bool {
         self.menus.bar != 0

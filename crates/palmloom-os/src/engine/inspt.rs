@@ -187,6 +187,11 @@ impl Engine {
         self.insertion_enable(enabled)
     }
 
+    /// Whether the insertion point is enabled.
+    pub(super) fn insertion_enabled(&self) -> bool {
+        self.inspt.enabled
+    }
+
     /// `Boolean InsPtEnabled(void)`.
     pub(super) fn ins_pt_enabled(&mut self) -> Answer {
         self.cpu.registers.d[0] = u32::from(self.inspt.enabled);
