@@ -540,7 +540,12 @@ impl Engine {
             }
             // WinEraseLine: as WinDrawLine, and 355 more (case:trapcost47).
             0xA215 => 355.0 + self.line_cost()?,
-            0xA27C => 42_000.0,
+            0xA27C => self.feature_set_cost()?,
+            // AlmSetAlarm: 57,100 and 63,700, by the interrupts' turn (traced,
+            // case:alarmpen and case:alarmheld).
+            0xA238 => 50_200.0,
+            // EvtFlushPenQueue (traced, case:pollpen).
+            0xA125 => 1_010.0,
             0xA036 => 5_150.0,
             0xA2A9 => 299_200.0,
             0xA2AC => 277_700.0,
@@ -794,6 +799,14 @@ impl Engine {
         Ok(clocks)
     }
 
+    /// `FtrSet`: a feature there is set again, or a new one, its creator's
+    /// list sized anew (24 calls traced, case:alarmheld).
+    fn feature_set_cost(&self) -> Result<f64, super::Stop> {
+        let (creator, number) = (self.arg32(0)?, self.arg16(4)?);
+        let there = self.features.iter().any(|&(c, n, _)| (c, n) == (creator, number));
+        Ok(if there { 20_700.0 } else { 42_000.0 })
+    }
+
     /// `WinEraseWindow`: 3,920, and 1.0453 times `WinEraseRectangle`'s rows
     /// of the draw window's width and height (200 of 160 by 160 in 75
     /// ticks, of 80 by 40 in 18, of the display in 75; case:trapcost20).
@@ -806,7 +819,7 @@ impl Engine {
     /// `TimSetSeconds`: the system launching each program to tell it the
     /// time has changed: 58.8 ticks to the time it is and to another (ten
     /// of the time it is 589 ticks, twenty of a day later and back 1,180,
-    /// case:trapcost17); for each installed beside it 3.7 and what is
+    /// case:trapcost17); for each installed beside it 3.675 and what is
     /// looked for in it (`launch_cost`): 16 programs' to within 0.02, but
     /// two that do something at it, traced; and more the second time and
     /// the third, 12,000 clocks and 22,000, the heap looked through further
@@ -814,7 +827,7 @@ impl Engine {
     /// by call, case:trapcost40).
     pub(super) fn time_set_cost(&self) -> Result<f64, super::Stop> {
         let same = self.arg32(0)? == self.seconds_now();
-        let beside = 3.7 * TICK * self.made_programs() + self.made_programs_searched();
+        let beside = 3.675 * TICK * self.made_programs() + self.made_programs_searched();
         let again = match self.events.times_set {
             0 => 0.0,
             1 => 12_000.0,

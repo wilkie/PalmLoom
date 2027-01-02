@@ -566,8 +566,9 @@ impl Engine {
     pub fn install(&mut self, image: &[u8]) -> Result<(), Stop> {
         // Past this one too the program's launch looks five times for the
         // saved preferences: 147,534 clocks each alone and 152,210 with one
-        // beside it (case:launchinstall and case:trapcost40, traced).
-        const PASSED: u64 = 5 * 4_676;
+        // beside it (case:launchinstall and case:trapcost40, traced); and
+        // some 4,700 more to its first call (eighteen pairs, traced).
+        const PASSED: u64 = 5 * 4_676 + 4_700;
         self.cpu.cycles += PASSED;
         self.installed_database(image).map(|_| ())
     }
@@ -945,6 +946,12 @@ impl Engine {
         if matches!(selector, 0xA055 | 0xA05C | 0xA05E) {
             let held = self.records_held(first);
             let _ = write!(more, " records {held}");
+        }
+        if matches!(selector, 0xA218 | 0xA219) {
+            let [left, top, width, height] = [0, 2, 4, 6].map(|at| self.read16(first + at).unwrap_or(0));
+            let corner = self.read16(sp + 4).unwrap_or(0);
+            let off = self.drawing_offscreen().unwrap_or(false);
+            let _ = write!(more, " rectangle {left} {top} {width} {height} {corner} {off}");
         }
         if selector == 0xA226 {
             let [width, height, bytes, flags] = [0, 2, 4, 6].map(|at| self.read16(first + at).unwrap_or(0));

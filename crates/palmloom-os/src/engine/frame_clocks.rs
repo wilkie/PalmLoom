@@ -57,7 +57,13 @@ impl Engine {
         let (width, height) = self.extent(rectangle)?;
         if erase && corner == 0 {
             // 168 more off the screen (Pocket Racer's, traced).
-            let off = if self.drawing_offscreen()? { 168.0 } else { 0.0 };
+            // A narrow one there, 68 less a row (7 by 7 and 16 by 16, 800
+            // traced of two games).
+            let off = match (self.drawing_offscreen()?, width <= 16.0) {
+                (true, true) => 168.0 - 68.0 * height,
+                (true, false) => 168.0,
+                _ => 0.0,
+            };
             return Ok(off + erase_clocks(width, height));
         }
         let left = self.read16(rectangle)?;
@@ -100,7 +106,8 @@ impl Engine {
             (true, 0 | 1) => 24_150.0 + 809.0 * height,
             // Solitaire's, 19 by 28.
             (true, _) => 77_850.0 + 809.0 * height,
-            (false, 0 | 1) => 17_700.0 + 96.0 * height,
+            // Off the screen, 311 less (Maze Race's, 184 traced).
+            (false, 0 | 1) => 17_700.0 + 96.0 * height - if self.drawing_offscreen()? { 311.0 } else { 0.0 },
             (false, 0x0702) => 119_500.0 + 220.0 * height + 10.0 * width,
             (false, 0x0205) => popup_frame_clocks(width, height),
             (false, 0x0302) => 78_000.0 + 206.0 * height + 10.0 * width,

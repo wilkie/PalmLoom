@@ -66,8 +66,10 @@ fn installed(recording: &Recording) -> Option<u32> {
 }
 
 /// The seconds from the emulator's start to the device's tick zero, its
-/// ticks' edges as the digitizer's reads are traced at them.
-const FIRST_TICK: f64 = 2.2693;
+/// ticks' edges where their interrupts fall, and the seconds of a tick: 165,804 clocks of 16,580,608 a second (`behind`, in the
+/// engine's events).
+const FIRST_TICK: f64 = 2.269_232;
+const TICK: f64 = 165_804.0 / 16_580_608.0;
 
 /// The time the emulator's frame of that number ends, sixty a second, in
 /// the double the host sees.
@@ -81,18 +83,18 @@ fn frame_end(frame: u64) -> f64 {
 /// The frame at whose end the host does a step so many seconds after the
 /// tick its program was launched at: the first past its time.
 fn frame_of(launched: u32, after: f64) -> u64 {
-    ((f64::from(launched) / 100.0 + FIRST_TICK + after) * 60.0).ceil() as u64
+    ((f64::from(launched) * TICK + FIRST_TICK + after) * 60.0).ceil() as u64
 }
 
 /// The device's tick at that frame's end.
 fn tick_at(frame: u64) -> u32 {
-    ((frame_end(frame) - FIRST_TICK) * 100.0) as u32
+    ((frame_end(frame) - FIRST_TICK) / TICK) as u32
 }
 
 /// The processor's clocks into that tick at that frame's end.
 fn into_tick(frame: u64) -> u64 {
-    const CLOCKS: f64 = 165_806.0;
-    (((frame_end(frame) - FIRST_TICK) * 100.0).fract() * CLOCKS) as u64
+    const CLOCKS: f64 = 165_804.0;
+    (((frame_end(frame) - FIRST_TICK) / TICK).fract() * CLOCKS) as u64
 }
 
 /// When the device takes a tap of the host's, its pen down at the end of
@@ -170,7 +172,7 @@ fn replay(case: &Case, recording: &Recording, rom: Option<&[u8]>) -> Result<(Sto
             engine.play(Step::Keys { text: text.as_bytes().to_vec(), at: tick, into: into_tick(frame) });
         } else if let Some(name) = step["button"].as_str() {
             let held = (step["hold"].as_f64().unwrap_or(0.3) * 100.0).round() as u32;
-            if !engine.play(Step::Button { name: name.to_string(), at: tick + 1, early: 165_806 - into_tick(frame), held }) {
+            if !engine.play(Step::Button { name: name.to_string(), at: tick + 1, early: 165_804 - into_tick(frame), held }) {
                 return Err(format!("a hard button the engine does not press: {name}"));
             }
         } else {

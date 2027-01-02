@@ -3295,6 +3295,16 @@ on and two and a half apart (`timetold`); the ROM's own are charged for and not
 run. Space Trader, told so while Preferences shows, sets the screen's depth to
 what it is, which wiped the screen and on the device does nothing.
 
+A tick is 165,804 clocks, not a hundredth of a second's 165,806, and its edge is
+where its interrupt falls, 2,790 clocks before the digitizer's read is traced:
+over ninety seconds the host's frames move by a tenth of a tick against the
+device's. Every cost fitted from a trace by the edge taken before was up to
+3,000 clocks out. By the true one the start of 205 traced cases, the waits of
+`EvtGetEvent`, the pen's going down and lifting, `TimSetSeconds`, `AlmSetAlarm`,
+`FtrSet`, `EvtFlushPenQueue` and a program launched for an alarm are charged
+anew, and a wait called in a tick's last 7,600 clocks is a tick longer (1,186
+waits, the edge known to some five clocks).
+
 ## Risks
 
 

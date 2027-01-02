@@ -31,8 +31,14 @@ const MOVE_TICKS: u32 = 2;
 pub(super) const TICKS_OWN: u64 = 1_170;
 
 /// The clocks a read of the digitizer takes from a program woken by it:
-/// 159 fewer polls of 308 to the next tick [measured: case:waitpen].
-const DIGITIZER_CLOCKS: u64 = 49_000;
+/// 159 fewer polls of 308 to the next tick [measured: case:waitpen], and
+/// 44 waits out at a read, traced in fifteen programs, 47,900 past those
+/// that are not.
+const DIGITIZER_CLOCKS: u64 = 47_900;
+
+/// The clocks past a tick's interrupt that `EvtGetEvent`, waiting, goes on
+/// at as the pen is lifted (23 taps of fifteen programs, traced).
+const LIFTED_PAST: u64 = 12_200;
 /// The ticks the host holds a drag at its first point before it moves,
 /// and at its last before it lifts it (`oracle/host/record.lua`).
 const DWELL: u32 = 10;
@@ -334,13 +340,24 @@ struct Drag {
 /// memory, as the Date Book writes it [read out: +$3330E].
 pub(super) const WAKE_BY: u32 = 0x1D2;
 
-/// The ticks here run this far behind the reference's from its power on,
-/// and the pen is seen going down this long after the host puts it down,
-/// in thousandths of a tick (`Engine::pen_seen`).
-const BEHIND: u64 = 226_930;
-const SEEN: u64 = 8_200;
+/// The pen is seen going down by the fifth of the digitizer's samples, every
+/// second tick from the first tick after the host puts it down: this long
+/// after that at the least, in thousandths of a tick (`Engine::pen_seen`).
+const SEEN: u64 = 8_000;
 /// How long before a sample of the pen is said the digitizer found it.
 const FOUND: u64 = 3_700;
+
+/// How far the ticks here run behind hundredths of a second from the
+/// reference's power on, by a tick, in thousandths: a tick is 165,804 of the
+/// processor's 16,580,608 clocks a second, a hundredth 165,806.08, which
+/// parts them by a fortieth of a tick in 2,000 (the digitizer's reads traced
+/// in forty cases, 35,000 of them, to tick 8,500: 0.01247 in a thousand
+/// ticks, each within 0.003). The tick's edge is where its interrupt falls:
+/// 2,790 clocks before the first call of a read (2,763 calls in steady
+/// loops, one in each tick longer by the interrupt: traced).
+fn behind(tick: u32) -> u64 {
+    226_923 - u64::from(tick) / 80
+}
 
 /// The first of the host's display's frames at a time or after it, or the
 /// last not past it, in thousandths of a tick from the reference's power
@@ -361,7 +378,7 @@ impl Drag {
     /// traced to the tick: case:fielddragscroll).
     fn seen(points: Vec<(i16, i16)>, down: u32, ticks: u32) -> Self {
         const LIFTED: u64 = 1_600;
-        let put = frame_by((u64::from(down) * 1000 + BEHIND).saturating_sub(SEEN));
+        let put = frame_by((u64::from(down) * 1000 + behind(down)).saturating_sub(SEEN));
         // Held at its ends over the display alone: in the writing area it
         // is lifted the frame after it comes to its end.
         let (dwell, held) = if points[0].1 < 160 { (DWELL, u64::from(DWELL_END) * 1000) } else { (0, 1) };
@@ -370,10 +387,10 @@ impl Drag {
         // The last sample that finds it, often before the last place it was
         // moved to in the writing area [measured: case:penflush, ten
         // lengths].
-        let found = (up + LIFTED).saturating_sub(u64::from(down) * 1000 + BEHIND + 1);
+        let found = (up + LIFTED).saturating_sub(u64::from(down) * 1000 + behind(down) + 1);
         let last = down + (found / 2_000) as u32 * MOVE_TICKS;
         let lifted = up + LIFTED;
-        let after = lifted.saturating_sub(u64::from(down) * 1000 + BEHIND);
+        let after = lifted.saturating_sub(u64::from(down) * 1000 + behind(down));
         let until = down + after.div_ceil(2_000) as u32 * MOVE_TICKS + 4;
         let told = (points[0].0, digitized(i32::from(points[0].1)) as i16);
         Self {
@@ -397,7 +414,7 @@ impl Drag {
     fn at(&self, tick: u32) -> (i16, i16) {
         let tick = tick.min(self.last);
         let began = self.put + u64::from(self.dwell) * 1000;
-        let frame = frame_by((u64::from(tick) * 1000 + BEHIND).saturating_sub(FOUND));
+        let frame = frame_by((u64::from(tick) * 1000 + behind(tick)).saturating_sub(FOUND));
         let whole = self.ticks * 1000;
         let gone = u32::try_from(frame.saturating_sub(began)).unwrap_or(whole).min(whole);
         let fraction = if whole == 0 {
@@ -878,15 +895,16 @@ impl Engine {
     /// The tick the pen is seen going down, put down so many milliseconds
     /// after the request is written. The host's pen is put down at the next
     /// of its display's frames, sixty a second from the reference's power
-    /// on, and seen at the first tick 8.2 after that: the ticks here run
-    /// 226.93 behind the reference's from then (forty-five cases' traces:
-    /// 459 of 499 taps seen so to the tick, and most of the rest while the
-    /// program was busy).
+    /// on, and seen at the first tick `SEEN` after that.
     fn pen_seen(&self, after: u32) -> u32 {
         // In thousandths of a tick.
-        let into = (self.cpu.cycles - self.cycles_counted) * 1000 / CYCLES_PER_TICK;
-        let put = u64::from(self.events.ticks) * 1000 + into + u64::from(after) * 100 + BEHIND;
-        ((frame_from(put) + SEEN).saturating_sub(BEHIND)).div_ceil(1000) as u32
+        let into = (self.cpu.cycles - self.cycles_counted + TICKS_OWN) * 1000 / (CYCLES_PER_TICK + TICKS_OWN);
+        let now = self.events.ticks;
+        let put = u64::from(now) * 1000 + into + u64::from(after) * 100 + behind(now);
+        if self.trace {
+            eprintln!("PUT {now} {into} {after}");
+        }
+        ((frame_from(put) + SEEN).saturating_sub(behind(now + after / 10))).div_ceil(1000) as u32
     }
 
     /// A step of a program case's timeline, as the host plays it
@@ -1684,7 +1702,7 @@ impl Engine {
             // The low battery's key ends it sooner [measured:
             // case:corpus/heldmail#p34, its alert while the pen is held].
             let key = self.timer_key_by(until).filter(|&key| key > self.events.ticks);
-            self.woken_at(key.unwrap_or(until));
+            self.woken_past(key.unwrap_or(until), if key.is_some() { 5_800 } else { LIFTED_PAST });
             return self.evt_get_event();
         }
         self.keys_slept_through(timeout);
@@ -2003,13 +2021,13 @@ impl Engine {
     /// asked for comes or an alarm goes off; whether an event is to be
     /// had now.
     fn wait_timed(&mut self, timeout: u32) -> Result<bool, super::Stop> {
-        // The time is out `timeout` ticks after the tick it reads, some
-        // 8,150 clocks into the call: one called in a tick's last twentieth
-        // reads the next (Invaders' waits of three ticks, 321 of them:
-        // called 0.940 of a tick in or before, they end on the third edge
-        // after, 0.961 in or after, the fourth; traced, the middle taken).
+        // The time is out `timeout` ticks after the tick it reads, 7,600
+        // clocks into the call: one called in a tick's last twentieth reads
+        // the next (1,186 waits of some sixty programs, traced: called
+        // 158,203 clocks past the tick's edge or before, they end as asked,
+        // 158,207 or after, a tick later).
         let read = self.events.ticks
-            + u32::from(self.cpu.cycles - self.cycles_counted + 8_150 >= CYCLES_PER_TICK);
+            + u32::from(self.cpu.cycles - self.cycles_counted + 7_600 >= CYCLES_PER_TICK);
         // An alarm due before the time is out goes off then.
         let mut until = read.wrapping_add(timeout);
         until = self.next_alarm_tick().map_or(until, |alarm| until.min(alarm));
@@ -2046,11 +2064,12 @@ impl Engine {
         // not as the next turn of its loop draws it (Neko's cat, a frame
         // each 48 ticks, pictured between two: traced).
         self.pictures_until(Some(until.saturating_sub(1)))?;
-        // `EvtGetEvent`'s time out, the program going on 7,056 clocks past
-        // the tick's edge, wherever its wait of 1 to 12 ticks began
+        // `EvtGetEvent`'s time out, the program going on 6,810 clocks past
+        // the tick's interrupt, wherever its wait of 1 to 12 ticks began
         // [measured: case:waitwake, TimGetTicks called 511 times before
-        // the next tick turns].
-        self.woken_past(until, 7_056);
+        // the next tick turns], some 80 less in 1,477 waits of fifteen
+        // programs, traced; the pen's lifting put in its queue, later.
+        self.woken_past(until, if lifting { LIFTED_PAST } else { 6_810 });
         let key = self.timer_key_due();
         Ok(self.alarms_due()? || key || lifting)
     }
@@ -2075,10 +2094,11 @@ impl Engine {
     }
 
     /// The processor woken by the pen's first point at the tick `tick`,
-    /// the digitizer read for it.
+    /// the digitizer read for it and the point put in the pen's queue (61
+    /// taps of fifteen programs, traced).
     fn woken_by_pen(&mut self, tick: u32) {
         if tick > self.events.ticks {
-            self.woken_after(tick, 5_800 + DIGITIZER_CLOCKS);
+            self.woken_after(tick, 12_950 + DIGITIZER_CLOCKS);
         }
     }
 
@@ -2370,6 +2390,24 @@ impl Engine {
         let between = self.machine.sent.last().is_none_or(|&byte| byte == b'\n');
         if between && until.is_some() {
             self.pictures_taken(until)?;
+        }
+        Ok(())
+    }
+
+    /// The pictures due within so many clocks from now, taken now: a call
+    /// that draws only after them is seen before it has.
+    pub(super) fn pictures_within(&mut self, clocks: u64) -> Answer {
+        let now = self.cpu.cycles;
+        let from = self.events.ticks;
+        let by = now - self.cycles_counted + clocks + TICKS_OWN;
+        let due = self.events.later.iter().any(|later| match later {
+            Later::Picture { at, into: Some(into), .. } => *at == from && *into <= by,
+            _ => false,
+        });
+        if due {
+            self.cpu.cycles = now + clocks;
+            self.pictures_meanwhile()?;
+            self.cpu.cycles = now;
         }
         Ok(())
     }

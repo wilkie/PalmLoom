@@ -1942,6 +1942,9 @@ impl Engine {
         if self.read32(field + TEXT)? == 0 {
             return Ok(());
         }
+        // Nothing is erased in its first half, of 41,000 clocks or more
+        // [measured: case:corpus/sbattlekeys#p4, 1,600 clocks into it, traced].
+        self.pictures_within(20_000)?;
         let before = self.shape(field)?.starts;
         let (first, _) = self.selection(field)?;
         self.unselected(field)?;

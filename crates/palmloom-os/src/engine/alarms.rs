@@ -203,7 +203,16 @@ impl Engine {
         self.write32(block + 4, at)?;
         self.write16(block + 8, 0)?;
         self.cpu.registers.set_sp(block);
+        // Found due and the program launched, as `SysAppLaunch` does, and
+        // the event gone on with after it (fourteen traced, case:alarmheld
+        // and case:alarmpen); a ROM program's own, not measured.
+        let (before, after) = if command == ALARM_TRIGGERED { (26_700, 52_400) } else { (9_900, 17_050) };
+        if running {
+            self.cpu.cycles += before + self.launch_cost() as u64;
+            self.spent();
+        }
         let called = self.launch_now(db, command, block);
+        self.cpu.cycles += if running { after } else { 0 };
         self.cpu.registers.set_sp(sp);
         called?;
         Ok(self.byte(block + 8)? != 0)
