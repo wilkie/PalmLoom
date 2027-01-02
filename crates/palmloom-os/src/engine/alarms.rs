@@ -25,6 +25,8 @@ pub(super) struct Alarms {
     /// One told of to be gone off as the next event is waited for, before
     /// its second has come.
     rung: bool,
+    /// The time set since they were last looked through.
+    told: bool,
     /// How many times over they are kept from going off.
     held: u8,
 }
@@ -72,6 +74,11 @@ impl Engine {
         Ok(())
     }
 
+    /// The time set: they are looked through as the next event is asked for.
+    pub(in super::super) fn alarms_told(&mut self) {
+        self.alarms.told = true;
+    }
+
     /// `TimSetAlarm`, called with the next alarm as one is set or has gone
     /// off: where it is not two seconds ahead it goes off now [read out:
     /// Palm III ROM 3.0 +$19710 to +$19722; measured: case:almother2].
@@ -88,9 +95,18 @@ impl Engine {
     /// measured: case:alarmoff; of a program that does not run,
     /// case:almother1, case:almother2; two together, case:almtogether].
     /// Whether one went off.
+    ///
+    /// Looked through once as the time is set too, by the first event asked
+    /// for with none there [read out: +$17E10; the twelve programs that set
+    /// it, traced: each 0.2 of a tick].
     pub(in super::super) fn alarms_due(&mut self) -> Result<bool, Stop> {
+        /// What looking through them takes where none goes off.
+        const LOOKED: u64 = 33_360;
         if self.alarms.held != 0 {
             return Ok(false);
+        }
+        if std::mem::take(&mut self.alarms.told) {
+            self.cpu.cycles += LOOKED;
         }
         let now = self.seconds_now();
         let set = &self.alarms.set;
@@ -98,6 +114,10 @@ impl Engine {
             return Ok(false);
         }
         let mut due: Vec<_> = set.iter().filter(|(_, (_, at))| *at <= now.saturating_add(2)).map(|(&db, &(r, at))| (at, db, r)).collect();
+        // One whose second is this tick's goes off as it turns.
+        if !self.alarms.rung {
+            self.cpu.cycles += self.to_second_turning();
+        }
         self.alarms.rung = false;
         if due.is_empty() {
             return Ok(false);

@@ -757,7 +757,7 @@ impl Engine {
         const TAKEN: u64 = 1_298;
         const BUTTON: u64 = 5_640;
         let tick = self.events.ticks;
-        let come = events::second_within(tick).is_some_and(|at| self.cpu.cycles.saturating_sub(self.cycles_counted) >= at);
+        let come = events::second_within(self.clock_ticks()).is_some_and(|at| self.cpu.cycles.saturating_sub(self.cycles_counted) >= at);
         if come && self.second_in != tick {
             self.second_in = tick;
             self.cycles_counted = self.cycles_counted.saturating_sub(TAKEN);

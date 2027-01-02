@@ -1821,6 +1821,11 @@ impl Engine {
         })
     }
 
+    /// How many letters the name of a database in the program's memory has.
+    pub(super) fn held_name_length(&self, id: u32) -> usize {
+        self.dm.databases.iter().find(|held| held.id == id).map_or(0, |held| held.name.len())
+    }
+
     /// The header and the resources of a program installed beside the one
     /// a case is of; none of any other database.
     pub(super) fn ram_program(&self, id: u32) -> Result<Option<super::OwnProgram>, Stop> {

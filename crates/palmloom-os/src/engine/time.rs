@@ -879,8 +879,23 @@ impl Engine {
     /// Each reference's clock is the same run to run but its own, 15:11:07
     /// on the debug ROM; this is the release ROM's [measured:
     /// case:launchticks].
+    ///
+    /// The clock is read within the call, and its second turns within the
+    /// tick, as its interrupt does (`second_within`): Dali Clock's loop
+    /// is ended by the read of it that the device's is (traced).
     pub(super) fn tim_get_seconds(&mut self) -> Answer {
-        self.cpu.registers.d[0] = self.seconds_now();
+        /// The clocks of the call past its reading the clock.
+        const AFTER: u64 = 1_700;
+        /// The clock's second turns before its interrupt is counted, by 530
+        /// clocks: 420 puts Dali Clock's loop a read too long, and 650 BPM
+        /// Delay's two too short (traced).
+        const EARLY: u64 = 530;
+        let now = self.cpu.cycles;
+        self.cpu.cycles = now.saturating_sub(AFTER).max(self.cycles_counted);
+        self.spent();
+        let yet = self.to_second_turning() > EARLY;
+        self.cpu.cycles = now;
+        self.cpu.registers.d[0] = self.seconds_now() - u32::from(yet);
         Ok(())
     }
 
@@ -906,6 +921,7 @@ impl Engine {
         // The alarms looked at, and whatever waits woken: what ends the
         // next wait comes after a `nilEvent` [read out: Palm III ROM 3.0's
         // `AlmAlarmCallback`; measured: case:clockwakes].
+        self.alarms_told();
         self.evt_wakeup()?;
         self.tell_time_set(clocks as u64)
     }
@@ -943,13 +959,30 @@ impl Engine {
 
     /// The clock, in seconds from the first of 1904.
     pub(super) fn seconds_now(&self) -> u32 {
-        // Midnight's own tick is the last of the day before; the next, and
-        // those after, past the ticks uncounted.
+        self.seconds_unstalled(self.clock_ticks())
+    }
+
+    /// The clocks to the interrupt of the second that this tick begins, yet
+    /// to come: nought where none is.
+    pub(super) fn to_second_turning(&self) -> u64 {
+        let ticks = self.clock_ticks();
+        if seconds_of(ticks) == seconds_of(ticks.saturating_sub(1)) {
+            return 0;
+        }
+        let into = self.cpu.cycles.saturating_sub(self.cycles_counted);
+        super::events::second_within(ticks).map_or(0, |at| at.saturating_sub(into))
+    }
+
+    /// The ticks with those the clock's midnights passed uncounted.
+    ///
+    /// Midnight's own tick is the last of the day before; the next, and
+    /// those after, past the ticks uncounted.
+    pub(super) fn clock_ticks(&self) -> u32 {
         let (ticks, midnight) = (self.events.ticks, self.events.midnight);
         match ticks.checked_sub(midnight) {
-            None => self.seconds_unstalled(ticks),
-            Some(0) => self.seconds_unstalled(ticks - 1),
-            Some(since) => self.seconds_unstalled(ticks + STALL * (1 + since / (DAY_TICKS - STALL))),
+            None => ticks,
+            Some(0) => ticks - 1,
+            Some(since) => ticks + STALL * (1 + since / (DAY_TICKS - STALL)),
         }
     }
 

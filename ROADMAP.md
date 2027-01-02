@@ -3344,6 +3344,17 @@ device. Balloon's and BigClip's gaps closed; `trapcost4` has one more, the
 battery's check falling in another of its loops. Of the sweep's 270 programs 14
 still part.
 
+`TimGetSeconds` is told the clock's second as the device's turns, within its
+tick, and costs 2 clocks a bit set in the hours since 1904 and the minutes,
+which it multiplies: Dali Clock's loop, half a tick off in 60 before, keeps
+within 0.003 of a tick for its 5,800 calls and ends at the device's read. An
+alarm goes off as its second turns (`almtogether`). The time set has the next
+event asked for look through the alarms, 33,360 clocks, and `DmDatabaseInfo`
+copies the name it is asked for, 30 a letter. The sweep's 270 programs still
+part in 14. What making a database costs is known to come of where the storage
+heap has room for its header and its directory; PalmLoom has an average of it,
+within some 6,000 clocks in most programs and up to 16,000 in others.
+
 ## Risks
 
 

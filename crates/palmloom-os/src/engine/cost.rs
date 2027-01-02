@@ -186,9 +186,7 @@ impl Engine {
             // EvtResetAutoOffTimer: about 310, the loop's own taken away
             // (2,000 in 4 ticks; case:autooffreset).
             0xA130 => 310.0,
-            // TimGetSeconds: 2,270.5, the loop's own taken away (40,000 in
-            // 577 ticks; case:trapcost19).
-            0xA0F5 => 2_270.5,
+            0xA0F5 => self.seconds_clocks(),
             // TimSetSeconds: as it goes (`tell_time_set`).
             0xA0F6 => 0.0,
             0xA306 => self.flp_em_cost()?,
@@ -521,13 +519,22 @@ impl Engine {
             }
             // DmDatabaseInfo, DmSetDatabaseInfo, DmNewHandle, DmSet and
             // MemLocalIDToLockedPtr, as DietLog sets up its databases.
-            // One of the ROM's, its header where it is, 6,830 with its name
-            // asked for and 5,985 without (traced).
-            0xA046 => match (self.rom_database(self.arg32(2)?).is_some(), self.arg32(6)? == 0) {
-                (true, true) => 5_985.0,
-                (true, false) => 6_830.0,
-                (false, _) => 10_900.0,
-            },
+            // One of the ROM's has its header where it is; its name asked
+            // for is copied, 30 a letter (181 calls of six programs, traced,
+            // within 250).
+            0xA046 => {
+                let id = self.arg32(2)?;
+                let named = self.arg32(6)? != 0;
+                let rom = self.rom_database(id).map(|database| database.name.len());
+                let length = rom.unwrap_or_else(|| self.held_name_length(id)).min(31) as u32;
+                let copied = 30.04 * f64::from(length);
+                match (rom.is_some(), named) {
+                    (true, false) => 5_985.0,
+                    (true, true) => 6_500.0 + copied,
+                    (false, false) => 10_900.0,
+                    (false, true) => 11_390.0 + copied,
+                }
+            }
             0xA047 => 12_150.0,
             // DmNewHandle: 16,300 and 128 a resource of the program's, the
             // storage heap looked through past them (14 calls of 11
@@ -947,6 +954,16 @@ impl Engine {
     pub(super) fn heap_walk(&self) -> f64 {
         let walked = u32::try_from(self.heaps[0].walked()).unwrap_or(u32::MAX);
         70.5 * (f64::from(walked) - 44.0)
+    }
+
+    /// `TimGetSeconds`: the hours since 1904 and the minutes are multiplied,
+    /// 2 clocks a bit set in either [read out: +$1451C, `muluw %d0,%d3`;
+    /// measured: case:trapcost19, 40,000 in 577 ticks; and by the minute and
+    /// the day, 60,000 of BPM Delay's and 5,500 of Dali Clock's, traced].
+    fn seconds_clocks(&self) -> f64 {
+        let seconds = self.seconds_now();
+        let bits = ((seconds / 3_600) & 0xFFFF).count_ones() + (seconds / 60 % 60).count_ones();
+        2_254.5 + 2.0 * f64::from(bits)
     }
 
     /// How many resources the program has.
