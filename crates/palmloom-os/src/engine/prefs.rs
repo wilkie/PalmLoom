@@ -296,13 +296,27 @@ impl Engine {
         // and 20 in 37, case:trapcost50; 15 programs' first traced some
         // 8,000 dearer).
         let again = self.preference_kept(saved, creator, id)?;
-        let first = 306_400 + 391 * self.resources.len() as u64;
-        self.cpu.cycles += if again { 230_700 } else { first } + 4_940 * self.made_databases() as u64;
+        let first = match self.first_kept_clocks(saved, kept.len() as u32) {
+            Some(clocks) => 229_000.0 + clocks + 2.0 * self.heap_walk().max(0.0),
+            None => 306_400.0 + 391.0 * self.own_held(),
+        };
+        self.cpu.cycles += (if again { 230_700.0 } else { first } + 4_940.0 * self.made_databases()) as u64;
         self.preference_sought(again);
         if !self.set_app_preference(saved, creator, id, &kept)? {
             self.prefs.set.insert((creator, id, saved), (version, bytes));
         }
         Ok(())
+    }
+
+    /// What a preference kept the first time takes past one set again, in
+    /// an installed program: looked for through the program's resources,
+    /// its chunk found in the device's storage heap, and its list an entry
+    /// longer, where it is or moved (22 of 20 programs, traced, most
+    /// within 2,000).
+    fn first_kept_clocks(&self, saved: bool, bytes: u32) -> Option<f64> {
+        let search = self.storage_search(bytes)?;
+        let moved = self.preference_moves(saved, bytes).map_or(0.0, |(found, _)| 1_170.0 + 1.6 * found);
+        Some(67_000.0 + 377.0 * self.own_held() - 1_010.0 * self.made_databases() + search + moved)
     }
 
     /// The last error a program's preference leaves, looked for by
@@ -419,7 +433,8 @@ impl Engine {
         // of 10 to 81, traced, within 10,000).
         let again = self.preference_kept(true, creator, 0)?;
         if !again {
-            self.cpu.cycles += 84_600 + 720 * self.resources.len() as u64;
+            let of_probes = 84_600.0 + 720.0 * self.own_held();
+            self.cpu.cycles += self.first_kept_clocks(true, kept.len() as u32).unwrap_or(of_probes) as u64;
         }
         // Each kept before it is passed, 1,410 in all (21 of them, 100 in
         // 158 ticks for 140, case:trapcost50).

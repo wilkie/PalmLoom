@@ -356,7 +356,7 @@ impl Engine {
         }
         // Its header's chunk is made first: no room, no number drawn [read
         // out: +$DD6C; measured: case:unrun6#full].
-        let Some(header) = self.new_header_chunk(80) else {
+        let Some(header) = self.new_header_chunk(80, false) else {
             return self.dm_error(ERR_MEMORY);
         };
         let next_id = self.first_id();
@@ -1020,11 +1020,12 @@ impl Engine {
     }
 
     /// A database's list made longer by an entry of so many bytes, where
-    /// its chunk has to move on the device: its room's search's clocks,
+    /// its chunk has to move on the device, the entry's own of `made`
+    /// bytes there first: its room's search's clocks,
     /// and the bytes to copy.
-    pub(super) fn list_moves(&mut self, reference: u32, by: u32) -> Option<(f64, u32)> {
+    pub(super) fn list_moves(&mut self, reference: u32, by: u32, made: u32) -> Option<(f64, u32)> {
         let (header, size) = self.opened(reference).ok().and_then(|(database, _)| Some((database.header?, 80 + entry_bytes(database) + by)))?;
-        self.storage_move(header, size)
+        self.storage_move(header, size, made)
     }
 
     /// The records and resources in the databases a program has made.
@@ -3619,7 +3620,7 @@ impl Engine {
             made += 1;
             let size = 80 + entry_bytes(database);
             let header = match database.header {
-                None => self.new_header_chunk(size),
+                None => self.new_header_chunk(size, true),
                 Some(at) => self.resize_storage_held(at, size),
             };
             if header.is_none() {
@@ -3695,6 +3696,7 @@ impl Engine {
                 return Ok(true);
             };
             self.dm.databases[index].resources.push(Resource { kind: creator, id, handle });
+            self.preference_listed(saved, true);
             handle
         };
         let (at, _) = self.handle_chunk(handle)?;
@@ -3716,6 +3718,7 @@ impl Engine {
         };
         let handle = database.resources.remove(at).handle;
         database.modification += 1;
+        self.preference_listed(saved, false);
         self.free_handle(handle)
     }
 

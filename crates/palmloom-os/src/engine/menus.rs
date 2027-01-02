@@ -612,7 +612,9 @@ impl Engine {
         self.uncover_pull_down(pull_down)?;
         self.forget_window(window)?;
         self.write32(pull_down + MENU_WIN, 0)?;
-        // Past putting back what was behind (29 closed by a tap, traced).
+        // Past putting back what was behind, and the title turned back
+        // below, which the device does not do with the bar going too (29
+        // closed by a tap, traced).
         self.menu_spends(2_800.0);
         self.invert_title(bar, pull_down)
     }
@@ -1064,6 +1066,7 @@ impl Engine {
         let current = self.read16(bar + CUR_MENU)?;
         if current != NO_MENU {
             self.close_pull_down(bar, current)?;
+            self.menu_spends(TITLE_BACK);
         }
         self.write16(bar + CUR_MENU, to)?;
         self.write16(bar + CUR_ITEM, 0xFFFF)?;
@@ -1202,6 +1205,7 @@ impl Engine {
         // (memoclip's Paste: `RctPtInRectangle` each sample until it lifts,
         // then the menu's event and its window taken away: traced).
         self.track_pen();
+        self.menu_spends(TITLE_BACK + 3_200.0);
         self.close_menu(bar)?;
         self.queue_menu_event(self.read16(at)?)
     }
@@ -1247,6 +1251,10 @@ impl Engine {
     }
 }
 
+/// What a pull-down closed under the pen costs past one closed with the
+/// bar: its title turned back and the bar made the active window. One
+/// chosen from has its event queued too (200 of 60 programs, traced).
+const TITLE_BACK: f64 = 8_100.0;
 /// What the pen is on of a pull-down, where that is none of its items.
 const NO_ITEM: u16 = 0xFFFF;
 const SEPARATOR: u16 = 0xFFFE;

@@ -23,6 +23,9 @@ const BEFORE: [i32; 63] = [
 /// Which of them is the directory of databases, and what it holds.
 const DIRECTORY: usize = 23;
 const DIRECTORY_HELD: u32 = 54;
+/// And which the headers of the saved and the unsaved preferences are, and
+/// the preferences each holds.
+const PREFERENCES: [(usize, u32); 2] = [(10, 2), (12, 7)];
 /// The handles' pointers held before it.
 const HANDLES_HELD: usize = 50;
 /// A database's header's bytes, and a resource's in it.
@@ -36,10 +39,11 @@ pub(in crate::engine) struct Ledger {
     /// there.
     places: BTreeMap<u32, u32>,
     directory: u32,
-    /// The databases installed beside the program's own, and the last's
-    /// header: where it is, and its size.
-    beside: u32,
-    header: (u32, u32),
+    /// The preferences' headers, and the entries each has.
+    preferences: [(u32, u32); 2],
+    /// The headers of the databases installed beside the program's own, each
+    /// where it is and its size.
+    beside: Vec<(u32, u32)>,
     /// The handles' pointers, each by the chunk here it is of.
     handles: Vec<Option<u32>>,
 }
@@ -63,6 +67,7 @@ impl Ledger {
             directory: None,
         };
         let (mut from, mut directory) = (0, 0);
+        let mut preferences = [(0, 0); 2];
         for (index, size) in BEFORE.into_iter().enumerate() {
             let at = from + HEADER;
             from += size.unsigned_abs();
@@ -72,9 +77,14 @@ impl Ledger {
                 if index == DIRECTORY {
                     directory = at;
                 }
+                for (list, (place, entries)) in preferences.iter_mut().zip(PREFERENCES) {
+                    if place == index {
+                        *list = (at, entries);
+                    }
+                }
             }
         }
-        let mut ledger = Self { heap, places: BTreeMap::new(), directory, beside: 0, header: (0, 0), handles: vec![Some(0); HANDLES_HELD] };
+        let mut ledger = Self { heap, places: BTreeMap::new(), directory, preferences, beside: Vec::new(), handles: vec![Some(0); HANDLES_HELD] };
         let mut header = ledger.put(DATABASE)?;
         ledger.directory_of(0);
         for (index, size) in resources.enumerate() {
@@ -99,17 +109,26 @@ impl Ledger {
     /// directory a database longer.
     fn begin_beside(&mut self) {
         if let Some(at) = self.put(DATABASE) {
-            self.beside += 1;
-            self.header = (at, DATABASE);
-            self.directory_of(0);
+            self.beside.push((at, DATABASE));
+            self.directory_of(u32::try_from(self.beside.len()).unwrap_or(u32::MAX));
         }
     }
 
     /// An entry of so many bytes more in its list, its chunk made.
     fn enter_beside(&mut self, bytes: u32) {
-        let size = self.header.1 + bytes;
-        if let Some(at) = self.heap.resize_held(self.header.0, size) {
-            self.header = (at, size);
+        if let Some(header) = self.beside.last_mut()
+            && let Some(at) = self.heap.resize_held(header.0, header.1 + bytes)
+        {
+            *header = (at, header.1 + bytes);
+        }
+    }
+
+    /// The header of the first of those not yet told of there, now it is.
+    pub(super) fn header_beside(&mut self, there: u32, size: u32) {
+        if self.beside.is_empty() {
+            self.made(there, size);
+        } else {
+            self.places.insert(there, self.beside.remove(0).0);
         }
     }
 
@@ -143,11 +162,20 @@ impl Ledger {
         }
     }
 
-    /// The directory, of the databases programs have made and the
-    /// program's own.
+    /// The directory, of the databases programs have made or were installed
+    /// beside the program's, and its own.
     pub(super) fn directory_of(&mut self, made: u32) {
-        if let Some(at) = self.heap.resize_held(self.directory, DIRECTORY_HELD + 4 + 4 * (self.beside + made)) {
+        if let Some(at) = self.heap.resize_held(self.directory, DIRECTORY_HELD + 4 + 4 * made) {
             self.directory = at;
+        }
+    }
+
+    /// A preference more in its database's list, or one less.
+    fn preference_listed(&mut self, saved: bool, more: bool) {
+        let list = &mut self.preferences[usize::from(!saved)];
+        let entries = if more { list.1 + 1 } else { list.1.saturating_sub(1) };
+        if let Some(at) = self.heap.resize_held(list.0, DATABASE + ENTRY * entries) {
+            *list = (at, entries);
         }
     }
 
@@ -220,11 +248,28 @@ impl Engine {
     pub(in crate::engine) fn directory_moves(&self, made: u32) -> Option<f64> {
         let mut ledger = self.ledger.clone()?;
         ledger.put(DATABASE)?;
-        ledger.moves_from(ledger.directory, DIRECTORY_HELD + 8 + 4 * (ledger.beside + made)).map(|(found, _)| found)
+        ledger.moves_from(ledger.directory, DIRECTORY_HELD + 8 + 4 * made).map(|(found, _)| found)
     }
 
-    /// The same of a chunk there made longer, where it has to move.
-    pub(in crate::engine) fn storage_move(&self, at: u32, size: u32) -> Option<(f64, u32)> {
-        self.ledger.as_ref().and_then(|ledger| ledger.move_clocks(at, size))
+    /// The same of the saved or unsaved preferences' list, a preference of
+    /// `bytes` new in it.
+    pub(in crate::engine) fn preference_moves(&self, saved: bool, bytes: u32) -> Option<(f64, u32)> {
+        let mut ledger = self.ledger.clone()?;
+        ledger.put(bytes)?;
+        let (at, entries) = ledger.preferences[usize::from(!saved)];
+        ledger.moves_from(at, DATABASE + ENTRY * (entries + 1))
+    }
+
+    /// A preference listed, or no more.
+    pub(in crate::engine) fn preference_listed(&mut self, saved: bool, more: bool) {
+        self.in_ledger(STORAGE_HEAP, |ledger| ledger.preference_listed(saved, more));
+    }
+
+    /// The same of a chunk there made longer, where it has to move, one of
+    /// `beside` bytes made first, which may take the room behind it.
+    pub(in crate::engine) fn storage_move(&self, at: u32, size: u32, beside: u32) -> Option<(f64, u32)> {
+        let mut ledger = self.ledger.clone()?;
+        ledger.put(beside)?;
+        ledger.move_clocks(at, size)
     }
 }

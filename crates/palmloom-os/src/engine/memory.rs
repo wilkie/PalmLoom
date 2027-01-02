@@ -898,7 +898,7 @@ impl Engine {
     /// A chunk the storage heap holds for a database's header, made the
     /// first it fits from the bottom [measured: case:storageholes, the run
     /// of 138 left 50]; none where there is no room.
-    pub(super) fn new_header_chunk(&mut self, size: u32) -> Option<u32> {
+    pub(super) fn new_header_chunk(&mut self, size: u32, installed: bool) -> Option<u32> {
         self.keep_storage_end();
         if self.heaps[STORAGE_HEAP].place(size, true, MADE_KEPT).is_none() {
             self.compact(STORAGE_HEAP).ok()?;
@@ -913,7 +913,8 @@ impl Engine {
             owner: OWNER,
         };
         heap.put(at, chunk);
-        self.in_ledger(STORAGE_HEAP, |ledger| ledger.made(at, size));
+        // One installed beside the program has its there already.
+        self.in_ledger(STORAGE_HEAP, |ledger| if installed { ledger.header_beside(at, size) } else { ledger.made(at, size) });
         Some(at)
     }
 

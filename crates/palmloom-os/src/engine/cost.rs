@@ -471,7 +471,7 @@ impl Engine {
             return Ok(35_314.0 + 137.1 * f64::from(held));
         };
         Ok(search
-            + match self.list_moves(database, 8) {
+            + match self.list_moves(database, 8, size) {
                 Some((found, bytes)) => 27_530.0 + 1.41 * found + 50.0 * f64::from(bytes.saturating_sub(80)),
                 None if held == 0 => 23_190.0,
                 None => 24_830.0,
@@ -562,8 +562,13 @@ impl Engine {
             0xA047 => 12_150.0,
             // DmNewHandle: 16,300 and 128 a resource of the program's, the
             // storage heap looked through past them (14 calls of 11
-            // programs, 17 to 211 resources, traced, within 1,000).
-            0xA059 => 16_300.0 + 128.0 * self.own_held(),
+            // programs, 17 to 211 resources, traced, within 1,000); where
+            // that heap is followed, 6,580 and its search (77 calls, all but
+            // five within 3).
+            0xA059 => match self.storage_search(self.arg32(4)?) {
+                Some(search) => 6_580.0 + search,
+                None => 16_300.0 + 128.0 * self.own_held(),
+            },
             0xA07E => 7_800.0,
             0xA079 => 818.0,
             0xA0FC => 5_602.0,
@@ -999,7 +1004,7 @@ impl Engine {
     }
 
     /// How many resources the program has.
-    fn own_held(&self) -> f64 {
+    pub(super) fn own_held(&self) -> f64 {
         f64::from(u32::try_from(self.resources.len()).unwrap_or(u32::MAX))
     }
 
