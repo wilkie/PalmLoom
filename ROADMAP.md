@@ -3468,6 +3468,16 @@ to draw it, so that Mail's `FldSetScrollPosition` drew it once and the table
 again: six ticks late. It is shown now only where it is to be edited, as the ROM
 has it.
 
+The ROM's own applications are now compared call by call as the programs are,
+over eighteen probes of Mail, To Do, Memo Pad, the Date Book, the Address Book,
+Expense, Security, the Calculator and the Launcher. The first round charged
+what had cost nothing: the system's preferences sought by `PwdExists`, `PwdSet`
+and `PrefSetPreferences` (207,000 to 641,000), `FntGetScrollValues`, and what
+`TblGrabFocus` and `TblReleaseFocus` do after a table's own load and save
+routines. `FrmShowObject` in a form not drawn draws nothing and costs 1,800,
+`ExgRegisterData` is 105,000 less for the ROM's own, and a category's label is
+made to fit though it is not shown.
+
 ## Risks
 
 

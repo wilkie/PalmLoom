@@ -42,10 +42,12 @@ impl Engine {
             0xA110 => self.control_clocks(self.forms.active, at, None, true)? - 430.0,
             0xA108 | 0xA114 => {
                 let attr = self.control_attr(at)?;
-                if attr & USABLE == 0 || attr & DRAWN == 0 {
-                    return Ok(if selector == 0xA108 { 333.0 } else { 800.0 });
-                }
                 let label = self.arg32(4)?;
+                // Not shown, a category's name is made to fit all the same
+                // (eleven names of eight programs, traced).
+                if attr & USABLE == 0 || attr & DRAWN == 0 {
+                    return Ok(if selector == 0xA108 { 5_633.0 + 420.0 * count(self.string(label)?.len()) } else { 800.0 });
+                }
                 // What was there erased, 17,600; a category's name made to
                 // fit, 6,970 (57 of 18 programs', traced).
                 let fitted = if selector == 0xA108 { 6_970.0 } else { 0.0 };
@@ -54,6 +56,9 @@ impl Engine {
             0xA184 | 0xA185 => {
                 let shown = selector == 0xA185;
                 match self.object(at, self.arg16(4)?)? {
+                    // In a form not drawn, usable and no more
+                    // (case:mailreply, traced).
+                    (CONTROL, _) if shown && self.read16(at + ATTR)? & VISIBLE == 0 => 1_800.0,
                     (CONTROL, control) if shown => 1_400.0 + self.control_clocks(at, control, None, true)?,
                     // Erased: 24,467 to 35,044, eleven traced.
                     // A push button's less (case:trapcost43).

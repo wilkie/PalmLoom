@@ -187,6 +187,11 @@ impl Engine {
         self.insertion_enable(enabled)
     }
 
+    /// Whether it is drawn now.
+    pub(super) fn insertion_drawn(&self) -> bool {
+        self.inspt.on
+    }
+
     /// Whether the insertion point is enabled.
     pub(super) fn insertion_enabled(&self) -> bool {
         self.inspt.enabled

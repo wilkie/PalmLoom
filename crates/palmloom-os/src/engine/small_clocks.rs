@@ -177,6 +177,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA212, 522.0), // WinClipRectangle
     (0xA223, 930.0), // WinGetPattern
     (0xA225, 310.0), // WinSetUnderlineMode
+    (0xA22D, 219_690.0), // PrefSetPreferences
     (0xA231, 460.0), // SndSetDefaultVolume
     (0xA232, 420.0), // SndGetDefaultVolume
     (0xA234, 5_310.0), // SndPlaySystemSound
@@ -187,6 +188,8 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA268, 1_210.0), // TimeToAscii
     (0xA27A, 27_400.0), // FtrUnregister
     (0xA28E, 38_700.0), // GrfGetMacroName (case:trapcost36)
+    (0xA297, 207_400.0), // PwdExists
+    (0xA298, 207_400.0), // PwdVerify
     (0xA2A4, 500.0), // KeyRates
     (0xA2B3, 270.0), // SysInsertionSort, but its comparisons
     (0xA2CD, 400.0), // EvtSysEventAvail
@@ -217,6 +220,10 @@ impl Engine {
     pub(super) fn small_clocks(&self, selector: u16) -> Result<f64, Stop> {
         Ok(match selector {
             0xA137 => if self.read32(self.arg32(0)? + HANDLE)? != 0 { 10_150.0 } else { NO_TEXT },
+            // The system's preferences sought among the saved, 207,500 each
+            // time: for `PwdSet` the old and the new password's, and the
+            // old once more where one is given (case:security, traced).
+            0xA299 => if self.arg32(0)? == 0 { 433_950.0 } else { 640_810.0 },
             0xA170 => self.deleted_clocks(self.form_arg()?)?,
             0xA259 => CRC_BYTE * f64::from(self.arg16(4)?),
             _ => CLOCKS

@@ -264,7 +264,9 @@ impl Engine {
             0xA224 => 948.0,
             // FplInit and ExgRegisterData, one call of each traced.
             0xA0DF => 637_200.0,
-            0xA30F => 340_600.0,
+            // The ROM's own programs, there already, 230,750 to 237,390
+            // (eight starts, traced).
+            0xA30F => if matches!(&self.arg32(0)?.to_be_bytes(), b"addr" | b"memo" | b"date" | b"todo") { 235_000.0 } else { 340_600.0 },
             0xA209 => self.copy_cost()?,
             // Of another depth than one bit a pixel, not measured.
             0xA20A => self.scroll_clocks()?.unwrap_or(0.0),

@@ -397,6 +397,11 @@ impl Engine {
         let text = self.text(self.arg32(0)?, None)?;
         let (max, position) = (i32::from(self.arg16(4)?), usize::from(self.arg16(6)?));
         let starts = self.lines(&text, max)?;
+        // `FntWordWrap` for each, and 117 clocks about it [read out:
+        // +$38A0A; Mail's message of 46 lines, 257,305: case:mailreply,
+        // traced].
+        let clocks = self.lines_clocks(&text, &starts, max)?;
+        self.cpu.cycles += u64::from(clocks) + 117 * starts.len() as u64 + 200;
         let top = starts
             .iter()
             .rposition(|&start| start <= position)

@@ -560,7 +560,9 @@ impl Engine {
                         let attr = self.read16(table + ATTR)?;
                         self.write16(table + ATTR, attr & !EDITING)?;
                     } else {
-                        self.grabbed(table, row, column, slots)?;
+                        let tapped = matches!(steps.front(), Some(Step::Tapped { .. }));
+                    self.cpu.cycles += if tapped { 0 } else { self.grabbed_clocks_of(table, slots)? };
+                    self.grabbed(table, row, column, slots)?;
                     }
                 }
                 Step::Saved { table, row, column } => {
@@ -1859,6 +1861,15 @@ impl Engine {
         self.call_load_routine(routine, table, row, column, None, steps)
     }
 
+    /// What `TblGrabFocus` spends after a text's load routine: the item's
+    /// indicators, 21,500, and the text it told of given the field, 33,100
+    /// (ten by the Date Book, To Do and Mail, traced); a tap's is in
+    /// `text_tapped`.
+    fn grabbed_clocks_of(&self, table: u32, slots: u32) -> Result<u64, Stop> {
+        let given = self.read32(slots)? != 0 && self.read32(table + TABLE_FIELD + super::fields::HANDLE)? == 0;
+        Ok(if given { 54_600 } else { 21_500 })
+    }
+
     /// A text loaded to be edited, its routine's error, if any, not heeded
     /// [measured: case:tblload#an error, text].
     fn grabbed(&mut self, table: u32, row: u16, column: u16, slots: u32) -> Answer {
@@ -2143,6 +2154,11 @@ impl Engine {
     /// measured: case:tblrelease#selected, case:tododrag#other row].
     fn saved(&mut self, table: u32, row: u16, column: u16) -> Answer {
         let field = table + TABLE_FIELD;
+        // Past the save routine, `FldReleaseFocus`, the item's indicators
+        // and the text let go, 45,900 more than letting go of the focus
+        // alone, and 38,300 with the insertion point on (seven by the Date
+        // Book and To Do, traced).
+        self.cpu.cycles += if self.insertion_drawn() { 38_300 } else { 45_900 };
         self.release_focus_of(field)?;
         self.select_text(field, (0, 0))?;
         self.invert_edit_indicators(table, row, column)?;
