@@ -816,13 +816,13 @@ const CLOCK_START: u32 = 0xB0D0_8D00;
 /// The tick a program put on the device by the host's installer
 /// (`oracle/host/install.lua`) is launched at: the tick the installer
 /// tells, at whose edge it calls `SysUIAppSwitch`, and 1,829,083 clocks
-/// and 1,765,200 clocks later and the clocks of the launch's two looks
+/// and 1,766,000 clocks later and the clocks of the launch's two looks
 /// into the program (`launch_lookups`), as the OS launches it: fitted
 /// to the probe's and Invaders' first calls, traced 11.06 and 11.05 ticks
 /// after [measured: case:launchinstall],
 /// what `SysAppStartup` then costs charged as it is called.
 pub(super) fn installed_launch_ticks(installed: u32, looked: u64) -> (u32, u64) {
-    let clocks = 1_765_200 + looked;
+    let clocks = 1_766_000 + looked;
     (
         installed + u32::try_from(clocks / CYCLES_PER_TICK).unwrap_or(0),
         clocks % CYCLES_PER_TICK,

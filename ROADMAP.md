@@ -3283,6 +3283,12 @@ behind a form is looked for through the heap; and `MenuInit` was charged twice.
 Bridge and Match-12, run twice with the clock moved between, agree in full
 (`twicebridge`, `twicematch`).
 
+A tap asked for by a probe falls at a frame of the host's display, and a few
+hundredths of a tick in when it is asked decide which, and so whether the
+digitizer is read on even ticks or odd: Invaders and its like, woken every third
+tick, wait for the reads or not by it. `PrefSetPreference`, the launch and
+`DmOpenDatabaseByTypeCreator`, by the databases there are, are nearer for it.
+
 ## Risks
 
 

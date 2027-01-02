@@ -264,9 +264,10 @@ impl Engine {
             0xA27B => 21_000.0,
             // PrefSetPreference of any choice, changed or not, 100 in 134,
             // and 3 more with a database made, PrefGetPreference the same
-            // (case:trapcost39, case:trapcost40).
+            // (case:trapcost39, case:trapcost40); two in each of six programs
+            // traced, in the upper half of what takes as long.
             0xA2D1 => 213_200.0 + 4_940.0 * self.made_databases(),
-            0xA2D2 => 220_600.0 + 4_940.0 * self.made_databases(),
+            0xA2D2 => 221_350.0 + 4_940.0 * self.made_databases(),
             // As case:trapcost9 has it; the first time, the program's own are
             // looked through too (`pref_set_app_preferences_v10`).
             0xA22F => 230_700.0 + 4_940.0 * self.made_databases() + 2.0 * self.heap_walk().max(0.0),
@@ -461,11 +462,14 @@ impl Engine {
             0xA03C => 1_440.0,
             0xA03D => 1_920.0,
             // DmOpenDatabase, and by type and creator: 150,600 where there
-            // is none of them.
+            // is none of them, 174,600 with the one the program made, and
+            // 4,680 to 4,900 for each other there is (eight programs', alone
+            // and with one installed beside, traced).
             0xA049 => 22_500.0 + self.opened_cost(self.arg32(2)?),
             0xA075 => {
                 let found = self.database_of(self.arg32(0)?, self.arg32(4)?);
-                if found { 174_000.0 } else { 150_600.0 }
+                let made = self.made_databases();
+                if found { 169_700.0 + 4_900.0 * made } else { 150_600.0 + 4_680.0 * made }
             }
             // DmNewRecord: and 137.1 a record there is.
             0xA055 => {
