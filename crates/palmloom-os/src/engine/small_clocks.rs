@@ -13,13 +13,16 @@ use super::{Engine, Stop};
 /// The calls' clocks, by selector.
 const CLOCKS: &[(u16, f64)] = &[
     (0xA007, 300.0), // MemNumHeaps
+    (0xA00B, 12_900.0), // MemHeapFreeBytes
     (0xA00D, 754.0), // MemHeapFlags
     (0xA014, 822.0), // MemPtrRecoverHandle
+    (0xA016, 750.0), // MemPtrSize
     (0xA018, 1_340.0), // MemPtrHeapID
     (0xA01C, 5_646.0), // MemPtrResize
     (0xA01F, 3_624.0), // MemHandleLockCount
     (0xA020, 310.0), // MemHandleToLocalID
     (0xA023, 480.0), // MemLocalIDToGlobal
+    (0xA024, 262.0), // MemLocalIDKind
     (0xA02D, 3_652.0), // MemHandleSize
     (0xA030, 4_530.0), // MemHandleDataStorage
     (0xA037, 4_100.0), // MemSetDebugMode
@@ -31,6 +34,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA04E, 772.0), // DmGetLastErr
     (0xA050, 930.0), // DmRecordInfo
     (0xA051, 4_620.0), // DmSetRecordInfo
+    (0xA054, 5_211.0), // DmMoveRecord
     (0xA056, 15_020.0), // DmRemoveRecord
     (0xA070, 1_140.0), // DmQueryNextInCategory
     (0xA071, 530.0), // DmNumRecordsInCategory
@@ -39,6 +43,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA077, 6_500.0), // DmStrCopy
     (0xA07B, 410.0), // DmFindRecordByID
     (0xA07C, 340.0), // DmGetAppInfoID
+    (0xA07D, 1_596.0), // DmFindSortPositionV10
     (0xA085, 314.0), // ErrSetJump
     (0xA088, 768.0), // ErrExceptionList
     (0xA0AC, 1_700.0), // SysCurAppDatabase
@@ -66,14 +71,21 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA134, 5_940.0), // FldCut
     (0xA138, 640.0), // FldGetBounds
     (0xA139, 250.0), // FldGetTextPtr
+    (0xA13A, 299.0), // FldGetSelection
+    (0xA13B, 469.0), // FldHandleEvent
     (0xA13C, 6_900.0), // FldPaste
+    (0xA141, 368.0), // FldSetFont
     (0xA142, 2_272.0), // FldSetSelection
+    (0xA145, 2_290.0), // FldGetInsPtPosition
     (0xA146, 2_150.0), // FldSetInsPtPosition
+    (0xA147, 15_400.0), // FldSetScrollPosition
     (0xA149, 2_430.0), // FldGetTextHeight
     (0xA14A, 246.0), // FldGetTextAllocatedSize
     (0xA14B, 246.0), // FldGetTextLength
+    (0xA14D, 440.0), // FldScrollable
     (0xA14F, 266.0), // FldGetAttributes
     (0xA150, 260.0), // FldSetAttributes
+    (0xA154, 360.0), // FldCompactText
     (0xA155, 250.0), // FldDirty
     (0xA15A, 260.0), // FldGetMaxChars
     (0xA15C, 360.0), // FldSetUsable
@@ -95,6 +107,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA187, 1_114.0), // FrmSetObjectPosition
     (0xA188, 1_190.0), // FrmGetControlValue
     (0xA189, 1_400.0), // FrmSetControlValue
+    (0xA18E, 6_660.0), // FrmGetLabel
     (0xA190, 1_110.0), // FrmGetTitle
     (0xA196, 2_400.0), // FrmUpdateScrollers
     (0xA197, 620.0), // FrmGetFirstForm
@@ -144,18 +157,24 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA1EA, 654.0), // TblSetColumnUsable
     (0xA1EB, 610.0), // TblGetRowHeight
     (0xA1EC, 630.0), // TblSetColumnWidth
+    (0xA1ED, 6_500.0), // TblGrabFocus
+    (0xA1EF, 536.0), // TblFindRowID
     (0xA1F0, 4_294.0), // TblGetLastUsableRow
+    (0xA1F1, 608.0), // TblGetColumnSpacing
     (0xA1F3, 613.0), // TblGetRowData
     (0xA1F4, 624.0), // TblSetRowData
     (0xA1F5, 614.0), // TblSetColumnSpacing
+    (0xA1F6, 13_630.0), // WinCreateWindow
     (0xA1FC, 680.0), // WinSetActiveWindow
     (0xA1FF, 234.0), // WinGetActiveWindow
+    (0xA201, 234.0), // WinGetFirstWindow
     (0xA202, 370.0), // WinEnableWindow
     (0xA20B, 270.0), // WinGetDisplayExtent
     (0xA20C, 400.0), // WinGetWindowExtent
     (0xA20D, 400.0), // WinDisplayToWindowPt
     (0xA20E, 314.0), // WinWindowToDisplayPt
     (0xA20F, 358.0), // WinGetClip
+    (0xA212, 522.0), // WinClipRectangle
     (0xA223, 930.0), // WinGetPattern
     (0xA225, 310.0), // WinSetUnderlineMode
     (0xA231, 460.0), // SndSetDefaultVolume
@@ -166,6 +185,7 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA264, 3_800.0), // DateAdjust, within a month
     (0xA265, 6_126.0), // DateSecondsToDate
     (0xA268, 1_210.0), // TimeToAscii
+    (0xA27A, 27_400.0), // FtrUnregister
     (0xA28E, 38_700.0), // GrfGetMacroName (case:trapcost36)
     (0xA2A4, 500.0), // KeyRates
     (0xA2B3, 270.0), // SysInsertionSort, but its comparisons
@@ -174,9 +194,10 @@ const CLOCKS: &[(u16, f64)] = &[
     (0xA2E7, 370.0), // SclGetScrollBar
     (0xA2E9, 280.0), // SysTicksPerSecond
     (0xA2F0, 1_000.0), // FrmSetMenu
-    (0xA2F2, 1_160.0), // DmFindSortPosition, but its comparisons
+    (0xA2F2, 820.0), // DmFindSortPosition, but its comparisons
     (0xA303, 1_420.0), // FrmSetObjectBounds
     (0xA304, 450.0), // WinSetColors
+    (0xA31F, 486.0), // TblSetItemFont
     (0xA324, 1_570.0), // SysBatteryInfo, as SysBatteryInfoV20
 ];
 
@@ -247,6 +268,20 @@ impl Engine {
             // GrfSetState: with the upper shift, 126,000 to 190,000; what
             // it turns on is not found.
             0xA281 => if self.arg16(4)? >> 8 == 0 { 38_700.0 } else { 139_000.0 },
+            // StrAToI: by its digits (138 of 16 programs', traced).
+            0xA0CE => {
+                let text = self.string(self.arg32(0)?)?;
+                let digits = text.iter().skip_while(|&&c| c == b'-').take_while(|c| c.is_ascii_digit()).count();
+                673.0 + 376.0 * f64::from(u32::try_from(digits).unwrap_or(0))
+            }
+            // TblEraseTable: its rectangle erased.
+            0xA1CB => 2_000.0 + self.table_erased_clocks()?,
+            // DateToDOWDMFormat, and DateToAscii with the month's name: a
+            // string of the system's looked for through the program's own
+            // resources (136 of 23 programs', traced).
+            0xA266 if self.byte(self.cpu.registers.sp() + 6)? >= 7 => 44_200.0 + 402.3 * self.own_held(),
+            0xA266 => 5_250.0,
+            0xA267 => 44_000.0 + 402.3 * self.own_held(),
             _ => self.small_clocks(selector)?,
         })
     }

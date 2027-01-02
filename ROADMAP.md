@@ -3443,6 +3443,14 @@ up), which had been made up for in `FldReleaseFocus`; `CategoryGetName` and
 `SysCopyStringResource` look through the program's own resources first;
 `DmInsertionSort` locks and lets go of every record; and `TimAdjust` was free.
 
+Every call of 238 programs was set beside the device's, by call
+(`oracle/build/callsum.py`): most used are within a few clocks, and some thirty
+were wrong every time, most of them charged nothing. A date in words looks its
+month up through the program's own resources (62,000 and 80,500), a category's
+label shown is drawn again (55,000 to 98,000), a table erased is its rectangle's
+(48,000); the rest are flat amounts of 230 to 27,400. `FtrGet` of a feature of a
+program's is 244 less than of the system's.
+
 ## Risks
 
 

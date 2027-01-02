@@ -369,6 +369,12 @@ impl Engine {
         Ok(placed)
     }
 
+    /// A table's rectangle erased, for what it costs.
+    pub(super) fn table_erased_clocks(&self) -> Result<f64, Stop> {
+        let [_, _, width, height] = self.rect_at_table(self.arg32(0)?)?;
+        Ok(self.erased_clocks(width, height))
+    }
+
     fn rect_at_table(&self, table: u32) -> Result<[i32; 4], Stop> {
         let (l, t, w, h) = self.plain_rectangle(table + BOUNDS)?;
         Ok([l, t, w, h])

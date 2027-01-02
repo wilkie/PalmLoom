@@ -113,7 +113,7 @@ impl Engine {
             same &= self.read16(bar + field)? == word;
         }
         if same || max <= min || self.read16(bar + ATTR)? & VISIBLE == 0 {
-            return Ok(0.0);
+            return Ok(531.0);
         }
         self.bar_clocks(bar, asked)
     }

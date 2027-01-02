@@ -337,7 +337,7 @@ impl Engine {
             // case:trapcost9. The pair
             // split as Tank!'s open took 0.93 ticks (traced); other
             // features, preferences and databases not measured.
-            0xA27B => 21_000.0,
+            0xA27B => if self.arg32(0)? == u32::from_be_bytes(*b"psys") { 21_000.0 } else { 20_756.0 },
             // PrefSetPreference of any choice, changed or not, 100 in 134,
             // and 3 more with a database made, PrefGetPreference the same
             // (case:trapcost39, case:trapcost40); two in each of six programs
@@ -381,7 +381,7 @@ impl Engine {
             0xA183 => 562.0,
             0xA2A2 => 278.0,
             0xA135 => self.field_draw_cost(self.arg32(0)?)?,
-            0xA171 | 0xA10D | 0xA110 | 0xA114 | 0xA184 | 0xA185 => self.shown_cost(selector)?,
+            0xA108 | 0xA171 | 0xA10D | 0xA110 | 0xA114 | 0xA184 | 0xA185 => self.shown_cost(selector)?,
             0xA04F => 262.0,
             0xA05B => 2_020.0,
             // DmWrite: 5,591 and 16.01 a byte (16 and 160).
@@ -652,7 +652,6 @@ impl Engine {
             0xA112 => self.value_clocks(self.arg32(0)?, self.arg16(4)? != 0)?,
             0xA0C9 => self.digits_cost()?,
             // DateToAscii in a short format.
-            0xA266 => 5_250.0,
             // MenuInit, past the menu loaded (`load_menu`): 38,800 and 42,400
             // in all of two programs' (traced).
             0xA1BD => 400.0,

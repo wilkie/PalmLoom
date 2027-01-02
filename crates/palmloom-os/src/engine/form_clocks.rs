@@ -39,15 +39,17 @@ impl Engine {
         let at = self.arg32(0)?;
         Ok(match selector {
             0xA171 => self.form_clocks(at)? - self.clocks_after_called(at)?,
-            0xA110 => self.control_clocks(self.forms.active, at, None, true)?,
-            0xA114 => {
+            0xA110 => self.control_clocks(self.forms.active, at, None, true)? - 430.0,
+            0xA108 | 0xA114 => {
                 let attr = self.control_attr(at)?;
                 if attr & USABLE == 0 || attr & DRAWN == 0 {
-                    return Ok(800.0);
+                    return Ok(if selector == 0xA108 { 333.0 } else { 800.0 });
                 }
                 let label = self.arg32(4)?;
-                // What was there erased, 17,600.
-                17_600.0 + self.control_clocks(self.forms.active, at, Some(label), true)?
+                // What was there erased, 17,600; a category's name made to
+                // fit, 6,970 (57 of 18 programs', traced).
+                let fitted = if selector == 0xA108 { 6_970.0 } else { 0.0 };
+                fitted + 17_600.0 + self.control_clocks(self.forms.active, at, Some(label), true)?
             }
             0xA184 | 0xA185 => {
                 let shown = selector == 0xA185;
