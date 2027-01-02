@@ -3428,6 +3428,12 @@ field that takes no focus is let be at once, and was charged for taking it; the
 text and lines of its fields are freed as in a form closed; and the indicator
 drawn again was charged to nobody. Of 46 returns, two are more than 4,000 out.
 
+`WinInvertRectangle` was charged as if its corners were square and all of it
+showed: a round one was up to 21,000 clocks too quick, one off the display up to
+75,000 too dear. It goes now by what its clip leaves, a row by the words it
+touches, one column by its rows, and its corners as a rectangle drawn. Of 78
+programs' calls, the square ones are within about 150 clocks, but for a few.
+
 ## Risks
 
 

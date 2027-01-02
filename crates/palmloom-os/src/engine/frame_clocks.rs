@@ -50,9 +50,15 @@ fn erase_shown_clocks(words: i32, rows: i32, whole: bool) -> f64 {
     5_436.0 + f64::from(rows) * row
 }
 
+/// A row of `WinInvertRectangle`'s, by the words it is in.
+fn inverted_row(words: i32) -> f64 {
+    98.0 + 34.0 * f64::from(words) + f64::from((9 - 3 * words).max(0))
+}
+
 /// `WinInvertRectangle`'s of one at a column.
 pub(super) fn invert_clocks(left: i32, width: f64, height: f64) -> f64 {
-    5_100.0 + height * (99.6 + 17.76 * ((f64::from(left.rem_euclid(8)) + width) / 8.0).ceil())
+    let words = (left.rem_euclid(16) + width as i32 + 15).div_euclid(16);
+    5_070.0 + height * inverted_row(words)
 }
 
 /// `WinDrawRectangleFrame`'s of the frame of a menu, 0x0205.
@@ -113,12 +119,23 @@ impl Engine {
         Ok(sides + height * (146.0 + 1.3 * width) + corner_clocks(corner) + erased)
     }
 
-    /// `WinInvertRectangle`: 5,100, and a row 99.6 and 17.76 for each byte
-    /// of the window's it is in (case:trapcost28).
+    /// `WinInvertRectangle`, as its clip leaves it: 5,070, and a row 98 and
+    /// 34 for each word of the window's it is in (case:trapcost28; `BigClip`'s
+    /// and Sigma's, traced), 6 more in one and 3 in two; one column, 4,100 and 55 a row; its corners'
+    /// (`corner_clocks`), within 1,150 (`FreeCell`'s, Cuarenta's, Senso's and
+    /// `AppMan`'s, traced); 4,100 where nothing of it shows.
     pub(super) fn invert_cost(&self) -> Result<f64, Stop> {
-        let rectangle = self.arg32(0)?;
-        let (width, height) = self.extent(rectangle)?;
-        Ok(invert_clocks(i32::from(self.read16(rectangle)?), width, height))
+        let (left, top, across, down) = self.plain_rectangle(self.arg32(0)?)?;
+        let (columns, rows, words, _) = self.line_shown((left, top), (left + across - 1, top + down - 1))?;
+        if across <= 0 || down <= 0 || columns == 0 || rows == 0 {
+            return Ok(4_100.0);
+        }
+        let corner = self.arg16(4)?;
+        Ok(if columns == 1 && corner == 0 {
+            4_100.0 + 55.0 * f64::from(rows)
+        } else {
+            5_070.0 + f64::from(rows) * inverted_row(words) + corner_clocks(corner)
+        })
     }
 
     /// `ScrDisplayMode`: 21,550, and 1,677,200 more to set a depth the

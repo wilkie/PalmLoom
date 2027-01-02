@@ -1013,7 +1013,12 @@ impl Engine {
             let shown = self.line_shown((left, top), (left + width - 1, top + height - 1));
             let _ = write!(more, " framed {left} {top} {width} {height} {}", shown.map_or(0, |shown| shown.0));
         }
-        if matches!(selector, 0xA218 | 0xA219) {
+        if selector == 0xA209 {
+            let [left, top, width, height] = [0, 2, 4, 6].map(|at| self.read16(third + at).unwrap_or(0) as i16);
+            let [across, down, how] = [12, 14, 16].map(|at| self.read16(sp + at).unwrap_or(0) as i16);
+            let _ = write!(more, " copied {left} {top} {width} {height} to {across} {down} mode {}", how >> 8);
+        }
+        if matches!(selector, 0xA218..=0xA21A) {
             let [left, top, width, height] = [0, 2, 4, 6].map(|at| self.read16(first + at).unwrap_or(0));
             let corner = self.read16(sp + 4).unwrap_or(0);
             let off = self.drawing_offscreen().unwrap_or(false);
