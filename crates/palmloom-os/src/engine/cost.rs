@@ -457,21 +457,25 @@ impl Engine {
         }
     }
 
-    /// `FrmSetFocus`: 1,220 in a form not yet drawn (`Duel` and `PageNow`,
-    /// traced); in one drawn, 55,000 to a field (19,000 to 25,000 more than
-    /// the 35,900 first fitted), 2,700 to the one that has it already, and
-    /// 870 to none (ten programs, traced).
-    fn focus_cost(&self) -> Result<f64, super::Stop> {
+    /// `FrmSetFocus`: 870 to none, 1,220 to a field that takes none, 2,700
+    /// to the one that has it already; to another 1,500 and as
+    /// `FldGrabFocus` (118 of 37 programs', traced).
+    fn focus_cost(&mut self) -> Result<f64, super::Stop> {
         let (form, index) = (self.arg32(0)?, self.arg16(4)?);
-        if self.read16(form + super::forms::ATTR)? & super::forms::VISIBLE == 0 {
-            return Ok(1_220.0);
-        }
         if index >= self.object_count(form)? {
             return Ok(870.0);
         }
         Ok(match self.object(form, index)? {
             (super::forms::FIELD, field) if self.has_focus(field)? => 2_700.0,
-            (super::forms::FIELD, _) => 55_000.0,
+            (super::forms::FIELD, field) if !self.takes_focus(field)? => 1_220.0,
+            // Of a form not active, no more (Duel's, traced).
+            (super::forms::FIELD, _) if self.forms.active != form => 1_220.0,
+            (super::forms::FIELD, field) => {
+                let drawn = self.read16(form + super::forms::ATTR)? & super::forms::VISIBLE != 0;
+                // Another's let go of first, 5,400.
+                let left = if self.focused_field(form)?.is_some() { 5_400.0 } else { 0.0 };
+                1_500.0 + left + self.grabbed_clocks(field, drawn)?
+            }
             _ => 870.0,
         })
     }
@@ -510,6 +514,43 @@ impl Engine {
                 None if held == 0 => 23_190.0,
                 None => 24_830.0,
             })
+    }
+
+    /// `DmNewResource`, `DmAttachRecord` and `DmResizeRecord`. The first
+    /// as `DmNewRecord`, but that its list moves at other times than the
+    /// heap kept here tells, and is not charged for it: 20,000 to 30,000,
+    /// seven of 41 (case:corpus/froggykeys, traced).
+    fn lengthened_clocks(&mut self, selector: u16) -> Result<f64, super::Stop> {
+        match selector {
+            0xA052 => self.attached_clocks(),
+            0xA05D => self.resized_clocks(),
+            _ => Ok(23_700.0 + self.storage_search(self.arg32(10)?).unwrap_or(11_000.0)),
+        }
+    }
+
+    /// `DmAttachRecord`: one put in another's place, or the database's list
+    /// an entry longer, where it is or moved as `DmNewRecord`'s (47 calls of
+    /// ten programs, traced).
+    fn attached_clocks(&mut self) -> Result<f64, super::Stop> {
+        let database = self.arg32(0)?;
+        if self.arg32(12)? != 0 {
+            return Ok(11_420.0);
+        }
+        Ok(match self.list_moves(database, 8, 0) {
+            Some((found, bytes)) => 21_650.0 + 1.41 * found + 50.0 * f64::from(bytes.saturating_sub(80)),
+            None if self.records_held(database) == 0 => 17_550.0,
+            None => 19_000.0,
+        })
+    }
+
+    /// `DmResizeRecord`: where it is, or moved and copied, 50 a byte (18
+    /// calls of four programs, traced).
+    fn resized_clocks(&mut self) -> Result<f64, super::Stop> {
+        let (database, index, size) = (self.arg32(0)?, self.arg16(4)?, self.arg32(6)?);
+        Ok(match self.record_moves(database, index, size) {
+            Some((found, bytes)) => 10_890.0 + 1.41 * found + 50.0 * f64::from(bytes),
+            None => 8_190.0,
+        })
     }
 
     /// Calls of a few hundred clocks many programs make, and `FldSetText`,
@@ -575,6 +616,7 @@ impl Engine {
                 if found { 169_700.0 + 4_900.0 * made } else { 150_600.0 + 4_680.0 * made }
             }
             0xA055 => self.new_record_clocks()?,
+            0xA052 | 0xA05D | 0xA06C => self.lengthened_clocks(selector)?,
             // DmDatabaseInfo, DmSetDatabaseInfo, DmNewHandle, DmSet and
             // MemLocalIDToLockedPtr, as DietLog sets up its databases.
             // One of the ROM's has its header where it is; its name asked

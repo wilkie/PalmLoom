@@ -709,7 +709,7 @@ impl Engine {
             at
         };
         let fixed = self.row_flag(table, row, ROW_STATIC)?;
-        self.ready_table_field(field, fixed)?;
+        self.ready_table_field(field, fixed, editable)?;
         if editable {
             self.release_field_text(field)?;
         }

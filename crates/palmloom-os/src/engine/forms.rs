@@ -67,7 +67,7 @@ const RECTANGLE: u8 = 7;
 pub(super) const LABEL: u8 = 8;
 pub(super) const TITLE: u8 = 9;
 const POPUP: u8 = 10;
-const GRAFFITI_STATE: u8 = 11;
+pub(super) const GRAFFITI_STATE: u8 = 11;
 const GADGET: u8 = 12;
 pub(super) const SCROLL_BAR: u8 = 13;
 
@@ -3945,7 +3945,7 @@ impl Engine {
     }
 
     /// The field with a form's focus, if a field has it.
-    fn focused_field(&self, form: u32) -> Result<Option<u32>, Stop> {
+    pub(super) fn focused_field(&self, form: u32) -> Result<Option<u32>, Stop> {
         let focus = self.read16(form + FOCUS)?;
         if focus == NO_ID || focus >= self.object_count(form)? {
             return Ok(None);
@@ -4003,10 +4003,18 @@ impl Engine {
     pub(super) fn frm_set_focus(&mut self) -> Answer {
         let form = self.form_arg()?;
         let index = self.arg16(4)?;
+        let drawn = self.read16(form + ATTR)? & VISIBLE != 0;
+        let shift = match self.focus_given(form, index)? {
+            Some(field) if form == self.forms.active => self.shift_clocks(field, drawn)?,
+            _ => 0,
+        };
         if let Some(table) = self.leave_focus(form, index)? {
+            self.cpu.cycles += shift;
             return self.release_table_focus(table, vec![Step::Focus { form, index }]);
         }
-        self.give_focus(form, index)
+        self.give_focus(form, index)?;
+        self.cpu.cycles += shift;
+        Ok(())
     }
 
     /// The focus given an object of a form where nothing has it to let go

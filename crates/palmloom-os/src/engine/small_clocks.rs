@@ -238,21 +238,7 @@ impl Engine {
             // point placed where it shows. FldReleaseFocus: little but the
             // insertion point's (a pair of them timed: case:trapcost37;
             // seven calls of three programs', traced).
-            0xA143 => {
-                let field = self.arg32(0)?;
-                // And Graffiti's shift set as the field asks, `GrfSetState`
-                // (29 of seven programs', traced).
-                let shift = match (self.takes_focus(field)?, self.shifts_empty(field)?) {
-                    (true, true) => 137_750.0,
-                    (true, false) => 39_450.0,
-                    (false, _) => 0.0,
-                };
-                match (self.has_focus(field)?, self.insertion_shown(field)?) {
-                    (true, _) => 300.0,
-                    (false, true) => 5_000.0 + shift,
-                    (false, false) => 2_000.0 + shift,
-                }
-            }
+            0xA143 => self.grabbed_clocks(self.arg32(0)?, true)?,
             0xA144 => if self.has_focus(self.arg32(0)?)? { 420.0 } else { 300.0 },
             0xA16D => self.fitted_clocks()?,
             0xA18C => self.label_clocks()?,
@@ -283,6 +269,32 @@ impl Engine {
             0xA266 => 5_250.0,
             0xA267 => 44_000.0 + 402.3 * self.own_held(),
             _ => self.small_clocks(selector)?,
+        })
+    }
+
+    /// A field given the focus, its insertion point placed where it shows
+    /// (29 of seven programs', traced): what comes before the point is put
+    /// there, Graffiti's shift after, `shift_clocks`.
+    pub(super) fn grabbed_clocks(&mut self, field: u32, drawn: bool) -> Result<f64, Stop> {
+        if self.has_focus(field)? {
+            return Ok(300.0);
+        }
+        Ok(if drawn && self.insertion_shown(field)? { 5_000.0 } else { 2_000.0 })
+    }
+
+    /// Graffiti's shift set as a field about to take the focus asks,
+    /// `GrfSetState`, spent after the insertion point is put there, whose
+    /// blink is counted from before it (case:corpus/mindmastkeys,
+    /// case:indicatorleft); in a form not drawn, its indicator not either
+    /// (case:corpus/phonelogback).
+    pub(super) fn shift_clocks(&mut self, field: u32, drawn: bool) -> Result<u64, Stop> {
+        if self.has_focus(field)? || !self.takes_focus(field)? {
+            return Ok(0);
+        }
+        Ok(match (self.shifts_empty(field)?, drawn && self.insertion_shown(field)?) {
+            (true, true) => 137_750,
+            (true, false) => 119_500,
+            (false, _) => 39_450,
         })
     }
 

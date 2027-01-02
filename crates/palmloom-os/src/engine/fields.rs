@@ -405,9 +405,12 @@ impl Engine {
             self.make_lines(field)?;
             // The first character typed into a field with none makes its
             // text's chunk and its lines', 12,790 and 12,961 clocks more
-            // than another (case:fieldtapshift, traced).
+            // than another (case:fieldtapshift, traced); of one line, which
+            // has no lines' chunk, 14,700 (eight of six programs, traced,
+            // most within 3,000).
             if typed {
-                self.cpu.cycles += 25_751;
+                let single = self.field_attr(field)? & SINGLE_LINE != 0;
+                self.cpu.cycles += if single { 14_700 } else { 25_751 };
             }
             self.write16(field + BLOCK, size as u16)?;
         } else if block < needed {
@@ -602,12 +605,6 @@ impl Engine {
         self.write16(field + LENGTH, length)?;
         self.write16(field + BLOCK, size)?;
         self.make_lines(field)?;
-        // A table's field shown, so drawn again as it is typed in
-        // [measured: case:dateedit#typed]; a form's, not until drawn
-        // [measured: case:fieldscroll#undrawn given].
-        if self.fields.tables.contains(&field) {
-            self.set_field_attr(field, VISIBLE, true)?;
-        }
         if self.has_focus(field)? {
             self.fields.undo = None;
         }
@@ -686,8 +683,11 @@ impl Engine {
         if self.has_focus(field)? {
             return Ok(());
         }
+        let shift = self.shift_clocks(field, true)?;
         self.focus_field(Some(field), None)?;
-        self.shift_if_empty(field)
+        self.shift_if_empty(field)?;
+        self.cpu.cycles += shift;
+        Ok(())
     }
 
     /// A field given the focus that shifts itself sets Graffiti's shift:
@@ -4151,14 +4151,19 @@ impl Engine {
     /// auto-shift, and the text is drawn underlined]; of dynamic size, as
     /// it grows to take its text [measured: case:datepaste#pasted], unless
     /// its row's height is `fixed` [read out: Palm III ROM 3.0 +$4C7C8;
-    /// measured: case:tablestatic].
-    pub(super) fn ready_table_field(&mut self, field: u32, fixed: bool) -> Answer {
+    /// measured: case:tablestatic]; and shown where it is to be edited, so
+    /// drawn again as it is typed in [measured: case:dateedit#typed], not
+    /// where it is to be drawn, so not drawn by what its routine calls
+    /// before the table draws it [read out: +$4C78C, +$4CA68, +$4D81A;
+    /// measured: case:mailreply, its trace: Mail's `FldSetScrollPosition`].
+    pub(super) fn ready_table_field(&mut self, field: u32, fixed: bool, edited: bool) -> Answer {
         // As many characters as a table's text item holds,
         // `tableMaxTextItemSize`: the Date Book's typing takes them.
         self.write16(field + MAX_CHARS, 255)?;
         self.fields.tables.insert(field);
         let size = if fixed { 0 } else { DYNAMIC_SIZE };
-        self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE | size)
+        let shown = if edited { VISIBLE } else { 0 };
+        self.write16(field + ATTR, USABLE | EDITABLE | GRAY_UNDERLINE | size | shown)
     }
 
     /// A field on the stack drawn with a text item's text: its bounds and

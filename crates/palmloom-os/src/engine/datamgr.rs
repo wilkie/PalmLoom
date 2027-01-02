@@ -1028,6 +1028,14 @@ impl Engine {
         self.storage_move(header, size, made)
     }
 
+    /// The same of a record made so large.
+    pub(super) fn record_moves(&mut self, reference: u32, index: u16, size: u32) -> Option<(f64, u32)> {
+        let (database, index) = self.record(reference, index).ok()?;
+        let handle = database.records[index].handle?;
+        let (at, _) = self.handle(handle, "DmResizeRecord").ok()?;
+        self.storage_move(at, size, 0)
+    }
+
     /// The records and resources in the databases a program has made.
     pub(super) fn made_records(&self) -> f64 {
         let made = self.dm.databases.iter().filter(|database| database.program_made);

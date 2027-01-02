@@ -236,7 +236,9 @@ impl Engine {
 
     /// What the objects after the field that has the focus cost, where the
     /// insertion point is on in it: its blink is counted from where the
-    /// field is drawn, not from the form's end [measured:
+    /// field is drawn, and 80,400 clocks of its own come after (76,000 to
+    /// 84,000, thirteen forms of five programs, traced), not from the
+    /// form's end [measured:
     /// `case:corpus/ms_v15keys`, its trace: 1.3 ticks into a `FrmDrawForm`
     /// of 7.6].
     pub(super) fn clocks_after_focus(&mut self, form: u32) -> Result<Option<f64>, Stop> {
@@ -249,7 +251,7 @@ impl Engine {
             if let Some(clocks) = after {
                 after = Some(clocks + self.object_clocks(form, kind, at)?);
             } else if kind == FIELD && self.has_focus(at)? {
-                after = Some(0.0);
+                after = Some(80_400.0);
             }
         }
         Ok(after)
@@ -324,6 +326,15 @@ impl Engine {
             TABLE => 4_000.0,
             BITMAP => self.form_bitmap_clocks(at)?,
             SCROLL_BAR => self.bar_drawn_clocks(at)?,
+            // Graffiti's indicator, drawn where it was off: 11,350 (79
+            // forms, traced, 10,800 to 13,800 with the form's end).
+            super::forms::GRAFFITI_STATE => {
+                let on = match self.events.graffiti.placed {
+                    Some((_, on)) => on,
+                    None => self.read16(form + ATTR)? & VISIBLE != 0,
+                };
+                if on { 0.0 } else { 11_350.0 }
+            }
             _ => 0.0,
         })
     }

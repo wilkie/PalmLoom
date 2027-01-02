@@ -3451,6 +3451,23 @@ label shown is drawn again (55,000 to 98,000), a table erased is its rectangle's
 (48,000); the rest are flat amounts of 230 to 27,400. `FtrGet` of a feature of a
 program's is 244 less than of the system's.
 
+`FrmSetFocus` is charged as the `FldGrabFocus` it calls, in place of a number
+of its own: from as much as 121,500 clocks out to within about 1,000 for most,
+nothing of it where the form is not the active one. `DmAttachRecord`,
+`DmResizeRecord` and `DmNewResource` were all but free: they are charged now as
+`DmNewRecord`, a list or a record made longer where it is or moved.
+
+The dearer focus moved the insertion point's blink in four recordings, and each
+move led to a fault the cheap one had hidden. Graffiti's shift is set after the
+point is put up, so the blink is counted from before it; a field drawn with its
+form has 80,400 clocks of its own left once its point is up; Graffiti's
+indicator, drawn as a form first is, had cost nothing (11,350); and the first
+character typed in a field of one line makes one chunk, not two. In Mail's
+reply, a table's field given text was marked shown even where the table was only
+to draw it, so that Mail's `FldSetScrollPosition` drew it once and the table
+again: six ticks late. It is shown now only where it is to be edited, as the ROM
+has it.
+
 ## Risks
 
 

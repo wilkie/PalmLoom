@@ -269,7 +269,9 @@ impl Engine {
     /// `beside` bytes made first, which may take the room behind it.
     pub(in crate::engine) fn storage_move(&self, at: u32, size: u32, beside: u32) -> Option<(f64, u32)> {
         let mut ledger = self.ledger.clone()?;
-        ledger.put(beside)?;
+        if beside != 0 {
+            ledger.put(beside)?;
+        }
         ledger.move_clocks(at, size)
     }
 }
